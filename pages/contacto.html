@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../assets/css/main.bundle.css">
 
@@ -134,28 +134,34 @@
     </noscript>
   </div>
 
-  <main id="main-content" class="page" tabindex="-1">
+  <main id="main-content" class="page con-pigmento pigmento--viridian" tabindex="-1">
 
     <!-- ════════════════════════════════════════════════════════
          BREADCRUMBS — patrón transversal §7.1 (.breadcrumbs)
          Inicio › Contacto
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../">Inicio</a></li>
-        <li aria-current="page">Contacto</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--viridian portada--trazo">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../">Inicio</a></li>
+            <li aria-current="page">Contacto</li>
+          </ol>
+        </nav>
 
-    <!-- ════════════════════════════════════════════════════════
-         [3] PAGE-HEADER — Wireframe §5 bloque [3]
-         ════════════════════════════════════════════════════════ -->
-    <header class="page-header">
-      <h1 class="page-header__title">Escribinos a AChETIQ</h1>
-      <p class="page-header__lead">
-        Consultas sobre la asociación, propuestas de actividades, intención de sumarte a un gabinete o aportes de material académico.
-      </p>
-    </header>
+        <!-- ════════════════════════════════════════════════════════
+             [3] PAGE-HEADER — Wireframe §5 bloque [3]
+             ════════════════════════════════════════════════════════ -->
+        <header class="page-header">
+          <h1 class="page-header__title">Escribinos a AChETIQ</h1>
+          <p class="page-header__lead">
+            Consultas sobre la asociación, propuestas de actividades, intención de sumarte a un gabinete o aportes de material académico.
+          </p>
+        </header>
+      </div>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          [4] INFORMACIÓN DE CONTACTO DIRECTA

@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
   <link rel="preload" href="../../../assets/fonts/geist-mono-400-500.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="../../../assets/css/main.bundle.css">
@@ -146,21 +146,27 @@
          BREADCRUMBS — Inicio › Recursos académicos › Simulaciones
          › Operaciones Unitarias II
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../../../">Inicio</a></li>
-        <li><a href="../../recursos">Recursos académicos</a></li>
-        <li><a href="../simulaciones">Simulaciones</a></li>
-        <li aria-current="page">Operaciones Unitarias II</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--ambar portada--trazo">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../../">Inicio</a></li>
+            <li><a href="../../recursos">Recursos académicos</a></li>
+            <li><a href="../simulaciones">Simulaciones</a></li>
+            <li aria-current="page">Operaciones Unitarias II</li>
+          </ol>
+        </nav>
 
-    <header class="page-header">
-      <h1 class="page-header__title">Operaciones Unitarias II</h1>
-      <p class="page-header__lead">
-        Simuladores del método gráfico de McCabe-Thiele para el cálculo de etapas de equilibrio. Modificá las variables de diseño y observá en tiempo real cómo responden las rectas de operación, las condiciones límite y el número de etapas.
-      </p>
-    </header>
+        <header class="page-header">
+          <h1 class="page-header__title">Operaciones Unitarias II</h1>
+          <p class="page-header__lead">
+            Simuladores del método gráfico de McCabe-Thiele para el cálculo de etapas de equilibrio. Modificá las variables de diseño y observá en tiempo real cómo responden las rectas de operación, las condiciones límite y el número de etapas.
+          </p>
+        </header>
+      </div>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          SIMULADORES — desplegables nativos (<details>), uno abierto
