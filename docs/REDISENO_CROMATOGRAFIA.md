@@ -17,7 +17,7 @@ El pigmento no es decorativo: quien pasa del Inicio a un gabinete encuentra el m
 
 ## 2. Límites fijados por la dirección del proyecto
 
-1. **El hero del Inicio (carrusel de fotos) no se toca** (28/12/2026). El HTML y `hero-carrousel.js` son idénticos a los de `cc7ba5b`. Única excepción, pedida ese mismo día: la fotografía de 2018 se reemplazó por la del equipo con el afiche (§6); el resto de las fotos, el orden, los tiempos y los textos siguen igual. Como los estilos globales sí cambiaron, `headers.css` («HERO CONGELADO») fija dentro de `.hero` la tipografía, los tamaños, el radio y los botones originales. Por eso se conserva Fraunces, que hoy sólo se usa ahí.
+1. **El hero del Inicio (carrusel de fotos) no se toca** (28/12/2026). El HTML y `hero-carrousel.js` son idénticos a los de `cc7ba5b`. Única excepción, pedida ese mismo día: la fotografía de 2018 se reemplazó por la del equipo con el afiche (§6), con un ajuste de encuadre propio en `headers.css`; el resto de las fotos, el orden, los tiempos y los textos siguen igual. Como los estilos globales sí cambiaron, `headers.css` («HERO CONGELADO») fija dentro de `.hero` la tipografía, los tamaños, el radio y los botones originales. Por eso se conserva Fraunces, que hoy sólo se usa ahí.
 2. **La tira de «Congresos y Actividades» se desplaza sola, y al pulsar una foto se detiene y la amplía** (28/12/2026). Una primera versión la había pasado a avance manual; se revirtió (§5.4).
 3. Sólo modo claro. Trabajo en rama, sin pull request.
 
@@ -133,7 +133,7 @@ Provienen de las carpetas públicas de la galería de la asociación. Se eligier
 | `coneiq-agitador`, `coneiq-laboratorio`, `coneiq-perro*` | CoNEIQ 2024, Académico, día 5 |
 | `cumple-2023` | Cuadro de un video de Cumpleaños 2023: la carpeta no tiene fotos (848 × 480) |
 | `recepcion-2019` | Recepción 2019 |
-| `hero/2018` y `actividades-afiche` | Actividades 2018, `IMG_0879.PNG`. Es una captura de pantalla de celular (1242 × 2208, con franjas negras): el recorte 16:9 mide 1242 × 699, así que la variante de 1920 px está ampliada 1,55 veces. Si aparece la foto original, conviene regenerarla |
+| `hero/2018` y `actividades-afiche` | Archivo enviado por la dirección el 28/12/2026 (2576 × 1449), en reemplazo de `IMG_0879.PNG` de Actividades 2018, que era una captura de 1242 px de ancho. Parece una ampliación por software de esa misma captura, no el original de cámara: en el afiche, «H₃C… K⁺» se lee «H₂C… H» |
 | `congresos/equipo-coneiq-2018` | Fotografía que ocupaba el año 2018 en el carrusel; se conserva en la cabecera de Gabinetes |
 | `actividades-bandera`, `-stand`, `-kits` | Actividades 2018: `c1abd801-7012-45a6-9b21-f5289c11ba92.jpg`, `IMG_4367.JPG` e `IMG_0366.JPG`. `-stand` estaba espejada y se dio vuelta para que el afiche se lea |
 | `joreiq-auditorio`, `joreiq-practica` | JoREIQ 2018 |

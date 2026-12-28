@@ -1581,6 +1581,9 @@ transition: opacity var(--transition-hero);
 .hero__slide--active {
 opacity: 1;
 }
+.hero__slide:nth-child(4) {
+background-position: center 15%;
+}
 .hero__years {
 display: none;
 }

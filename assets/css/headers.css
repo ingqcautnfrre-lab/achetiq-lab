@@ -110,6 +110,12 @@
   opacity: 1;
 }
 
+/* Cuadro de 2018 (4.º de HERO_IMAGES): las cabezas quedan cerca del borde
+   superior de la foto; en pantallas anchas se recorta más por abajo. */
+.hero__slide:nth-child(4) {
+  background-position: center 15%;
+}
+
 /* Año de la fotografía activa — esquina inferior derecha.
    Pie de foto editorial: filete fino + año en la familia display
    (Fraunces, ya precargada), numerales de ancho fijo para que el
