@@ -17,7 +17,7 @@ El pigmento no es decorativo: quien pasa del Inicio a un gabinete encuentra el m
 
 ## 2. Límites fijados por la dirección del proyecto
 
-1. **El hero del Inicio (carrusel de fotos) no se toca** (28/12/2026). El HTML y `hero-carrousel.js` son idénticos a los de `cc7ba5b`. Como los estilos globales sí cambiaron, `headers.css` («HERO CONGELADO») fija dentro de `.hero` la tipografía, los tamaños, el radio y los botones originales. Por eso se conserva Fraunces, que hoy sólo se usa ahí.
+1. **El hero del Inicio (carrusel de fotos) no se toca** (28/12/2026). El HTML y `hero-carrousel.js` son idénticos a los de `cc7ba5b`. Única excepción, pedida ese mismo día: la fotografía de 2018 se reemplazó por la del equipo con el afiche (§6); el resto de las fotos, el orden, los tiempos y los textos siguen igual. Como los estilos globales sí cambiaron, `headers.css` («HERO CONGELADO») fija dentro de `.hero` la tipografía, los tamaños, el radio y los botones originales. Por eso se conserva Fraunces, que hoy sólo se usa ahí.
 2. **La tira de «Congresos y Actividades» se desplaza sola, y al pulsar una foto se detiene y la amplía** (28/12/2026). Una primera versión la había pasado a avance manual; se revirtió (§5.4).
 3. Sólo modo claro. Trabajo en rama, sin pull request.
 
@@ -84,7 +84,7 @@ Se tomaron ideas y patrones, no código, imágenes ni marcas.
 - El pie abre con la misma banda.
 
 ### 5.3 Inicio
-- **Hero:** sin cambios (§2).
+- **Hero:** sin cambios, salvo la fotografía de 2018 (§2).
 - **Quiénes somos:** collage de dos fotos con panel mauveína y línea de cuatro hitos (2003, 2009, 2014, 2024). *SOAS.*
 - **Gabinetes:** cuatro paneles fotográficos teñidos con su pigmento; al señalarlos se ensanchan y recuperan el color real. En celular se apilan con texto visible. *Paneles expandibles.*
 - **Congresos:** banda cobalto con trece fotos grandes, seis de 2026 (§5.4). La del escenario es la que eligió la dirección del proyecto (28/12/2026), y «Presentación oral» nombra a las expositoras.
@@ -133,14 +133,16 @@ Provienen de las carpetas públicas de la galería de la asociación. Se eligier
 | `coneiq-agitador`, `coneiq-laboratorio`, `coneiq-perro*` | CoNEIQ 2024, Académico, día 5 |
 | `cumple-2023` | Cuadro de un video de Cumpleaños 2023: la carpeta no tiene fotos (848 × 480) |
 | `recepcion-2019` | Recepción 2019 |
-| `actividades-afiche`, `-bandera`, `-stand`, `-kits` | Actividades 2018. `-stand` estaba espejada y se dio vuelta para que el afiche se lea |
+| `hero/2018` y `actividades-afiche` | Actividades 2018, `IMG_0879.PNG`. Es una captura de pantalla de celular (1242 × 2208, con franjas negras): el recorte 16:9 mide 1242 × 699, así que la variante de 1920 px está ampliada 1,55 veces. Si aparece la foto original, conviene regenerarla |
+| `congresos/equipo-coneiq-2018` | Fotografía que ocupaba el año 2018 en el carrusel; se conserva en la cabecera de Gabinetes |
+| `actividades-bandera`, `-stand`, `-kits` | Actividades 2018: `c1abd801-7012-45a6-9b21-f5289c11ba92.jpg`, `IMG_4367.JPG` e `IMG_0366.JPG`. `-stand` estaba espejada y se dio vuelta para que el afiche se lea |
 | `joreiq-auditorio`, `joreiq-practica` | JoREIQ 2018 |
 | `preconeiq-laboratorio`, `-visita`, `-entrevista` | PreCoNEIQ 2018 |
 | `comision-reunion`, `comision-trabajo` | Comisión Organizadora 2018 (la segunda, de 2017) |
 | `recreativo-laguna` | Recreativo 2018 |
 | `cumple-torta` | Cumpleaños 2015 |
 | `solidario-festejo` | Gabinete Solidario 2015 |
-| `solidario-puertas`, `gabinete-solidario-2015` | Gabinete Solidario 2014, «Pintando escuelita». La segunda ya estaba en el sitio con el año 2015; el original es del 22/11/2014 y está en la carpeta 2014, de modo que se corrigió el epígrafe (el nombre del archivo no) |
+| `solidario-puertas`, `gabinete-solidario-2015` | Gabinete Solidario 2014, «Pintando escuelita». La segunda ya estaba en el sitio con el año 2015; el original es del 22/11/2014 y está en la carpeta 2014, de modo que se corrigió el epígrafe (el nombre del archivo no). Archivo de Drive: `DSCN7134.JPG` |
 | `elecciones`, `elecciones-bandera` | Elecciones 2014 |
 
 En las carpetas del Gabinete Solidario hay muchas fotos con niñas y niños; no se usó ninguna. Los epígrafes describen lo que se ve y el nombre de la carpeta: conviene que la asociación los revise, en especial los de la jornada con perros de 2024.

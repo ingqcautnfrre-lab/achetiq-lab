@@ -77,7 +77,7 @@
 
   function setBackground(slide, base) {
     slide.style.backgroundImage =
-      "url('" + HERO_BASE + base + '-' + HERO_WIDTH + ".webp')";
+      "url('" + (base === '2018' ? 'assets/img/hero/' : HERO_BASE) + base + '-' + HERO_WIDTH + ".webp')";
   }
 
   /* Construir las capas en orden e inyectarlas en el contenedor.

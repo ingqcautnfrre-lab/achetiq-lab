@@ -95,6 +95,7 @@ function generarAntes() {
     escribir(f, texto(f).replace(/url\((['"]?)\.\.\/img\//g, "url($1../../../assets/img/"));
   }
   for (const f of lista) {
+    if (/^assets\/img\/hero\/2018-\d+\.webp$/.test(f)) escribir(f, git("show", `${REF}:${f}`));
     if (/^(partials\/(navbar|footer)\.html|data\/|assets\/fonts\/)/.test(f)) escribir(f, git("show", `${REF}:${f}`));
     if (/^assets\/js\/.*\.js$/.test(f)) {
       let j = texto(f);
@@ -105,7 +106,13 @@ function generarAntes() {
         );
         if (!j.includes("Copia «antes»")) throw new Error("No se pudo adaptar loader.js");
       }
-      if (f.endsWith("/hero-carrousel.js")) j = j.replace("'assets/img/hero/'", "'../assets/img/hero/'");
+      if (f.endsWith("/hero-carrousel.js")) {
+        j = j.replace("'assets/img/hero/'", "'../assets/img/hero/'");
+        /* La foto de 2018 cambió después de REF: «antes» lleva su propia copia de la anterior. */
+        const k = j.replace("\"url('\" + HERO_BASE + base", "\"url('\" + (base === '2018' ? 'assets/img/hero/' : HERO_BASE) + base");
+        if (k === j) throw new Error("No se pudo adaptar hero-carrousel.js");
+        j = k;
+      }
       escribir(f, j);
     }
   }
