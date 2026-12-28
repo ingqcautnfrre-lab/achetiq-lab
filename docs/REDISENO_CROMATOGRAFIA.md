@@ -132,7 +132,7 @@ Las demás ya estaban en el repositorio. La foto de Cursos y Conferencias es de 
 
 ## 7. Contraste
 
-Relación calculada con la fórmula de WCAG 2.x sobre los valores hexadecimales. El mínimo para texto normal (AA) es 4,5:1. Los 37 pares revisados lo superan; el menor es 5,19:1.
+Relación calculada con la fórmula de WCAG 2.x sobre los valores hexadecimales. El mínimo para texto normal (AA) es 4,5:1. Los 38 pares revisados lo superan; el menor es 5,19:1.
 
 | Texto | Fondo | Relación |
 |---|---|---|
