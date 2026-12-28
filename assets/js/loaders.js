@@ -416,15 +416,31 @@ function renderGabinetes(container, data) {
 }
 
 function buildGabineteCard(g) {
-  const card = createElement('article', { class: 'card card-gabinete' });
+  /* `pigmento` (cobalto · mauveina · ambar · viridian) da el color de la
+     franja; `imagen` + `imagen_alt`, su fotografía. Ambos opcionales. */
+  const pig = /^[a-z]+$/.test(g.pigmento || '') ? ' pigmento--' + g.pigmento : '';
+  const card = createElement('article', { class: 'card card-gabinete' + pig });
 
-  card.appendChild(createElement('h3', {
+  const foto = g.imagen ? safeHref(window.AChETIQBase.resolve(g.imagen)) : null;
+  if (foto) {
+    const marco = createElement('div', { class: 'card-gabinete__foto' });
+    marco.appendChild(createElement('img', {
+      attrs: {
+        src: foto, alt: g.imagen_alt || '', width: '920', height: '613',
+        loading: 'lazy', decoding: 'async'
+      }
+    }));
+    card.appendChild(marco);
+  }
+
+  const cuerpo = createElement('div', { class: 'card-gabinete__cuerpo' });
+  cuerpo.appendChild(createElement('h3', {
     class: 'card-gabinete__title',
     text: g.nombre || ''
   }));
 
   if (g.descripcion_corta) {
-    card.appendChild(createElement('p', {
+    cuerpo.appendChild(createElement('p', {
       class: 'card-gabinete__desc',
       text: g.descripcion_corta
     }));
@@ -440,9 +456,10 @@ function buildGabineteCard(g) {
       text: 'Conocer más →',
       attrs: { href }
     }));
-    card.appendChild(footer);
+    cuerpo.appendChild(footer);
   }
 
+  card.appendChild(cuerpo);
   return card;
 }
 

@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../../assets/css/main.bundle.css">
 
@@ -136,30 +136,41 @@
     </noscript>
   </div>
 
-  <main id="main-content" class="page gabinete-detalle" tabindex="-1">
+  <main id="main-content" class="page gabinete-detalle con-pigmento pigmento--viridian" tabindex="-1">
 
     <!-- ════════════════════════════════════════════════════════
          [0] BREADCRUMBS — FASE_1 §7.1 (.breadcrumbs)
          Inicio › Gabinetes › Solidario
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../../">Inicio</a></li>
-        <li><a href="../gabinetes">Gabinetes</a></li>
-        <li aria-current="page">Solidario</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--viridian portada--foto">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../">Inicio</a></li>
+            <li><a href="../gabinetes">Gabinetes</a></li>
+            <li aria-current="page">Solidario</li>
+          </ol>
+        </nav>
 
-    <!-- ════════════════════════════════════════════════════════
-         [1] PAGE-HEADER · nombre del gabinete
-         Fuente: data/gabinetes.json (id: "solidario").
-         ════════════════════════════════════════════════════════ -->
-    <header class="page-header">
-      <h1 class="page-header__title">Solidario</h1>
-      <p class="page-header__lead">
-        El Gabinete Solidario tiene como finalidad canalizar el compromiso social de la asociación, promoviendo entre los estudiantes una reflexión sobre el privilegio y la responsabilidad que conlleva la formación en Ingeniería Química.
-      </p>
-    </header>
+        <!-- ════════════════════════════════════════════════════════
+             [1] PAGE-HEADER · nombre del gabinete
+             Fuente: data/gabinetes.json (id: "solidario").
+             ════════════════════════════════════════════════════════ -->
+        <header class="page-header">
+          <h1 class="page-header__title">Solidario</h1>
+          <p class="page-header__lead">
+            El Gabinete Solidario tiene como finalidad canalizar el compromiso social de la asociación, promoviendo entre los estudiantes una reflexión sobre el privilegio y la responsabilidad que conlleva la formación en Ingeniería Química.
+          </p>
+        </header>
+      </div>
+      <figure class="portada__foto">
+        <img src="../../assets/img/congresos/gabinete-solidario-2015.webp"
+             alt="Estudiantes pintan la fachada de un edificio durante una jornada del Gabinete Solidario en 2015"
+             width="920" height="690" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          [2] SOBRE EL GABINETE — campo `proposito`
@@ -193,7 +204,7 @@
          editorial, y se replica aquí literal en el mailto: para
          enlazado estático sin dependencia de JS.
          ════════════════════════════════════════════════════════ -->
-    <section class="cta-final" aria-labelledby="cta-sumate-title">
+    <section class="cta-final a-sangre pigmento--viridian" aria-labelledby="cta-sumate-title">
       <h2 class="cta-final__title" id="cta-sumate-title">¿Querés sumarte a este gabinete?</h2>
       <p class="cta-final__lead">
         La participación está abierta a todo socio activo de AChETIQ. Escribinos contándonos en qué te gustaría aportar.
