@@ -26,17 +26,22 @@ assets/js/series-descargas.js     cierre del menú «Descargar» de cada ejercic
 assets/css/series-resueltas.css   hoja de PÁGINA (no entra en main.bundle.css)
 assets/docs/series-resueltas/     guías de ejercicios resueltos, una por materia,
   <materia>/Sxx-Eyy.pdf · .md     y el PDF y el Markdown de cada ejercicio
+scripts/series-publicar.mjs       genera la página de la materia, su tarjeta y los colores desde la ficha de la guía
+scripts/plantillas/               plantilla de la página de una materia
 scripts/series-descargas.mjs      genera esos PDF y Markdown desde la guía publicada
+data/series-guias/<materia>.json  ficha de la guía (series, ejercicios, color y símbolo); la escribe la rutina de guías
+data/pigmentos-materias.json      12 pigmentos y las 54 materias del plan; copia del catálogo de la rutina de guías
+assets/css/pigmentos-materias.css generado: un pigmento por clase (`.pigmento-materia--…`)
 ```
 
 Esquema de `data/series-resueltas.json`:
 
 ```
-[{ id, nombre, anio, imagen, href, series: [{ numero, titulo, ejercicios }] }]
+[{ id, nombre, anio, imagen, href, sigla, resumen, pigmento, simbolo, numero, series: [{ numero, titulo, intro, ejercicios }] }]
 ```
 
 `series` alimenta el nombre accesible de la tarjeta («… (Series 4, 5 y 6)»); la página de la materia es
-HTML estático y no requiere JavaScript (el menú de descarga es un `<details>` nativo;
+HTML estático, lo genera `scripts/series-publicar.mjs` (no se edita a mano) y no requiere JavaScript (el menú de descarga es un `<details>` nativo;
 `series-descargas.js` solo agrega su cierre al hacer clic fuera, con Esc o al elegir un formato).
 
 **La guía vive fuera de `pages/`.** Los scripts de compilación (`build-csp`, `build-urls`,
@@ -47,9 +52,8 @@ cual, como el resto de los documentos descargables. En GitHub Pages la CSP se ap
 `_headers`, habrá que exceptuar `/assets/docs/series-resueltas/*` de la CSP general (ver
 `docs/security-headers.md`).
 
-**Enlaces a la guía.** Todos los enlaces de la página de la materia apuntan a una misma pestaña con
-nombre (`target="guia-irq"`): el primero abre la guía y los siguientes solo cambian el ancla, sin volver
-a descargar el documento. Las anclas son los identificadores que asigna la rutina de guías
+**Enlaces a la guía.** Cada enlace a la guía abre una pestaña nueva (`target="_blank" rel="noopener"`, decisión
+del usuario, 2026-12-28) y lo avisa a los lectores de pantalla. Las anclas son los identificadores que asigna la rutina de guías
 (`#S04-E01` … `#S06-E14`, `#temas`, `#nomenclatura`, `#formulario`). Los ejercicios 1 a 8 de la Serie 6 llevan
 en la guía el sufijo del año de la serie (`#S06-E01-2024` … `#S06-E08-2024`); los 9 a 14 no lo llevan
 (`#S06-E09` … `#S06-E14`). «Descargar la guía» entrega el
@@ -73,8 +77,25 @@ ejercicio M de la Serie N») contiene el rótulo visible (WCAG 2.5.3). El panel 
 exceder el ancho de la pantalla. Los archivos se publican con el nombre corto (`S06-E01-2024` →
 `S06-E01.pdf`). Reemplazan a los HTML parciales (3,3–4,9 MB cada uno), que dejaron de publicarse.
 
-**Peso.** La guía de IRQ pesa 37,0 MB sin comprimir (≈ 2,7 MB con gzip, que GitHub Pages aplica a
-HTML). Casi todo es marcado de KaTeX preprocesado; no ejecuta cálculos en el navegador.
+**Peso y apertura.** La guía de IRQ pesa 3,9 MB (2,7 MB transferidos). Hasta diciembre de 2026 eran 37 MB: el
+navegador armaba los 27 ejercicios (910 000 elementos) antes de mostrar el primero, y esa era la causa de la demora
+al abrir una resolución. Ahora cada ejercicio viaja comprimido dentro del mismo archivo y se despliega al abrirlo;
+quedan armados los tres últimos. Medido en el mismo navegador, a 390 px de ancho:
+
+| Acción | Antes | Ahora |
+|---|---|---|
+| Abrir la guía | 17,7 a 18,5 s | 0,17 a 0,28 s |
+| Abrir un ejercicio | 0,5 a 11 s | 0,13 a 0,25 s |
+| «Mostrar la resolución» | 0,26 a 0,45 s | 0,04 a 0,05 s |
+
+La guía sigue siendo un solo archivo, funciona sin conexión y conserva las anclas.
+
+**Color por materia.** Cada materia tiene un pigmento y una casilla con su número en el plan y su símbolo
+(Ingeniería de las Reacciones Químicas: mauveína, «IRQ»). El catálogo se mantiene en el repositorio de las guías
+(`.claude/motor/guia/templates/pigmentos.json`); aquí llega con cada publicación.
+
+**Alcance.** El sitio publica series de la cátedra resueltas, y nada más. La rutina de guías controla el contenido de
+la guía y de las descargas al publicar.
 
 ## 2. Origen de la guía
 
@@ -91,27 +112,22 @@ segunda ronda sobre las capturas que cambiaron y el cierre formal de la etapa (`
 publicó a pedido del usuario, una vez resuelta; antes se verificó en Chromium (375 y 1280 px), sobre los 27
 ejercicios con todos los desplegables abiertos, que no hay errores de consola, enlaces internos rotos, recursos
 externos ni desplazamiento horizontal de la página, y que la barra de etapas queda completa en el teléfono. Si
-la ronda pendiente introduce cambios, regenerar la guía (§2) y las descargas por ejercicio (§2.1).
+la ronda pendiente introduce cambios, volver a publicar la guía y sus descargas (§2.1).
 
-La guía oficial de IRQui incluye además los ejercicios ya terminados de la serie en curso. Para el sitio
-se publica una compilación **acotada a las series completas**, obtenida con el mismo motor:
+**Publicar es un solo comando**, desde el repositorio de las guías, con este repositorio clonado al lado:
 
-1. Copiar el repositorio IRQui (sin `.git`) a un directorio temporal.
-2. En la copia, dejar en `IRQui/materia.json` solo las etapas cumplidas en `alcance_por_etapas` y los
-   mismos prefijos en `alcance_ejercicios`; ajustar `subtitulo` (p. ej. «Series 4 y 5 (versión
-   parcial)»). No se toca el estado (`work/state/db.json`): el cumplimiento de cada etapa ya consta allí.
-   En la publicación del 2026-11-03 se dejaron las etapas de las series 4, 5 y 6 (la de la Serie 6 sigue
-   vigente en la rutina; ver el estado de la QA visual más arriba), con el subtítulo «Series 4, 5 y 6
-   (versión parcial)». Desde que la rutina compila los modelos de examen en un HTML aparte, en la copia se
-   quita además `salida_modelos`: el sitio publica solo la guía de series.
-3. `.claude/guia -m IRQui build` (compilación completa: reejecuta todos los cálculos finales).
-4. `.claude/guia -m IRQui validate-html` (validación estructural y con navegador).
-5. Comparar el cuerpo de cada ejercicio con la guía oficial: debe ser idéntico (sin contar los envoltorios de
-   etapas y del enunciado que agrega la plantilla, ni los metadatos de fecha de las figuras SVG que regenera
-   matplotlib).
-6. Copiar `IRQui/guia/guia_IRQui.html` de la copia a
-   `assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html`.
-7. Generar las descargas por ejercicio (§2.1).
+```
+.claude/guia -m IRQui publicar --sitio ../achetiq-lab
+```
+
+Toma la guía ya compilada, deja solo las series terminadas (etapa cumplida y sin QA visual pendiente) y las que el
+sitio ya tenía, la compone con la plantilla vigente, comprueba que ningún ejercicio cambió, escribe la ficha y los
+colores, genera la página de la materia y ejecuta `npm run build`. `--series 4,5,6` fija la lista a mano y
+`--solo-diseno` renueva el diseño de lo publicado sin traer contenido nuevo.
+
+Publicación del 2026-12-28 (`--solo-diseno`): los mismos 27 ejercicios, con el texto, las fórmulas, las figuras y
+los valores comprobados uno por uno contra la publicación anterior; diseño nuevo, solo modo claro. Los PDF conservan
+el diseño anterior hasta que se regeneren (§2.1).
 
 Compilación publicada el 2026-11-15: los mismos 27 ejercicios, 37 035 790 bytes, motor KaTeX, con la plantilla
 del motor que agrega el menú «Descargar» de cada ejercicio con dos opciones —«Descargar PDF» (la versión a la
@@ -159,38 +175,28 @@ El script usa las funciones de la propia guía —`guiaPrepararPdf` (vista de im
 `guiaMarkdownEjercicio` (exportación «Óptimo para IA»)— y escribe `Sxx-Eyy.pdf` (versión completa, A4,
 número de página al pie, título del documento «Serie N · Ejercicio M — título») y `Sxx-Eyy.md` en
 `assets/docs/series-resueltas/<materia>/`; imprime un JSON con el tamaño de cada archivo para los rótulos
-de la página. Falla si la guía no trae esas funciones (guía compilada con un motor anterior). Los PDF y los
-Markdown deben regenerarse cada vez que se reemplaza la guía.
+de la página. Falla si la guía no trae esas funciones (guía compilada con un motor anterior). `series-publicar.mjs` avisa qué descargas quedaron
+atrasadas respecto de la guía.
 
 ## 3. Sumar una serie o una materia
 
-**Serie nueva de una materia existente** (p. ej. los modelos del segundo parcial o las series 1 a 3 de
-IRQ, cuando su etapa esté cumplida):
+Serie o materia nueva, el procedimiento es el mismo:
 
-1. Regenerar la guía acotada (§2) incluyendo la nueva etapa y reemplazar el archivo de
-   `assets/docs/series-resueltas/`.
-2. Regenerar las descargas por ejercicio (§2.1): el script recorre todos los ejercicios de la guía, de modo
-   que los ya publicados quedan al día con la guía nueva; actualizar los tamaños de los rótulos.
-3. En la página de la materia, agregar el desplegable `<details class="serie" id="serie-N">` con su
-   bajada y la lista de ejercicios (títulos tomados del índice de la guía, cada fila con su menú de
-   descarga, como las existentes), y actualizar los
-   metadatos de «Abrir la guía» («Series …» · «N ejercicios»), el tamaño de «Descargar la guía» y la
-   `<meta name="description">`.
-4. Agregar la serie a `series` en `data/series-resueltas.json`.
-5. `npm run build` y verificar en el navegador.
-
-**Materia nueva:** agregar su entrada en `data/series-resueltas.json`, crear
-`pages/recursos/series-resueltas/<id>.html` a partir de la de IRQ (cambiando el nombre de la pestaña
-con nombre, p. ej. `target="guia-<materia>"`), publicar su guía en
-`assets/docs/series-resueltas/<id>.html` y ejecutar `npm run build`.
+1. `.claude/guia -m <Materia> publicar --sitio <este repositorio>` (§2). La materia nueva crea su página, su tarjeta
+   en el hub y su color sin tocar nada a mano.
+2. En una máquina con Chromium, `node scripts/series-descargas.mjs <id>` y `node scripts/series-publicar.mjs <id>`
+   (PDF y Markdown de cada ejercicio). Es opcional: sin esos archivos, la página no los ofrece y cada ejercicio
+   puede descargarse desde la guía.
+3. Opcionales, a mano, en `data/series-resueltas.json`: `imagen`, `sigla`, `resumen` y la `intro` de cada serie. Se
+   conservan en las publicaciones siguientes.
+4. Mirar la página en el teléfono y en el escritorio, y confirmar los cambios en una rama.
 
 ## 4. Validación
 
 - `npm run build` (URLs, JSON-LD, CSP, CSS y sitemap) sin cambios en `main.bundle.css`.
 - Navegador (Chromium, 1280 px y 375 px): sin errores de consola ni recursos fallidos y sin
   desplazamiento horizontal en Recursos, el hub y la página de la materia.
-- Enlaces: el primer clic abre la pestaña `guia-irq` en el ejercicio; los siguientes la reutilizan y
-  solo cambian el ancla; «Descargar la guía» entrega `Series_Resueltas_IRQ.html` y el menú «Descargar»
+- Enlaces: cada uno abre la guía en una pestaña nueva, en el ejercicio; «Descargar la guía» entrega `Series_Resueltas_IRQ.html` y el menú «Descargar»
   de cada fila, el PDF y el Markdown de su ejercicio (los 54 enlaces responden 200 con `application/pdf` y
   `text/markdown`); el menú se cierra al hacer clic fuera, con Esc (el foco vuelve al botón) y al elegir.
 - `node scripts/verify-csp.mjs`: sin violaciones en las páginas servidas.

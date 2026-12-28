@@ -1,0 +1,56 @@
+/* ============================================================
+   AChETIQ — Color de cada materia (pigmentos-materias.css)
+   Generado por scripts/series-publicar.mjs desde
+   data/pigmentos-materias.json: no editar a mano. Cada clase
+   define las mismas variables --p-* que .pigmento--* (portada.css
+   §1). Todos los pigmentos tienen igual luminosidad, de modo que
+   el contraste es el mismo en cualquiera (AA o mejor).
+   ============================================================ */
+.pigmento-materia--cobalto {
+  --p-velo: #eff5fe; --p-claro: #cddffe; --p-luz: #9abeff; --p-medio: #1344a5;
+  --p-pleno: #1344a5; --p-hondo: #092866; --p-tinta: #FFFFFF; --p-tinta-suave: #cddffe;
+}
+.pigmento-materia--indigo {
+  --p-velo: #f3f3fe; --p-claro: #d9dafe; --p-luz: #b5b5fe; --p-medio: #4c3bab;
+  --p-pleno: #4c3bab; --p-hondo: #2a1f66; --p-tinta: #FFFFFF; --p-tinta-suave: #d9dafe;
+}
+.pigmento-materia--purpura {
+  --p-velo: #f6f2fc; --p-claro: #e4d6fb; --p-luz: #cbadf6; --p-medio: #67309d;
+  --p-pleno: #67309d; --p-hondo: #3b175d; --p-tinta: #FFFFFF; --p-tinta-suave: #e4d6fb;
+}
+.pigmento-materia--mauveina {
+  --p-velo: #f9f1fa; --p-claro: #efd3f3; --p-luz: #dfa6e7; --p-medio: #7c228a;
+  --p-pleno: #7c228a; --p-hondo: #480e51; --p-tinta: #FFFFFF; --p-tinta-suave: #efd3f3;
+}
+.pigmento-materia--carmin {
+  --p-velo: #fef1f3; --p-claro: #fbd2d8; --p-luz: #f4a4b2; --p-medio: #931c42;
+  --p-pleno: #931c42; --p-hondo: #570a23; --p-tinta: #FFFFFF; --p-tinta-suave: #fbd2d8;
+}
+.pigmento-materia--bermellon {
+  --p-velo: #fef1ee; --p-claro: #f8d5cd; --p-luz: #eeab9a; --p-medio: #8e2d18;
+  --p-pleno: #8e2d18; --p-hondo: #531508; --p-tinta: #FFFFFF; --p-tinta-suave: #f8d5cd;
+}
+.pigmento-materia--sepia {
+  --p-velo: #faf3ee; --p-claro: #e8dbd3; --p-luz: #d2b8a7; --p-medio: #6d4930;
+  --p-pleno: #6d4930; --p-hondo: #3f2818; --p-tinta: #FFFFFF; --p-tinta-suave: #e8dbd3;
+}
+.pigmento-materia--ambar {
+  --p-velo: #fbf3ea; --p-claro: #ebdbc9; --p-luz: #d7b892; --p-medio: #724800;
+  --p-pleno: #724800; --p-hondo: #412800; --p-tinta: #FFFFFF; --p-tinta-suave: #ebdbc9;
+}
+.pigmento-materia--oliva {
+  --p-velo: #f3f6eb; --p-claro: #dce1cd; --p-luz: #bac39b; --p-medio: #4e5916;
+  --p-pleno: #4e5916; --p-hondo: #2b3206; --p-tinta: #FFFFFF; --p-tinta-suave: #dce1cd;
+}
+.pigmento-materia--viridian {
+  --p-velo: #ecf8f2; --p-claro: #cfe4da; --p-luz: #9dc9b6; --p-medio: #0a6248;
+  --p-pleno: #0a6248; --p-hondo: #013727; --p-tinta: #FFFFFF; --p-tinta-suave: #cfe4da;
+}
+.pigmento-materia--cardenillo {
+  --p-velo: #eaf7f9; --p-claro: #cee3e5; --p-luz: #9bc7cb; --p-medio: #005e65;
+  --p-pleno: #005e65; --p-hondo: #013539; --p-tinta: #FFFFFF; --p-tinta-suave: #cee3e5;
+}
+.pigmento-materia--prusia {
+  --p-velo: #ecf6fd; --p-claro: #d0e1ee; --p-luz: #a0c3dd; --p-medio: #1c587c;
+  --p-pleno: #1c587c; --p-hondo: #0a3148; --p-tinta: #FFFFFF; --p-tinta-suave: #d0e1ee;
+}
