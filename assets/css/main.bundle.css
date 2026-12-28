@@ -1917,7 +1917,7 @@ gap: var(--space-8);
 display: contents;
 }
 .section-ruled { border-top: 0; padding-top: 0; }
-.section-title { margin-bottom: clamp(28px, 20px + 1.6vw, 48px); }
+.section-title { gap: var(--space-4); margin-bottom: clamp(28px, 20px + 1.6vw, 48px); }
 .section-title__standfirst { line-height: 1.5; }
 .prose {
 max-width: var(--measure-prose);
@@ -2828,7 +2828,7 @@ color: var(--p-medio);
 display: grid;
 grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
 gap: var(--space-4);
-align-items: end;
+align-items: start;
 margin: 0;
 padding: 0;
 list-style: none;
@@ -3915,6 +3915,7 @@ text-underline-offset: 2px;
 .map-figure__caption a:hover {
 color: var(--color-accent-soft);
 }
+@media (min-width: 1024px) { .map-figure__frame { aspect-ratio: 21 / 8; } }
 .con-pigmento {
 --color-accent: var(--p-medio);
 --color-accent-soft: var(--p-medio);
@@ -3927,6 +3928,8 @@ display: grid;
 grid-row: auto;
 grid-template-rows: none;
 grid-template-columns: minmax(0, 1fr);
+align-content: stretch;
+align-items: stretch;
 gap: 0;
 padding: 0;
 overflow: hidden;
@@ -3956,7 +3959,7 @@ text-wrap: balance;
 .gabinetes-hub .card-gabinete:hover .card-gabinete__link { text-decoration-color: currentColor; }
 .gabinetes-hub .card-gabinete:has(.card-gabinete__link:focus-visible) { outline: var(--focus-ring-width) solid var(--p-medio); outline-offset: 3px; }
 @media (min-width: 900px) {
-.gabinetes-hub .card-gabinete { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 380px; }
+.gabinetes-hub .card-gabinete { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(380px, auto); }
 .gabinetes-hub .card-gabinete:nth-child(even) .card-gabinete__foto { order: 2; }
 .card-gabinete__foto { aspect-ratio: auto; position: relative; }
 .card-gabinete__foto img { position: absolute; inset: 0; }
@@ -4021,9 +4024,15 @@ background: var(--p-claro);
 html,
 body { overflow-x: clip; }
 .a-sangre {
+--canal: var(--page-padding-x);
+margin-inline: calc(-1 * var(--canal));
+padding-inline: var(--canal);
+}
+@media (min-width: 1481px) {
+.a-sangre {
+--canal: max(var(--page-padding-x), calc(50vw - var(--max-width) / 2 + var(--page-padding-x)));
 margin-inline: calc(50% - 50vw);
-padding-inline: max(var(--page-padding-x),
-calc(50vw - var(--max-width) / 2 + var(--page-padding-x)));
+}
 }
 .croma {
 display: block;
@@ -4135,7 +4144,7 @@ content: "";
 position: absolute;
 inset: auto 0 0 0;
 z-index: -1;
-height: clamp(120px, 80px + 12vw, 250px);
+height: clamp(110px, 70px + 12vw, 250px);
 background: url('../img/motivos/cromatograma.svg') right bottom / auto 100% no-repeat;
 }
 .pigmento--ambar.portada--trazo::after {
@@ -4143,7 +4152,7 @@ background-image: url('../img/motivos/cromatograma-tinta.svg');
 }
 @media (min-width: 1024px) {
 .portada--trazo { padding-bottom: clamp(64px, 40px + 5vw, 120px); }
-.portada--trazo::after { height: min(84%, 340px); }
+.portada--trazo::after { height: 88%; background-size: min(46%, 860px) auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
 .portada--trazo::after { animation: portada-trazo 1500ms var(--ease-in-out) 150ms both; }
@@ -4274,7 +4283,7 @@ transition: transform var(--dur-slower) var(--ease-out);
 .arte-plan .n3 { transition-delay: 60ms; }
 .arte-plan .n4 { transition-delay: 140ms; }
 .arte-plan .n5 { transition-delay: 220ms; }
-.arte-ecuacion { display: flex; align-items: baseline; justify-content: center; gap: 0.28em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1; color: var(--p-medio); }
+.arte-ecuacion { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: center; gap: 0.28em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1; color: var(--p-medio); }
 .arte-ecuacion span { white-space: nowrap; transition: transform var(--dur-slow) var(--ease-out); }
 .arte-ecuacion sub, .arte-ecuacion sup { font-size: 0.5em; line-height: 0; }
 .arte-ecuacion i { font-style: normal; }

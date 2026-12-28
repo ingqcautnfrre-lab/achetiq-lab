@@ -134,7 +134,7 @@
 .arte-plan .n5 { transition-delay: 220ms; }
 
 /* 4.4 Series: ley de velocidad con Arrhenius. */
-.arte-ecuacion { display: flex; align-items: baseline; justify-content: center; gap: 0.28em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1; color: var(--p-medio); }
+.arte-ecuacion { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: center; gap: 0.28em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1; color: var(--p-medio); }
 .arte-ecuacion span { white-space: nowrap; transition: transform var(--dur-slow) var(--ease-out); }
 .arte-ecuacion sub, .arte-ecuacion sup { font-size: 0.5em; line-height: 0; }
 .arte-ecuacion i { font-style: normal; }

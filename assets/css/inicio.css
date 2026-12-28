@@ -205,9 +205,9 @@
 .cinta__pista {
   display: flex;
   gap: var(--space-5);
-  margin: 0 calc(-1 * max(var(--page-padding-x), calc(50vw - var(--max-width) / 2 + var(--page-padding-x))));
-  padding: 4px max(var(--page-padding-x), calc(50vw - var(--max-width) / 2 + var(--page-padding-x))) var(--space-5);
-  scroll-padding-inline: max(var(--page-padding-x), calc(50vw - var(--max-width) / 2 + var(--page-padding-x)));
+  margin: 0 calc(-1 * var(--canal));
+  padding: 4px var(--canal) var(--space-5);
+  scroll-padding-inline: var(--canal);
   overflow-x: auto;
   scroll-snap-type: x proximity;
   overscroll-behavior-x: contain;

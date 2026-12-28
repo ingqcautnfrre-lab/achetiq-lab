@@ -47,3 +47,6 @@
 .map-figure__caption a:hover {
   color: var(--color-accent-soft);
 }
+
+/* Rediseño dic. 2026: en escritorio el mapa era una pantalla entera. */
+@media (min-width: 1024px) { .map-figure__frame { aspect-ratio: 21 / 8; } }

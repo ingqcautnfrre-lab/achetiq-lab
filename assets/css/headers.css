@@ -686,5 +686,5 @@
    secciones se retira (era lo que daba aspecto de documento).
    ═════════════════════════════════════════════════════════════ */
 .section-ruled { border-top: 0; padding-top: 0; }
-.section-title { margin-bottom: clamp(28px, 20px + 1.6vw, 48px); }
+.section-title { gap: var(--space-4); margin-bottom: clamp(28px, 20px + 1.6vw, 48px); }
 .section-title__standfirst { line-height: 1.5; }

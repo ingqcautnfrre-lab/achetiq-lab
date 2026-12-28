@@ -26,6 +26,8 @@
   grid-row: auto;
   grid-template-rows: none;
   grid-template-columns: minmax(0, 1fr);
+  align-content: stretch;
+  align-items: stretch;
   gap: 0;
   padding: 0;
   overflow: hidden;
@@ -56,7 +58,7 @@
 .gabinetes-hub .card-gabinete:has(.card-gabinete__link:focus-visible) { outline: var(--focus-ring-width) solid var(--p-medio); outline-offset: 3px; }
 
 @media (min-width: 900px) {
-  .gabinetes-hub .card-gabinete { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 380px; }
+  .gabinetes-hub .card-gabinete { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(380px, auto); }
   .gabinetes-hub .card-gabinete:nth-child(even) .card-gabinete__foto { order: 2; }
   .card-gabinete__foto { aspect-ratio: auto; position: relative; }
   .card-gabinete__foto img { position: absolute; inset: 0; }
