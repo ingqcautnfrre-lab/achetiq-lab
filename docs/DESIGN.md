@@ -97,6 +97,9 @@ components:
     padding: "20px"
 ---
 
+> **Actualización, diciembre de 2026.** El rediseño «Cromatografía» amplía la paleta (viridian y ámbar junto a cobalto y mauveína), aclara el fondo y cambia la familia de títulos a Archivo. Fraunces queda sólo en el hero del Inicio, que no se modificó. Donde este documento y `REDISENO_CROMATOGRAFIA.md` difieran, vale el segundo.
+
+
 # Design System: AChETIQ
 
 ## 1. Overview

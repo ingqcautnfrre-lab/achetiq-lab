@@ -131,7 +131,7 @@
 }
 
 /* Wordmark editorial (E02): la marca abandona el sans de UI y adopta
-   la familia display (Fraunces) en regular con --tracking-tight, el
+   la familia display (Archivo) con --tracking-tight, el
    MISMO tratamiento del wordmark del footer (footer.css §3.1). Los dos
    extremos del frame —cabecera y pie— comparten así una sola firma de
    masthead. Tamaño heredado del brand (--text-h4) para caber en la
@@ -646,7 +646,7 @@
 }
 
 .navbar-fallback__brand {
-  /* Misma firma de masthead que .navbar__wordmark (display Fraunces),
+  /* Misma firma de masthead que .navbar__wordmark (display Archivo),
      para que el fallback sin JS conserve la identidad editorial. */
   font-family: var(--font-display);
   font-size: var(--text-h4);

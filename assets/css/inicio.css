@@ -251,7 +251,7 @@
 /* ── Fotografía ampliada ── */
 .visor { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: clamp(12px, 2vw, 32px); border: 0; background: transparent; color: #FFFFFF; overflow: hidden; }
 .visor[open] { display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr) auto; grid-template-areas: "foto foto foto" "ant . sig"; gap: var(--space-3); }
-.visor::backdrop { background: color-mix(in srgb, var(--cobalto-950) 94%, transparent); animation: visor-entra 260ms var(--ease-out); }
+.visor::backdrop { background: color-mix(in srgb, var(--cobalto-950) 97%, transparent); animation: visor-entra 260ms var(--ease-out); }
 .visor.se-va::backdrop { opacity: 0; transition: opacity 240ms ease-in; }
 .visor__figura { grid-area: foto; display: grid; grid-template-rows: minmax(0, auto) auto; place-content: center; justify-items: center; gap: var(--space-4); min-height: 0; margin: 0; }
 .visor__foto { display: block; width: auto; height: auto; max-width: min(100%, 1180px); max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); object-fit: contain; border-radius: var(--radius-lg); background: var(--cobalto-900); }
