@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../../assets/css/main.bundle.css">
 
@@ -136,89 +136,95 @@
     </noscript>
   </div>
 
-  <main id="main-content" class="page" tabindex="-1">
+  <main id="main-content" class="page con-pigmento pigmento--viridian" tabindex="-1">
 
     <!-- ════════════════════════════════════════════════════════
          BREADCRUMBS
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../../">Inicio</a></li>
-        <li><a href="../recursos">Recursos académicos</a></li>
-        <li aria-current="page">Seguimiento de Carrera</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--viridian portada--trazo portada--fichas">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../">Inicio</a></li>
+            <li><a href="../recursos">Recursos académicos</a></li>
+            <li aria-current="page">Seguimiento de Carrera</li>
+          </ol>
+        </nav>
 
-    <!-- ════════════════════════════════════════════════════════
-         [1] PAGE-HEADER
-         ════════════════════════════════════════════════════════ -->
-    <header class="page-header page-header--split">
-      <div class="page-header__main">
-        <h1 class="page-header__title">Seguimiento de Carrera</h1>
-        <p class="page-header__lead">
-          Planilla para registrar el estado de cada materia, calcular el avance en la carrera y verificar correlativas del Plan 2023. Los datos quedan en tu dispositivo; AChETIQ no los almacena.
-        </p>
+        <!-- ════════════════════════════════════════════════════════
+             [1] PAGE-HEADER
+             ════════════════════════════════════════════════════════ -->
+        <header class="page-header page-header--split">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Seguimiento de Carrera</h1>
+            <p class="page-header__lead">
+              Planilla para registrar el estado de cada materia, calcular el avance en la carrera y verificar correlativas del Plan 2023. Los datos quedan en tu dispositivo; AChETIQ no los almacena.
+            </p>
+          </div>
+
+          <!-- Descargas: el Plan de estudios 2023 (Diseño Curricular oficial,
+               Ordenanza UTN) y la misma planilla de la herramienta web en
+               formatos de hoja de cálculo. Desde 1280 px el plan ocupa una
+               columna propia a la altura de las dos plantillas (headers.css
+               §2.2b). Estilo editorial (no botón sólido): superficie blanca,
+               filete de 1 px, acento. -->
+          <aside class="header-resources header-resources--con-plan" aria-label="Descargas">
+            <a class="header-resource header-resource--plan" href="../../docs/Disenio_Curricular_IQ.pdf"
+               download="Plan_2023_Ingenieria_Quimica_UTN.pdf">
+              <span class="header-resource__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 3v5h5"></path>
+                  <path d="M9 13h6"></path>
+                  <path d="M9 17h4"></path>
+                </svg>
+              </span>
+              <span class="header-resource__text">
+                <span class="header-resource__title">Plan de estudios 2023</span>
+                <span class="header-resource__meta">Diseño Curricular · PDF</span>
+              </span>
+            </a>
+
+            <a class="header-resource" href="../../assets/docs/Seguimiento_de_Carrera.xlsx" download>
+              <span class="header-resource__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 11 5 5 5-5"></path>
+                  <path d="M5 20h14"></path>
+                </svg>
+              </span>
+              <span class="header-resource__text">
+                <span class="header-resource__title">Descargar Excel</span>
+                <span class="header-resource__meta">Planilla .xlsx · Plan 2023</span>
+              </span>
+            </a>
+
+            <a class="header-resource" href="https://docs.google.com/spreadsheets/d/1MFIjuzfRVrku-i1ES4ohiMvF_bxBL6WH9wR3k5BBK5A/edit?usp=sharing"
+               target="_blank" rel="noopener noreferrer">
+              <span class="header-resource__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 4h6v6"></path>
+                  <path d="M20 4 10 14"></path>
+                  <path d="M19 14v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path>
+                </svg>
+              </span>
+              <span class="header-resource__text">
+                <span class="header-resource__title">Abrir en Google Sheets</span>
+                <span class="header-resource__meta">Copia editable online</span>
+              </span>
+            </a>
+          </aside>
+        </header>
       </div>
-
-      <!-- Descargas: el Plan de estudios 2023 (Diseño Curricular oficial,
-           Ordenanza UTN) y la misma planilla de la herramienta web en
-           formatos de hoja de cálculo. Desde 1280 px el plan ocupa una
-           columna propia a la altura de las dos plantillas (headers.css
-           §2.2b). Estilo editorial (no botón sólido): superficie blanca,
-           filete de 1 px, acento. -->
-      <aside class="header-resources header-resources--con-plan" aria-label="Descargas">
-        <a class="header-resource header-resource--plan" href="../../docs/Disenio_Curricular_IQ.pdf"
-           download="Plan_2023_Ingenieria_Quimica_UTN.pdf">
-          <span class="header-resource__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.75"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
-              <path d="M14 3v5h5"></path>
-              <path d="M9 13h6"></path>
-              <path d="M9 17h4"></path>
-            </svg>
-          </span>
-          <span class="header-resource__text">
-            <span class="header-resource__title">Plan de estudios 2023</span>
-            <span class="header-resource__meta">Diseño Curricular · PDF</span>
-          </span>
-        </a>
-
-        <a class="header-resource" href="../../assets/docs/Seguimiento_de_Carrera.xlsx" download>
-          <span class="header-resource__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.75"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v12"></path>
-              <path d="m7 11 5 5 5-5"></path>
-              <path d="M5 20h14"></path>
-            </svg>
-          </span>
-          <span class="header-resource__text">
-            <span class="header-resource__title">Descargar Excel</span>
-            <span class="header-resource__meta">Planilla .xlsx · Plan 2023</span>
-          </span>
-        </a>
-
-        <a class="header-resource" href="https://docs.google.com/spreadsheets/d/1MFIjuzfRVrku-i1ES4ohiMvF_bxBL6WH9wR3k5BBK5A/edit?usp=sharing"
-           target="_blank" rel="noopener noreferrer">
-          <span class="header-resource__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.75"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 4h6v6"></path>
-              <path d="M20 4 10 14"></path>
-              <path d="M19 14v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path>
-            </svg>
-          </span>
-          <span class="header-resource__text">
-            <span class="header-resource__title">Abrir en Google Sheets</span>
-            <span class="header-resource__meta">Copia editable online</span>
-          </span>
-        </a>
-      </aside>
-    </header>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          [2] HERRAMIENTA DE SEGUIMIENTO  (spec_seguimiento.md)

@@ -1,0 +1,124 @@
+/* ============================================================
+   AChETIQ — Cinta de fotografías y visor
+   ------------------------------------------------------------
+   Franja de color con una tira que se desplaza sola; al pulsar una
+   foto, se detiene y la amplía (assets/js/cinta.js). La enlazan
+   index.html y las cuatro páginas de gabinete. El color sale de la
+   clase .pigmento--* de la franja (portada.css §1), que el visor
+   también recibe.
+   ============================================================ */
+
+.cinta-franja {
+  background: var(--p-hondo);
+  color: #FFFFFF;
+  --noche: color-mix(in srgb, var(--p-hondo) 62%, #000000);
+  padding-block: clamp(56px, 40px + 5vw, 120px);
+  --focus-ring-color: #FFFFFF;
+}
+.encabezado--claro .titular { color: #FFFFFF; }
+.encabezado--claro .encabezado__bajada { color: var(--p-claro); }
+
+.cinta { position: relative; }
+.cinta__mandos { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); margin-bottom: var(--space-4); }
+.cinta__boton {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1.5px solid var(--p-luz);
+  border-radius: var(--radius-md);
+  background: linear-gradient(#FFFFFF, #FFFFFF) center bottom / 100% 0 no-repeat;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-size var(--dur-normal) var(--ease-out), color var(--transition-fast), opacity var(--transition-fast), transform var(--dur-instant) var(--ease-out);
+}
+.cinta__boton svg { width: 22px; height: 22px; }
+.cinta__boton:hover { background-size: 100% 100%; color: var(--p-hondo); }
+.cinta__boton:active { transform: scale(0.94); }
+.cinta__boton[hidden] { display: none; }
+.cinta__pausa { margin-right: auto; }
+.cinta__pausa.es-pausada .cinta__i-pausa,
+.cinta__pausa:not(.es-pausada) .cinta__i-marcha { display: none; }
+
+.cinta__pista {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0 calc(-1 * var(--canal));
+  padding: 8px var(--canal) var(--space-5);
+  scroll-padding-inline: var(--canal);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--p-luz) transparent;
+}
+.cinta__pista:focus-visible { outline-offset: -2px; }
+/* En marcha: sin imanes ni barra, que pelean con el movimiento continuo. */
+.cinta--ciclica .cinta__pista { scroll-snap-type: none; scrollbar-width: none; }
+.cinta--ciclica .cinta__pista::-webkit-scrollbar { display: none; }
+.cinta__item { flex: none; scroll-snap-align: start; }
+.cinta__item figure { margin: 0; }
+.cinta__item img {
+  width: auto;
+  max-width: none;
+  height: clamp(250px, 200px + 14vw, 430px);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--noche);
+}
+@media (max-width: 480px) { .cinta__item img { aspect-ratio: 4 / 3.6; } }
+.cinta__item--alta img { aspect-ratio: 9 / 10; }
+
+/* Cada fotografía es un botón: el signo «+» anuncia que se amplía. */
+.cinta__foto { position: relative; display: block; padding: 0; border: 0; border-radius: var(--radius-lg); background: none; color: var(--p-hondo); overflow: hidden; cursor: zoom-in; touch-action: pan-x pan-y; }
+.cinta__foto img { display: block; transition: transform 700ms var(--ease-out); }
+.cinta__foto > svg { position: absolute; right: var(--space-3); bottom: var(--space-3); width: 40px; height: 40px; padding: 9px; border-radius: var(--radius-md); background: #FFFFFF; transition: background-color var(--transition-fast), transform var(--dur-normal) var(--ease-out); }
+.cinta__foto:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+@media (hover: hover) {
+  .cinta__foto:hover img { transform: scale(1.04); }
+  .cinta__foto:hover > svg { background: var(--ambar-400); transform: rotate(90deg); }
+}
+/* El epígrafe se ajusta al ancho de la foto en vez de estirarla. */
+.cinta__item figcaption { width: 0; min-width: 100%; display: flex; flex-direction: column; gap: 2px; padding-top: var(--space-3); }
+.cinta__titulo { font-weight: var(--weight-semibold); color: #FFFFFF; }
+.cinta__evento { font-size: var(--text-small); color: var(--p-claro); }
+
+/* ── Fotografía ampliada ── */
+.visor { --noche: color-mix(in srgb, var(--p-hondo) 62%, #000000); position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: clamp(12px, 2vw, 32px); border: 0; background: transparent; color: #FFFFFF; overflow: hidden; }
+.visor[open] { display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr) auto; grid-template-areas: "foto foto foto" "ant . sig"; gap: var(--space-3); }
+.visor::backdrop { background: color-mix(in srgb, var(--noche) 97%, transparent); animation: visor-entra 260ms var(--ease-out); }
+.visor.se-va::backdrop { opacity: 0; transition: opacity 240ms ease-in; }
+.visor__figura { grid-area: foto; display: grid; grid-template-rows: minmax(0, auto) auto; place-content: center; justify-items: center; gap: var(--space-4); min-height: 0; margin: 0; }
+.visor__foto { display: block; width: auto; height: auto; max-width: min(100%, 1180px); max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); object-fit: contain; border-radius: var(--radius-lg); background: var(--p-hondo); }
+.visor__foto.esta-cargando { opacity: 0.35; }
+.visor__pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px var(--space-3); max-width: 60ch; text-align: center; color: var(--p-claro); }
+.visor__titulo { font-weight: var(--weight-semibold); color: #FFFFFF; }
+.visor__cuenta { font-family: var(--font-mono); font-size: var(--text-small); align-self: center; }
+.visor .cinta__boton { background-color: var(--p-hondo); }
+.visor__cerrar { position: absolute; z-index: 1; top: clamp(12px, 2vw, 32px); right: clamp(12px, 2vw, 32px); }
+.visor__anterior { grid-area: ant; }
+.visor__siguiente { grid-area: sig; }
+.visor.se-va .visor__pie, .visor.se-va .cinta__boton { opacity: 0; }
+@media (min-width: 900px) {
+  .visor[open] { grid-template: minmax(0, 1fr) / auto minmax(0, 1fr) auto; grid-template-areas: "ant foto sig"; align-items: center; gap: var(--space-6); }
+  .visor__foto { max-height: calc(100vh - 150px); }
+}
+@keyframes visor-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .visor::backdrop { animation: none; } }
+html:has(.visor[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+/* En las páginas de gabinete, entre dos secciones de texto. */
+.cinta-franja > .titular { margin-bottom: var(--space-6); color: #FFFFFF; }
+@media (min-width: 700px) {
+  .cinta-franja--breve { padding-block: clamp(48px, 36px + 3.4vw, 96px); }
+  /* Título y mandos comparten renglón. */
+  .cinta-franja--breve .cinta__mandos { width: fit-content; margin: calc(-52px - var(--space-6)) 0 var(--space-6) auto; }
+}
+
+@media print {
+  .cinta, .visor { display: none; }
+  .cinta-franja { background: none; color: inherit; }
+}

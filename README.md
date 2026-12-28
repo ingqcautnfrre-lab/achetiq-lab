@@ -56,6 +56,10 @@ generar los archivos del sitio oficial, fijar
 `BASE_URL = "https://achetiq.github.io"` en `site.config.mjs`, ejecutar
 `npm run build` y cargar el HTML regenerado en el repositorio oficial.
 
+## Rediseño
+
+El registro del rediseño de diciembre de 2026 está en `docs/REDISENO_CROMATOGRAFIA.md`.
+
 ## Contribuir
 
 Consultar `CONTRIBUTING.md` para las guías de contribución al proyecto.

@@ -1,0 +1,154 @@
+/* ============================================================
+   AChETIQ — Encabezados de sección, enlace con flecha y fichas
+   ------------------------------------------------------------
+   Rediseño «Cromatografía» (dic. 2026). Compartido por la portada y
+   el hub de Recursos: cada herramienta se presenta con un dibujo de lo
+   que contiene (portadas reales, grilla del plan, escalera de
+   McCabe-Thiele, ley de velocidad) en vez de un ícono genérico.
+   ============================================================ */
+
+/* ── 0. COMUNES ─────────────────────────────────────────────── */
+.titular {
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+.encabezado {
+  display: grid;
+  gap: var(--space-4) var(--space-12);
+  margin-bottom: clamp(28px, 20px + 2vw, 56px);
+  justify-items: start;
+}
+.encabezado__bajada {
+  max-width: 48ch;
+  font-size: var(--text-h3);
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+@media (min-width: 1024px) {
+  .encabezado { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  .encabezado > .titular { grid-row: 1 / span 2; align-self: start; }
+  .encabezado > .encabezado__bajada:last-child { grid-row: 1 / span 2; align-self: start; }
+}
+
+.flecha { width: 1.15em; height: 1.15em; flex: none; transition: transform var(--dur-normal) var(--ease-out); }
+
+/* Enlace de texto: el subrayado es el frente que avanza. */
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 4px) / 0 2px no-repeat;
+  transition: background-size var(--dur-slow) var(--ease-out), color var(--transition-fast);
+}
+.enlace-flecha:hover,
+.enlace-flecha:focus-visible { background-size: 100% 2px; color: var(--color-accent); }
+.enlace-flecha:hover .flecha,
+.enlace-flecha:focus-visible .flecha { transform: translateX(4px); }
+
+.bento { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.ficha { min-width: 0; }
+.ficha:nth-child(2) { --index: 1; }
+.ficha:nth-child(3) { --index: 2; }
+.ficha:nth-child(4) { --index: 3; }
+.ficha__enlace {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  height: 100%;
+  padding: clamp(20px, 14px + 1.4vw, 36px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(var(--p-claro), var(--p-claro)) left bottom / 100% 0 no-repeat, var(--p-velo);
+  color: var(--color-text);
+  overflow: hidden;
+  transition: background-size var(--dur-slower) var(--ease-out);
+}
+.ficha__enlace:hover,
+.ficha__enlace:focus-visible { background-size: 100% 100%, auto; color: var(--color-text); }
+.ficha__arte { flex: 1; display: grid; place-items: center; min-height: 150px; }
+.ficha__texto { padding-right: var(--space-10); }
+.ficha__nombre { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--p-medio); }
+.ficha__desc { margin-top: var(--space-2); max-width: 52ch; line-height: 1.55; }
+.ficha__enlace > .flecha { position: absolute; right: clamp(20px, 14px + 1.4vw, 36px); bottom: clamp(20px, 14px + 1.4vw, 36px); width: 26px; height: 26px; color: var(--p-medio); }
+.ficha__enlace:hover > .flecha,
+.ficha__enlace:focus-visible > .flecha { transform: translateX(4px); }
+
+@media (min-width: 700px) {
+  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ficha--apuntes { grid-column: span 7; }
+  .ficha--simulaciones { grid-column: span 5; }
+  .ficha--seguimiento { grid-column: span 5; }
+  .ficha--series { grid-column: span 7; }
+}
+@media (min-width: 1024px) {
+  .ficha--apuntes .ficha__arte, .ficha--simulaciones .ficha__arte { min-height: 300px; }
+  .ficha--seguimiento .ficha__arte, .ficha--series .ficha__arte { min-height: 190px; }
+}
+
+/* 4.1 Apuntes: portadas reales en abanico. */
+.arte-abanico { position: relative; min-height: 190px; }
+.arte-abanico img {
+  position: absolute;
+  width: min(62%, 380px);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 3px #FFFFFF, 0 12px 28px -10px rgba(9, 28, 65, 0.45);
+  transform-origin: 50% 160%;
+  transform: rotate(var(--giro));
+  transition: transform var(--dur-slower) var(--ease-out);
+}
+.arte-abanico img:nth-child(1) { --giro: -13deg; --giro-abierto: -21deg; }
+.arte-abanico img:nth-child(2) { --giro: -6.5deg; --giro-abierto: -10.5deg; }
+.arte-abanico img:nth-child(3) { --giro: 0deg; --giro-abierto: 0deg; }
+.arte-abanico img:nth-child(4) { --giro: 6.5deg; --giro-abierto: 10.5deg; }
+.arte-abanico img:nth-child(5) { --giro: 13deg; --giro-abierto: 21deg; }
+.ficha__enlace:hover .arte-abanico img,
+.ficha__enlace:focus-visible .arte-abanico img { transform: rotate(var(--giro-abierto)); }
+
+/* 4.2 Simulaciones: McCabe-Thiele calculado (α = 2,6; R = 1,9). */
+.arte-mccabe { width: min(100%, 300px); height: auto; overflow: visible; }
+.arte-mccabe path { stroke: var(--p-hondo); stroke-width: 1.6; }
+.arte-mccabe__diagonal { opacity: 0.35; }
+.arte-mccabe .arte-mccabe__curva { stroke-width: 3; }
+.arte-mccabe .arte-mccabe__operacion { stroke: var(--cobalto-700); stroke-width: 2.4; }
+.arte-mccabe .arte-mccabe__etapas { stroke: var(--mauveina-600); stroke-width: 2.4; stroke-dasharray: 1; }
+
+/* 4.3 Seguimiento: las 41 materias por nivel (8 · 8 · 10 · 8 · 7). */
+.arte-plan { width: min(100%, 380px); height: auto; }
+.arte-plan rect { fill: var(--p-pleno); transition: opacity var(--dur-slow) var(--ease-out); }
+.arte-plan .n1 { opacity: 1; }
+.arte-plan .n2 { opacity: 0.78; }
+.arte-plan .n3 { opacity: 0.5; }
+.arte-plan .n4 { opacity: 0.28; }
+.arte-plan .n5 { opacity: 0.16; }
+.ficha__enlace:hover .arte-plan rect,
+.ficha__enlace:focus-visible .arte-plan rect { opacity: 1; }
+.arte-plan .n3 { transition-delay: 60ms; }
+.arte-plan .n4 { transition-delay: 140ms; }
+.arte-plan .n5 { transition-delay: 220ms; }
+
+/* 4.4 Series: ley de velocidad con Arrhenius. */
+.arte-ecuacion { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: center; gap: 0.28em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1; color: var(--p-medio); }
+.arte-ecuacion span { white-space: nowrap; transition: transform var(--dur-slow) var(--ease-out); }
+.arte-ecuacion sub, .arte-ecuacion sup { font-size: 0.5em; line-height: 0; }
+.arte-ecuacion i { font-style: normal; }
+@media (hover: hover) {
+  .ficha__enlace:hover .arte-ecuacion span:nth-child(3) { transform: translateY(-6px); }
+  .ficha__enlace:hover .arte-ecuacion span:nth-child(4) { transform: translateY(-6px); transition-delay: 70ms; }
+  .ficha__enlace:hover .arte-ecuacion span:nth-child(5) { transform: translateY(-6px); transition-delay: 140ms; }
+}
+
+/* La escalera de etapas se traza al entrar en pantalla y otra vez al
+   señalar la ficha. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-armed .arte-mccabe__etapas { stroke-dashoffset: 1; }
+  .is-revealed .arte-mccabe__etapas { stroke-dashoffset: 0; transition: stroke-dashoffset 1600ms var(--ease-in-out) 300ms; }
+  .ficha__enlace:hover .arte-mccabe__etapas { animation: etapas 1600ms var(--ease-in-out); }
+}
+@keyframes etapas { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

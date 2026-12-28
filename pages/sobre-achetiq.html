@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../assets/css/main.bundle.css">
   <!-- Hoja específica de la página: refina las secciones rediseñadas
@@ -141,24 +141,37 @@
          BREADCRUMBS — patrón transversal §7.1 (.breadcrumbs)
          Inicio › Sobre Nosotros
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../">Inicio</a></li>
-        <li aria-current="page">Sobre Nosotros</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--cobalto portada--foto">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../">Inicio</a></li>
+            <li aria-current="page">Sobre Nosotros</li>
+          </ol>
+        </nav>
 
-    <!-- ════════════════════════════════════════════════════════
-         [3] PAGE-HEADER
-         Wireframe §2 bloque [3]. Esqueleto válido; refinamiento
-         tipográfico/de respiración queda diferido (baja prioridad).
-         ════════════════════════════════════════════════════════ -->
-    <header class="page-header">
-      <h1 class="page-header__title">Quiénes somos</h1>
-      <p class="page-header__lead">
-        Una asociación de estudiantes de Ingeniería Química de la UTN Facultad Regional Resistencia (FRRe), Resistencia, Chaco.
-      </p>
-    </header>
+        <!-- ════════════════════════════════════════════════════════
+             [3] PAGE-HEADER
+             Wireframe §2 bloque [3]. Esqueleto válido; refinamiento
+             tipográfico/de respiración queda diferido (baja prioridad).
+             ════════════════════════════════════════════════════════ -->
+        <header class="page-header">
+          <h1 class="page-header__title">Quiénes somos</h1>
+          <p class="page-header__lead">
+            Una asociación de estudiantes de Ingeniería Química de la UTN Facultad Regional Resistencia (FRRe), Resistencia, Chaco.
+          </p>
+        </header>
+      </div>
+      <figure class="portada__foto">
+        <img src="../assets/img/hero/2020-1280.webp"
+             srcset="../assets/img/hero/2020-800.webp 800w, ../assets/img/hero/2020-1280.webp 1280w"
+             sizes="(min-width: 1024px) 44vw, 92vw"
+             alt="Integrantes de AChETIQ sostienen la bandera de la asociación"
+             width="1280" height="720" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          PESTAÑAS EN PÁGINA — Asociación · Galería
@@ -439,7 +452,7 @@
          contacto; «Conocé los gabinetes» (secundario outline) →
          gabinetes.
          ════════════════════════════════════════════════════════ -->
-    <section class="cta-final" aria-labelledby="cta-sumate-title">
+    <section class="cta-final a-sangre pigmento--mauveina" aria-labelledby="cta-sumate-title">
       <h2 class="cta-final__title" id="cta-sumate-title">Sumate a AChETIQ</h2>
       <p class="cta-final__lead">
         Participá en los gabinetes de trabajo, accedé a recursos académicos y conectá con otros estudiantes de Ingeniería Química.
@@ -463,8 +476,9 @@
          PANEL «GALERÍA»
          Archivo cronológico de carpetas compartidas de Google Drive,
          agrupadas por año y ordenadas de la más reciente a la más
-         antigua. Lista limpia y sin bordes (.gallery-archive,
-         lists.css §5.7) con tokens del sistema; cada enlace abre en
+         antigua. Cada carpeta lleva en portada una fotografía propia
+         (.gallery-archive__item--portada, lists.css §5.7); procedencia
+         en docs/REDISENO_CROMATOGRAFIA.md §6. Cada enlace abre en
          una pestaña nueva (target="_blank" + rel="noopener
          noreferrer"). Oculto por defecto: lo activa el enrutado por
          hash de sobre-achetiq.js cuando la URL trae #galeria.
@@ -497,13 +511,38 @@
 
       <div class="gallery-archive">
 
-        <section class="gallery-archive__group" aria-labelledby="galeria-2025">
+        <section class="gallery-archive__group pigmento--mauveina" aria-labelledby="galeria-2026">
+          <h3 class="gallery-archive__year" id="galeria-2026">2026</h3>
+          <ul class="gallery-archive__list" role="list">
+            <li class="gallery-archive__item gallery-archive__item--portada">
+              <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1uxdYW6-XdPAYc4LJU7_uCHkvrh03TIRd?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/salta-escenario-2026-720.webp" alt="" width="720" height="383" loading="lazy" decoding="async">
+                <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
+                <span class="gallery-archive__title">XXIX CoNEIQ Salta</span>
+                <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
+                <span class="sr-only">(abre en una pestaña nueva)</span>
+              </a>
+            </li>
+            <li class="gallery-archive__item gallery-archive__item--portada">
+              <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1GaiQXHbas9PFi7KgxLM-wIR4_JKbv-5G?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/joreiq-credenciales-2026-720.webp" alt="" width="720" height="405" loading="lazy" decoding="async">
+                <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
+                <span class="gallery-archive__title">IV JoREIQ NEA</span>
+                <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
+                <span class="sr-only">(abre en una pestaña nueva)</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="gallery-archive__group pigmento--cobalto" aria-labelledby="galeria-2025">
           <h3 class="gallery-archive__year" id="galeria-2025">2025</h3>
           <ul class="gallery-archive__list" role="list">
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/18HWRKRfdPP5VJpamcsuGtpgC8gLkiEo_?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/hero/2025-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
-                <span class="gallery-archive__title">CoNEIQ 2025</span>
+                <span class="gallery-archive__title">XXVIII CoNEIQ Misiones</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
@@ -511,13 +550,14 @@
           </ul>
         </section>
 
-        <section class="gallery-archive__group" aria-labelledby="galeria-2024">
+        <section class="gallery-archive__group pigmento--viridian" aria-labelledby="galeria-2024">
           <h3 class="gallery-archive__year" id="galeria-2024">2024</h3>
           <ul class="gallery-archive__list" role="list">
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/162Dm2XYh48CEd6TMAH4G_cwFiIW1SNoX?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/congresos/quimica-cosmetica-coneiq-2024.webp" alt="" width="920" height="613" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
-                <span class="gallery-archive__title">CoNEIQ 2024</span>
+                <span class="gallery-archive__title">XXVII CoNEIQ Chaco</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
@@ -525,19 +565,21 @@
           </ul>
         </section>
 
-        <section class="gallery-archive__group" aria-labelledby="galeria-2023">
+        <section class="gallery-archive__group pigmento--ambar" aria-labelledby="galeria-2023">
           <h3 class="gallery-archive__year" id="galeria-2023">2023</h3>
           <ul class="gallery-archive__list" role="list">
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/118uWkbAJ_8-FOu7Zj8Q3Gw-l7licUpmn?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/congresos/panificados-curso-2023.webp" alt="" width="920" height="613" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Curso Tecnología de los Panificados</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
             </li>
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1kQjtsklRJkEWgHSUdfabcbbdZ80p-SM1?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/cumple-2023-720.webp" alt="" width="720" height="407" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Cumpleaños 2023</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
@@ -547,11 +589,12 @@
           </ul>
         </section>
 
-        <section class="gallery-archive__group" aria-labelledby="galeria-2019">
+        <section class="gallery-archive__group pigmento--mauveina" aria-labelledby="galeria-2019">
           <h3 class="gallery-archive__year" id="galeria-2019">2019</h3>
           <ul class="gallery-archive__list" role="list">
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1gq2d9GhIQ6szILG9HMmCZhaZGoUcYrhB?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/recepcion-2019-720.webp" alt="" width="720" height="432" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Recepción Ingeniería 2019</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
@@ -561,43 +604,48 @@
           </ul>
         </section>
 
-        <section class="gallery-archive__group" aria-labelledby="galeria-2018">
+        <section class="gallery-archive__group pigmento--cobalto" aria-labelledby="galeria-2018">
           <h3 class="gallery-archive__year" id="galeria-2018">2018</h3>
           <ul class="gallery-archive__list" role="list">
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1dYKk-eyQIdKa-F4L5cxkxARTHcLe-OTN?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/actividades-afiche-2018-720.webp" alt="" width="720" height="405" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Actividades 2018</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
             </li>
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1q2H9xblNEOt6z0TSzkRsMEhnBqzKWyC6?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/joreiq-auditorio-2018-720.webp" alt="" width="720" height="443" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">JoREIQ</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
             </li>
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1DMpNG4g248SbMZYKSCR8tfuhSmtJKi8K?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/preconeiq-laboratorio-2018-720.webp" alt="" width="720" height="405" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">PreCoNEIQ</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
             </li>
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1zxoZ9Nig35U3Ik2n8sljJMYN8WobUWNf?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/comision-reunion-2018-720.webp" alt="" width="720" height="405" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Comisión Organizadora</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
             </li>
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1DyNxWAm2BHQT24QrH4KrF7dXjzglQG4n?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/recreativo-laguna-2018-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Recreativo</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
@@ -607,19 +655,21 @@
           </ul>
         </section>
 
-        <section class="gallery-archive__group" aria-labelledby="galeria-2015">
+        <section class="gallery-archive__group pigmento--viridian" aria-labelledby="galeria-2015">
           <h3 class="gallery-archive__year" id="galeria-2015">2015</h3>
           <ul class="gallery-archive__list" role="list">
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1hyshzlxeGGMX7vVAp0JiXKTwrwBbE0y2?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/cumple-torta-2015-720.webp" alt="" width="720" height="432" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Cumpleaños 2015</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
             </li>
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1meqq8j2IWc6K9PX8sxNY35uOc6hvyT08?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/solidario-festejo-2015-720.webp" alt="" width="720" height="508" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Gabinete Solidario</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
@@ -629,27 +679,30 @@
           </ul>
         </section>
 
-        <section class="gallery-archive__group" aria-labelledby="galeria-2014">
+        <section class="gallery-archive__group pigmento--ambar" aria-labelledby="galeria-2014">
           <h3 class="gallery-archive__year" id="galeria-2014">2014</h3>
           <ul class="gallery-archive__list" role="list">
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1mrfNInTmpCp6GdHsP_djJ-hIkM0LxOag?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/congresos/comision-organizadora-coneiq-2014.webp" alt="" width="920" height="517" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">CoNEIQ 2014 Resistencia</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
             </li>
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/1tYW9k4na27pHIp6dGKoYSLsMnxaZCTxf?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/congresos/gabinete-solidario-2015.webp" alt="" width="920" height="690" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Gabinete Solidario</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>
                 <span class="sr-only">(abre en una pestaña nueva)</span>
               </a>
             </li>
-            <li class="gallery-archive__item">
+            <li class="gallery-archive__item gallery-archive__item--portada">
               <a class="gallery-archive__link" href="https://drive.google.com/drive/folders/18kZinGtBQWsI6jazrkR3BUZli3o4wiaU?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <img class="gallery-archive__portada" src="../assets/img/actividades/elecciones-2014-720.webp" alt="" width="720" height="421" loading="lazy" decoding="async">
                 <svg class="gallery-archive__icon" aria-hidden="true" focusable="false"><use href="#ga-folder"/></svg>
                 <span class="gallery-archive__title">Elecciones</span>
                 <svg class="gallery-archive__arrow" aria-hidden="true" focusable="false"><use href="#ga-arrow"/></svg>

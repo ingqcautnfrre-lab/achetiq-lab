@@ -1,193 +1,74 @@
 /* ============================================================
-   AChETIQ — Bloques CTA (cta.css)
+   AChETIQ — Llamada a la acción final (.cta-final)
    ------------------------------------------------------------
-   Versión: 1.0 · Fase 2 — Desarrollo front-end
-   Fundamento: FASE_1_Wireframes.md §1 [8], §2 [9], §3 [6], §4 [7]
-               (CTA «Sumate a AChETIQ» / «Querés integrar un
-               gabinete?» / «Aportar material»).
+   Rediseño «Cromatografía» (dic. 2026): de tarjeta centrada a banda
+   de borde a borde, alineada con la columna del sitio, que cierra la
+   página contra el pie. Toma el pigmento de la sección (.pigmento--*)
+   y usa siempre su tono más hondo, con texto blanco.
 
-   El catálogo (FASE_1_Catalogo_Componentes.md) describe estos
-   cierres de página como «bloque dedicado, fondo --color-accent»
-   sin componentizarlos. Esta hoja formaliza la variante de fondo
-   primario (la única usada en index.html y pages/sobre-achetiq.html
-   por ahora). Cuando entren en alcance las variantes de fondo
-   panel (gabinetes) y otras, se añaden aquí como modificadores.
-
-   Mobile-first. Cero hex y cero familias literales: todo deriva
-   de tokens.css.
+   MARKUP
+     <section class="cta-final a-sangre pigmento--mauveina">
+       [<img class="cta-final__foto" alt="">]   sólo con --foto
+       h2.cta-final__title · p.cta-final__lead
+       a.cta-final__email · div.cta-final__actions
+     </section>
    ============================================================ */
-
-
-/* ─────────────────────────────────────────────────────────────
-   CTA FINAL — .cta-final
-   ─────────────────────────────────────────────────────────────
-   Bloque de cierre de página: fondo --color-accent, contenido
-   centrado, botones con paleta invertida para mantener contraste
-   y jerarquía contra el fondo oscuro.
-
-   CONTRASTE WCAG (paleta Cobalto & Mauveína, documentada en tokens):
-     · --color-on-accent sobre --color-accent ≈ 8.4 : 1 — AAA para
-       texto normal y grande.
-     · .btn-primary invertido (texto --color-accent sobre
-       --color-on-accent) mantiene el mismo ratio.
-     · .btn-secondary outline (texto --color-on-accent + borde
-       --color-on-accent sobre --color-accent) idem.
-   ───────────────────────────────────────────────────────────── */
-
 .cta-final {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-4);
-
-  /* Panel estático de cierre: elevación plana (sin borde ni sombra)
-     — contrato de elevación S2. El relleno es un degradado cobalto
-     de UN SOLO matiz —cobalto-700 ahondado hacia cobalto-950 al
-     pie—, mezclado en oklab para oscurecer sin desviar el tono. Da
-     profundidad de «panel de instrumento» sin introducir sombra ni
-     calidez (Regla de la Sombra Fría / Porcelana Fría intactas);
-     el blanco mantiene ≥8.7:1 en todo el tramo. */
-  background:
-    linear-gradient(
-      168deg,
-      var(--color-accent) 0%,
-      color-mix(in oklab, var(--color-accent) 86%, var(--cobalto-950)) 100%
-    );
-  color: var(--color-on-accent);
-
-  border-radius: var(--radius-lg);
-  /* Padding fluido (S3): respiración vertical estándar de sección
-     (token global, 48 → 64 px) y 24 → 48 px lateral entre 360 y
-     1480 px de viewport. Absorbe el salto @media de 768 px que
-     vivía al final de esta hoja. */
-  padding: var(--section-pad-y)
-           clamp(24px, 16.29px + 2.14vw, 48px);
-  /* Respiración de sección del contrato de ritmo S2 (colapsa con
-     el margen de la sección anterior, no se duplica). */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
   margin-top: var(--section-gap);
+  margin-bottom: calc(-1 * var(--section-gap));
+  padding-block: clamp(56px, 40px + 5vw, 128px);
+  background: var(--p-hondo);
+  color: #FFFFFF;
 }
-
-/* Título del CTA. H2 hereda su escala y familia de los estilos
-   globales (main.css §3); aquí sólo cambia color y limita ancho
-   para forzar quiebre en zona de máxima legibilidad. */
-.cta-final__title {
-  color: var(--color-on-accent);
-  max-width: var(--measure-title);
+.cta-final::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  height: 70%;
+  max-height: 320px;
+  background: url('../img/motivos/cromatograma.svg') right bottom / auto 100% no-repeat;
+  opacity: 0.4;
 }
+.cta-final__title { color: #FFFFFF; font-size: var(--text-display); line-height: var(--leading-tight); max-width: 16ch; text-wrap: balance; }
+.cta-final__lead { font-size: var(--text-h3); line-height: 1.55; color: rgba(255, 255, 255, 0.9); max-width: 46ch; }
+.cta-final__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
 
-.cta-final__lead {
-  font-family: var(--font-body);
-  font-size: var(--text-h4);
-  line-height: var(--leading-relaxed);
-  color: var(--color-on-accent);
-  max-width: var(--measure-narrow);
-}
+.cta-final .btn { padding: var(--space-4) var(--space-6); font-size: var(--text-body); }
+.cta-final .btn-primary { --btn-fondo: #FFFFFF; --btn-frente: var(--p-claro); --btn-tinta: var(--p-hondo); --btn-tinta-hover: var(--p-hondo); }
+.cta-final .btn-secondary { --btn-frente: #FFFFFF; --btn-tinta: #FFFFFF; --btn-tinta-hover: var(--p-hondo); border-color: rgba(255, 255, 255, 0.7); }
 
-/* Contenedor de botones. flex-wrap permite a los CTAs colapsar
-   a múltiples filas en mobile sin quebrar el centrado. */
-.cta-final__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
+.cta-final a:not(.btn):not(.cta-final__email) { color: #FFFFFF; text-decoration: underline; text-underline-offset: 0.2em; }
+.cta-final a:not(.btn):not(.cta-final__email):hover { text-decoration-thickness: 2px; }
 
-/* Inversión de botones sobre fondo de acento. Los .btn globales
-   (tokens.css §COMPONENTE — BOTÓN) están pensados para fondo
-   claro: .btn-primary usa --color-cta (mauveína) y .btn-secondary
-   borde --color-accent. Sobre fondo --color-accent, la mauveína
-   resulta cromáticamente ruidosa y el outline cobalto desaparece;
-   por eso aquí cambiamos a paleta clara (--color-on-accent). */
-.cta-final .btn-primary {
-  background: var(--color-on-accent);
-  color: var(--color-accent);
-}
-
-.cta-final .btn-secondary {
-  background: transparent;
-  color: var(--color-on-accent);
-  border: 1px solid var(--color-on-accent);
-}
-
-
-/* ── Enlace inline sobre superficie invertida ─────────────────
-   El <a> de mailto: en .cta-final__lead hereda el color global
-   `a { color: var(--color-accent) }` (cobalto #1344A5), que se
-   camufla completamente contra el fondo --color-accent (mismo
-   cobalto). Forzamos --color-surface-white (8.7:1 sobre
-   --color-accent — AAA) y añadimos subrayado explícito para que
-   el vínculo sea reconocible como acción sin depender del color. */
-.cta-final a:not(.btn):not(.cta-final__email) {
-  color: var(--color-surface-white);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  transition: opacity var(--transition-fast);
-}
-
-.cta-final a:not(.btn):not(.cta-final__email):hover {
-  opacity: 0.75;
-  text-decoration-thickness: 2px;
-}
-
-
-/* ── Canal de contacto — lectura mono del correo institucional ────
-   El correo institucional se compone como una «lectura de
-   instrumento» en la tercera voz tipográfica (Geist Mono): el dato
-   de contacto exacto, en blanco puro sobre el cobalto, ubicado entre
-   el lead y la acción. Es un enlace mailto: con glifo de sobre y
-   subrayado explícito —afordancia no cromática (principio 3): se
-   reconoce como acción sin depender del color—. El anillo de foco lo
-   cubre la regla global, que en .cta-final ya conmuta a
-   --focus-ring-color-inverse (focus.css §2). El padding asegura un
-   objetivo táctil ≥24 px (WCAG 2.5.8) sin que parezca un botón: ni
-   relleno ni borde, solo la mono blanca lo distingue de la acción. */
-.cta-final__email {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  max-width: 100%;
-  margin-top: var(--space-1);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-md);
-
-  font-family: var(--font-mono);
-  font-size: clamp(0.8125rem, 0.776rem + 0.16vw, 0.9375rem);
-  line-height: 1.45;
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-surface-white);
-  text-decoration: none;
-}
-
-.cta-final__email-icon {
-  width: 1.1em;
-  height: 1.1em;
-  flex: none;
-  opacity: 0.8;
-  transition: opacity var(--transition-fast);
-}
-
-.cta-final__email-address {
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, var(--color-surface-white) 50%, transparent);
-  transition: text-decoration-color var(--transition-fast),
-              text-decoration-thickness var(--transition-fast);
-}
-
+.cta-final__email { display: inline-flex; align-items: center; gap: var(--space-3); max-width: 100%; padding-block: var(--space-2); font-size: var(--text-h4); font-weight: var(--weight-medium); color: #FFFFFF; }
+.cta-final__email:hover { color: #FFFFFF; }
+.cta-final__email-icon { width: 1.25em; height: 1.25em; flex: none; color: var(--p-luz); }
+.cta-final__email-address { overflow-wrap: anywhere; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; transition: background-size var(--dur-slow) var(--ease-out); }
 .cta-final__email:hover .cta-final__email-address,
-.cta-final__email:focus-visible .cta-final__email-address {
-  text-decoration-color: var(--color-surface-white);
-  text-decoration-thickness: 2px;
-}
+.cta-final__email:focus-visible .cta-final__email-address { background-size: 100% 3px; }
 
-.cta-final__email:hover .cta-final__email-icon,
-.cta-final__email:focus-visible .cta-final__email-icon {
-  opacity: 1;
+/* Con fotografía: la imagen ocupa el lado derecho virada al pigmento
+   y se funde hacia el texto. En el teléfono queda arriba. */
+.cta-final--foto::after { display: none; }
+.cta-final__foto { position: absolute; inset: 0 0 auto 0; z-index: -2; width: 100%; height: 300px; object-fit: cover; }
+.cta-final--foto { padding-top: 250px; }
+.cta-final--foto::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  height: 301px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--p-hondo) 25%, transparent), var(--p-hondo) 96%);
 }
-
+@media (min-width: 1024px) {
+  .cta-final--foto { padding-block: clamp(96px, 60px + 6vw, 168px); }
+  .cta-final__foto { inset: 0 0 0 auto; width: 62%; height: 100%; }
+  .cta-final--foto::before { inset: 0 0 0 auto; width: 62.5%; height: 100%; background: linear-gradient(to right, var(--p-hondo) 2%, color-mix(in srgb, var(--p-hondo) 62%, transparent) 38%, color-mix(in srgb, var(--p-hondo) 12%, transparent)); }
+}

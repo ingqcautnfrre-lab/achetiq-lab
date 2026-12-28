@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../../assets/css/main.bundle.css">
 
@@ -134,25 +134,31 @@
     </noscript>
   </div>
 
-  <main id="main-content" class="page" tabindex="-1">
+  <main id="main-content" class="page con-pigmento pigmento--ambar" tabindex="-1">
 
     <!-- ════════════════════════════════════════════════════════
          BREADCRUMBS — Inicio › Recursos académicos › Simulaciones
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../../">Inicio</a></li>
-        <li><a href="../recursos">Recursos académicos</a></li>
-        <li aria-current="page">Simulaciones</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--ambar portada--trazo">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../">Inicio</a></li>
+            <li><a href="../recursos">Recursos académicos</a></li>
+            <li aria-current="page">Simulaciones</li>
+          </ol>
+        </nav>
 
-    <header class="page-header">
-      <h1 class="page-header__title">Simulaciones</h1>
-      <p class="page-header__lead">
-        Simuladores interactivos de los métodos de cálculo de la carrera, organizados por materia del Plan 2023. Cada uno permite modificar las variables de diseño y observar en tiempo real su efecto sobre la construcción y los resultados.
-      </p>
-    </header>
+        <header class="page-header">
+          <h1 class="page-header__title">Simulaciones</h1>
+          <p class="page-header__lead">
+            Simuladores interactivos de los métodos de cálculo de la carrera, organizados por materia del Plan 2023. Cada uno permite modificar las variables de diseño y observar en tiempo real su efecto sobre la construcción y los resultados.
+          </p>
+        </header>
+      </div>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          GRILLA DE MATERIAS — data-loader="simulaciones"

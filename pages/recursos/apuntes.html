@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../../assets/css/main.bundle.css">
 
@@ -142,23 +142,29 @@
          BREADCRUMBS — patrón transversal §6
          Inicio › Recursos académicos › Apuntes Académicos
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../../">Inicio</a></li>
-        <li><a href="../recursos">Recursos académicos</a></li>
-        <li aria-current="page">Apuntes Académicos</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--cobalto portada--trazo">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../">Inicio</a></li>
+            <li><a href="../recursos">Recursos académicos</a></li>
+            <li aria-current="page">Apuntes Académicos</li>
+          </ol>
+        </nav>
 
-    <!-- ════════════════════════════════════════════════════════
-         [1] PAGE-HEADER
-         ════════════════════════════════════════════════════════ -->
-    <header class="page-header">
-      <h1 class="page-header__title">Apuntes Académicos</h1>
-      <p class="page-header__lead">
-        Cada materia del Plan 2023 enlaza a su carpeta de Google Drive, donde la comisión reúne apuntes, guías de ejercicios y bibliografía aportados por la comunidad estudiantil. Seleccioná una materia para abrir su carpeta en una pestaña nueva.
-      </p>
-    </header>
+        <!-- ════════════════════════════════════════════════════════
+             [1] PAGE-HEADER
+             ════════════════════════════════════════════════════════ -->
+        <header class="page-header">
+          <h1 class="page-header__title">Apuntes Académicos</h1>
+          <p class="page-header__lead">
+            Cada materia del Plan 2023 enlaza a su carpeta de Google Drive, donde la comisión reúne apuntes, guías de ejercicios y bibliografía aportados por la comunidad estudiantil. Seleccioná una materia para abrir su carpeta en una pestaña nueva.
+          </p>
+        </header>
+      </div>
+    </div>
 
     <!-- Cuenta regresiva de apertura RETIRADA: la sección ya está
          abierta y el contador quedaba pintado por un instante hasta
@@ -227,7 +233,7 @@
          académico». Ambos datos quedan literales en el HTML
          para que funcionen también con JS deshabilitado.
          ════════════════════════════════════════════════════════ -->
-    <section class="cta-final" aria-labelledby="cta-aportar-title">
+    <section class="cta-final a-sangre pigmento--cobalto" aria-labelledby="cta-aportar-title">
       <h2 class="cta-final__title" id="cta-aportar-title">¿Querés aportar material?</h2>
       <p class="cta-final__lead">
         Si tenés apuntes, guías resueltas o material de estudio que pueda servirle a otros estudiantes, escribinos. Todo aporte queda disponible para la comunidad y se acredita al autor original. El correo abre con el asunto «Envío de material académico» ya cargado.

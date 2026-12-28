@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../assets/css/main.bundle.css">
 
@@ -135,24 +135,37 @@
          BREADCRUMBS — patrón transversal §7.1 (.breadcrumbs)
          Inicio › Gabinetes
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../">Inicio</a></li>
-        <li aria-current="page">Gabinetes</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--mauveina portada--foto">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../">Inicio</a></li>
+            <li aria-current="page">Gabinetes</li>
+          </ol>
+        </nav>
 
-    <!-- ════════════════════════════════════════════════════════
-         [3] PAGE-HEADER — «Nuestros gabinetes» es el H1 y la apertura
-         de la página (la antigua cabecera «Cómo nos organizamos» se
-         retiró: el hub abre directamente sobre su contenido).
-         ════════════════════════════════════════════════════════ -->
-    <header class="page-header">
-      <h1 class="page-header__title">Nuestros gabinetes</h1>
-      <p class="page-header__lead">
-        Cuatro equipos abiertos a todo socio activo que sostienen la actividad académica, los eventos institucionales, la comunicación pública y los proyectos solidarios de la asociación.
-      </p>
-    </header>
+        <!-- ════════════════════════════════════════════════════════
+             [3] PAGE-HEADER — «Nuestros gabinetes» es el H1 y la apertura
+             de la página (la antigua cabecera «Cómo nos organizamos» se
+             retiró: el hub abre directamente sobre su contenido).
+             ════════════════════════════════════════════════════════ -->
+        <header class="page-header">
+          <h1 class="page-header__title">Nuestros gabinetes</h1>
+          <p class="page-header__lead">
+            Cuatro equipos abiertos a todo socio activo que sostienen la actividad académica, los eventos institucionales, la comunicación pública y los proyectos solidarios de la asociación.
+          </p>
+        </header>
+      </div>
+      <figure class="portada__foto">
+        <img src="../assets/img/actividades/actividades-afiche-2018-1280.webp"
+             srcset="../assets/img/actividades/actividades-afiche-2018-720.webp 720w, ../assets/img/actividades/actividades-afiche-2018-1280.webp 1280w"
+             sizes="(min-width: 1024px) 44vw, 92vw"
+             alt="Integrantes de AChETIQ posan junto al afiche de la asociación sobre un escenario, en 2018"
+             width="1280" height="720" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          [5] GABINETES DE TRABAJO — Wireframe §3 bloque [5]
@@ -175,7 +188,7 @@
     <!-- ════════════════════════════════════════════════════════
          [6] CTA — CÓMO SUMARTE — Wireframe §3 bloque [6]
          ════════════════════════════════════════════════════════ -->
-    <section class="cta-final" aria-labelledby="cta-sumate-title">
+    <section class="cta-final a-sangre pigmento--mauveina" aria-labelledby="cta-sumate-title">
       <h2 class="cta-final__title" id="cta-sumate-title">¿Querés integrar un gabinete?</h2>
       <p class="cta-final__lead">
         La participación en los gabinetes está abierta a todo socio activo de AChETIQ. Escribinos contándonos cuál te interesa.

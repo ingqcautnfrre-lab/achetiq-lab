@@ -20,382 +20,8 @@
    headers.css.
    ============================================================ */
 
-
-/* ─────────────────────────────────────────────────────────────
-   Ritmo vertical común a ambas subsecciones
-   ─────────────────────────────────────────────────────────────
-   Padding vertical generoso (96–128 px en desktop, equivalente a
-   py-24 / md:py-32). Se escala por breakpoint con la misma
-   idiomática del hero (calc sobre --space-16) y se expone como
-   custom property local para mantener una sola fuente de verdad
-   entre las dos subsecciones.
-   ───────────────────────────────────────────────────────────── */
-
-/* Padding INTERNO de la plancha tonal de gabinetes. El valor previo
-   (64 → 128 px) duplicaba el ritmo del resto de las secciones y, al
-   sumarse al --section-gap (94 px) que la rodea, dejaba bandas
-   azules vacías de ~126 px arriba y abajo del contenido (el panel
-   se leía cavernoso). Se alinea con --section-pad-y (48 → 64 px),
-   el mismo ritmo vertical interno que usan las demás secciones, de
-   modo que la plancha «abraza» su contenido sin perder presencia. */
-.gabinetes-feature {
-  --feature-pad-y: var(--section-pad-y);
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   A.  QUIÉNES SOMOS — .about-intro
-   ─────────────────────────────────────────────────────────────
-   Grilla 50/50 en desktop con la imagen extendida sólo por su borde
-   derecho hasta el borde del viewport; una sola columna en mobile
-   (texto primero, imagen debajo).
-   ───────────────────────────────────────────────────────────── */
-
-.about-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-12);                 /* 48 px — gap-12 */
-  align-items: center;
-  /* E01: el aire superior lo da .section-ruled--mast (filete de
-     tinta + padding-top); el inferior, la separación de sección
-     (--section-gap) hacia la plancha de gabinetes. */
-  width: 100%;                          /* la grilla llena el ancho del contenedor (.page) */
-}
-
-/* AJUSTE S3 (auditoría): a 768 px las dos columnas 6.5fr/9fr
-   dejaban el texto en ≈250 px (~28 caracteres por línea). Tablet
-   portrait queda en una columna; el paso a dos columnas se retrasa
-   a 1024 px con reparto parejo, y la asimetría editorial 6.5/9 se
-   reserva para ≥ 1280 px, donde la columna de texto conserva una
-   medida de lectura digna (> 45 caracteres). */
-@media (min-width: 1024px) {
-  .about-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-12);               /* 48 px */
-  }
-}
-
-@media (min-width: 1280px) {
-  .about-intro {
-    grid-template-columns: minmax(0, 6.5fr) minmax(0, 9fr);
-    gap: var(--space-16);               /* 64 px — md:gap-16 */
-  }
-}
-
-.about-intro__text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
-}
-
-/* Titular display: la apertura se sirve del componente compartido
-   .section-title --display (headers.css §2.3) — sin eyebrow encima
-   (doctrina cero-eyebrow; la antigua utilidad .eyebrow se retiró). El
-   margin-bottom del .section-title (--header-gap) suma a la pila flex
-   la respiración cabecera → lead. */
-
-/* Lead: mayor tamaño (text-xl) y medida ~62ch. */
-.about-intro__lead {
-  font-size: var(--text-h3);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-soft);
-  max-width: var(--measure-prose);
-}
-
-/* Cuerpo: tamaño base, misma medida. */
-.about-intro__body {
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-soft);
-  max-width: var(--measure-prose);
-}
-
-/* CTA con flecha. Color de acento (rol «texto de enlace» del
-   sistema), no la mauveína --color-cta (reservada a botones de
-   acción primaria). */
-.about-intro__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: var(--weight-medium);
-  color: var(--color-accent);
-}
-
-.about-intro__cta:hover {
-  color: var(--color-accent-soft);
-}
-
-.about-intro__cta-icon {
-  width: 1em;
-  height: 1em;
-  flex: none;
-  transition: transform var(--transition-fast);
-}
-
-.about-intro__cta:hover .about-intro__cta-icon,
-.about-intro__cta:focus-visible .about-intro__cta-icon {
-  transform: translateX(var(--space-1));
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   Imagen + primitiva de revelado por scroll
-   ─────────────────────────────────────────────────────────────
-   La imagen (object-cover) se revela de izquierda a derecha
-   retrayendo un velo (clip-path inset) con fundido de opacidad,
-   controlado por assets/js/scroll-reveal.js.
-
-   Estado por defecto = REVELADO. El estado inicial oculto lo
-   aporta .scroll-reveal--armed (states.css §10.3, hoja del
-   bundle), que el JS añade SÓLO si va a animar (no bajo
-   prefers-reduced-motion, no sin JS).
-   ───────────────────────────────────────────────────────────── */
-
-.about-intro__figure {
-  position: relative;
-  margin: 0;
-  width: 100%;                          /* llena el ancho de su columna */
-  justify-self: stretch;                /* y se estira a ras del borde de la celda */
-  aspect-ratio: 16 / 9;                  /* panorámica suave; contenida en su columna (no sangra) */
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--color-border-soft);   /* fondo mientras carga la imagen */
-}
-
-/* ── Desplazamiento horizontal de la imagen (solo desktop ≥768) ──────────
-   Controla CUÁNTO se corre la imagen hacia la derecha respecto de su columna,
-   SIN cambiar su tamaño (es un translate, no reacomoda nada).
-     ·  0px            → contenida, sin moverse (estado actual).
-     ·  valor positivo → la acerca al borde derecho de la página.
-     ·  valor negativo → la corre hacia la izquierda (hacia el texto).
-   Lo que se salga del viewport se recorta con overflow-x: clip → nunca
-   genera scroll horizontal ni rompe el navbar sticky. */
-/* AJUSTE S3: el corrimiento acompaña a la asimetría 6.5/9, que
-   ahora arranca en 1280 px (ver grid de .about-intro). Entre 1024
-   y 1279 px la imagen queda contenida en su columna pareja. */
-@media (min-width: 1280px) {
-  .about-intro__figure {
-    --shift-right: 0px;                 /* ← AJUSTÁ ESTE VALOR */
-    transform: translateX(var(--shift-right));
-  }
-
-  /* Contención anti-scroll: debe ir en html Y body. Sólo en body no
-     alcanza a contener el desbordamiento del translate. `clip` no crea
-     contenedor de scroll → no rompe el navbar `position: sticky`. */
-  html, body { overflow-x: clip; }
-}
-
-.about-intro__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Tratamiento de marca discreto: velo con un sutil tinte primario
-   que se desvanece en diagonal. Se reafinará al colocar la imagen
-   institucional definitiva. */
-.about-intro__img-tint {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    155deg,
-    color-mix(in srgb, var(--color-accent) 24%, transparent) 0%,
-    color-mix(in srgb, var(--color-accent) 8%, transparent) 42%,
-    transparent 100%
-  );
-}
-
-/* Estado «armado» del scroll-reveal: movido a states.css §10.3
-   (hoja compartida del bundle) al extender el efecto a páginas
-   que no cargan esta hoja por-página. */
-
-
-/* ─────────────────────────────────────────────────────────────
-   B.  NUESTROS GABINETES — índice editorial (.gabinetes-feature)
-   ─────────────────────────────────────────────────────────────
-   E01 — REDISEÑO. La grilla de cuatro tarjetas idénticas (ícono +
-   título + texto, el reflejo de «fábrica de tarjetas») se reemplaza
-   por un ÍNDICE EDITORIAL: las cuatro líneas de trabajo se listan
-   como las entradas de un sumario, separadas por filetes hairline
-   —no por cajas—. La sección protagónica del cuerpo descansa sobre
-   una PLANCHA TONAL fría derivada del cobalto (--color-surface-accent)
-   que sangra hasta los bordes de la columna, plana (sin borde, radio
-   ni sombra): el tono da el ritmo, la línea da la estructura.
-   ───────────────────────────────────────────────────────────── */
-
-.gabinetes-feature {
-  /* Plancha tonal: lavado cobalto frío, plana. Sangra hasta los
-     bordes de .page neutralizando su padding lateral (margin
-     negativo = --page-padding-x) y lo restituye como padding propio,
-     de modo que el contenido del índice queda alineado con el resto
-     de las secciones. No genera scroll: el borde de la plancha cae
-     exactamente sobre el borde de la columna .page. */
-  background: var(--color-surface-accent);
-  margin-inline: calc(-1 * var(--page-padding-x));
-  padding-inline: var(--page-padding-x);
-  padding-block: var(--feature-pad-y);
-}
-
-/* El encabezado (titular display + standfirst) hereda la composición
-   apilada de .section-title--display (headers.css §2.3): el standfirst
-   cae bajo el titular en todos los anchos. margin-bottom =
-   --header-gap heredado. */
-
-/* Índice: una columna en móvil, dos en ≥768px. Las entradas se
-   separan por filetes hairline (border-top en cada una + border-left
-   en la columna derecha como filete central + border-bottom del
-   índice que lo cierra). Sin gap: los filetes forman un sumario
-   continuo, como una grilla tipográfica de revista. */
-.gabinetes-index {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-bottom: var(--rule);
-}
-
-@media (min-width: 768px) {
-  .gabinetes-index {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  /* Filete central: 1px sobre la columna derecha (estructura
-     hairline, no una franja de acento). */
-  .gabinete-entry:nth-child(even) {
-    border-left: var(--rule);
-  }
-}
-
-.gabinete-entry {
-  border-top: var(--rule);
-}
-
-/* Escalonado de entrada (--index) de las cuatro entradas del índice de
-   gabinetes del Inicio. Antes vivía como `style="--index:N"` en el
-   marcado de index.html; se traslada a nth-child para habilitar una CSP
-   con `style-src 'self'` (sin 'unsafe-inline'). El consumo de --index lo
-   hace motion.css (.anim-enter y el reveal no-JS por posición). Acotado a
-   .gabinetes-feature para no alterar otras instancias de .gabinete-entry. */
-.gabinetes-feature .gabinete-entry:nth-child(1) { --index: 0; }
-.gabinetes-feature .gabinete-entry:nth-child(2) { --index: 1; }
-.gabinetes-feature .gabinete-entry:nth-child(3) { --index: 2; }
-.gabinetes-feature .gabinete-entry:nth-child(4) { --index: 3; }
-
-/* Toda la fila es el destino: <a> en bloque que envuelve ícono,
-   nombre y descripción. Mayor afordancia que el antiguo enlace
-   «Ver gabinete» al pie de la tarjeta. */
-.gabinete-entry__link {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding-block: var(--space-6);
-  color: var(--color-text);
-}
-
-@media (min-width: 768px) {
-  /* La columna izquierda reserva aire a la derecha (antes del filete
-     central); la derecha, a la izquierda (después del filete). */
-  .gabinete-entry:nth-child(odd) .gabinete-entry__link {
-    padding-right: var(--space-10);
-  }
-  .gabinete-entry:nth-child(even) .gabinete-entry__link {
-    padding-left: var(--space-10);
-  }
-}
-
-/* Ícono: marca marginal discreta de orientación (no el centro de la
-   composición). Línea cobalto medio, alineada a la altura-x del
-   nombre. */
-.gabinete-entry__icon {
-  display: inline-flex;
-  flex: none;
-  margin-top: 0.15em;                   /* baja el ícono a la base óptica del nombre */
-  color: var(--color-accent-soft);
-}
-
-.gabinete-entry__icon svg {
-  width: var(--icon-md);                /* 28 px */
-  height: var(--icon-md);
-}
-
-.gabinete-entry__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-/* Nombre del gabinete en voz editorial (Fraunces display): es el
-   elemento dominante de cada entrada del sumario. */
-.gabinete-entry__name {
-  font-family: var(--font-display);
-  font-size: var(--text-kpi);           /* 28 → 33 px serif */
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
-  text-wrap: balance;
-  transition: color var(--transition-fast);
-}
-
-.gabinete-entry__desc {
-  font-size: var(--text-small);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-soft);
-  max-width: var(--measure-narrow);
-}
-
-/* Flecha de afordancia: cobalto, empujada al final de la fila. */
-.gabinete-entry__arrow {
-  flex: none;
-  align-self: center;
-  margin-left: auto;
-  width: var(--space-5);                /* 20 px */
-  height: var(--space-5);
-  color: var(--color-accent);
-  transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
-@media (hover: hover) {
-  .gabinete-entry__link:hover .gabinete-entry__name {
-    color: var(--color-accent);
-  }
-  .gabinete-entry__link:hover .gabinete-entry__arrow {
-    transform: translateX(var(--space-1));
-  }
-}
-
-.gabinete-entry__link:focus-visible .gabinete-entry__arrow {
-  transform: translateX(var(--space-1));
-}
-
-/* Enlace inferior «Ver todos los gabinetes →». */
-.gabinetes-feature__more {
-  margin-top: var(--space-8);
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   Ritmo de transición: «Congresos» → «Recursos»
-   ─────────────────────────────────────────────────────────────
-   .congresos-feature llevaba un padding-bottom propio (--section-pad-y,
-   ~63 px) que se SUMABA al --section-gap (94 px) y al padding-top con
-   filete de la sección siguiente, dejando ~222 px de porcelana vacía
-   hasta «Recursos» (la misma sensación cavernosa que el panel de
-   gabinetes). El contrato E01 ya separa las secciones con aire +
-   filete; ese padding-bottom es redundante —.recursos-feature, también
-   .section-ruled, no lo lleva y aterriza en los ~158 px de referencia—.
-   Se anula para igualar la transición al resto del cuerpo. Page-scoped:
-   .congresos-feature sólo existe en la portada (gana por cascada al
-   cargar después del bundle, sin reconstruirlo). */
-.congresos-feature {
-  padding-bottom: 0;
-}
-
+/* Las secciones de la portada que esta hoja compartía (Quiénes somos,
+   Gabinetes) se mudaron a inicio.css en el rediseño de dic. 2026. */
 
 /* ═════════════════════════════════════════════════════════════
    REDISEÑO «SOBRE AChETIQ» (página pages/sobre-achetiq.html)
@@ -771,8 +397,7 @@
 }
 .timeline__entry--ghost .timeline__title {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   font-size: var(--text-kpi);
   color: var(--color-text-disabled);
 }
@@ -892,7 +517,7 @@
    columna conserva su fondo papel, borde lateral de acento y
    radio, pero el eyebrow mono se sustituye por la jerarquía del
    PNG objetivo — un ícono en placa suave sobre un título en
-   Fraunces. El JS (sobre-achetiq.js) emite la nueva
+   la familia display. El JS (sobre-achetiq.js) emite la nueva
    estructura .mission-vision__icon-box + .mission-vision__title.
    ───────────────────────────────────────────────────────────── */
 
@@ -919,7 +544,7 @@
 .mission-vision__title {
   font-family: var(--font-display);
   font-size: var(--text-kpi);           /* ≈ 28–33 px serif */
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
   color: var(--color-text);
@@ -1037,4 +662,92 @@
    compartido --4 ya colapsa por contenedor en viewports angostos. */
 .about-panel [data-loader="directiva"] {
   margin-top: var(--space-2);
+}
+
+
+/* ═════════════════════════════════════════════════════════════
+   REDISEÑO «CROMATOGRAFÍA» (dic. 2026)
+   ═════════════════════════════════════════════════════════════ */
+
+/* Pestañas: conmutador lleno, visible al primer vistazo. */
+.about-tabs {
+  display: inline-flex;
+  gap: var(--space-1);
+  margin-bottom: clamp(40px, 28px + 3vw, 80px);
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--cobalto-100);
+}
+.about-tabs__tab {
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--cobalto-900);
+  transition: background-color var(--transition-normal), color var(--transition-fast);
+}
+.about-tabs__tab::after { display: none; }
+.about-tabs__tab:hover { background: #FFFFFF; color: var(--cobalto-900); }
+.about-tabs__tab[aria-current="page"],
+.about-tabs__tab[aria-current="page"]:hover { background: var(--cobalto-700); color: #FFFFFF; font-weight: var(--weight-semibold); }
+
+/* Línea de tiempo: el tronco recorre los cuatro pigmentos y cada
+   rama toma el suyo. */
+[aria-labelledby="historia-title"] .timeline__entry:nth-of-type(4n + 1) { --hito: var(--cobalto-700); }
+[aria-labelledby="historia-title"] .timeline__entry:nth-of-type(4n + 2) { --hito: var(--viridian-600); }
+[aria-labelledby="historia-title"] .timeline__entry:nth-of-type(4n + 3) { --hito: var(--ambar-600); }
+[aria-labelledby="historia-title"] .timeline__entry:nth-of-type(4n + 4) { --hito: var(--mauveina-600); }
+.timeline__entry:not(.timeline__entry--ghost) .timeline__arm path { stroke: var(--hito); }
+.timeline__entry:not(.timeline__entry--ghost) .timeline__junction { background: var(--hito); }
+.timeline__entry:not(.timeline__entry--ghost) .timeline__marker,
+.timeline__entry:not(.timeline__entry--ghost):hover .timeline__marker,
+.timeline__entry.is-active:not(.timeline__entry--ghost) .timeline__marker { border-color: var(--hito); }
+.timeline__entry:not(.timeline__entry--ghost) .timeline__year,
+.timeline__entry:not(.timeline__entry--ghost):hover .timeline__year,
+.timeline__entry.is-active:not(.timeline__entry--ghost) .timeline__year { color: var(--hito); }
+.timeline__entry:not(.timeline__entry--ghost):hover .timeline__title { color: var(--hito); }
+.timeline__year { font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: -0.02em; }
+
+/* En el carril angosto la Archivo expandida llena el aro: el año baja
+   un paso y el texto se separa del nodo. */
+@media (max-width: 879px) {
+  [aria-labelledby="historia-title"] { --tl-gap: 22px; }
+  .timeline__year { font-size: var(--text-small); }
+}
+.timeline__title { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h4); line-height: 1.3; }
+
+/* Misión y visión: dos planos de pigmento, no dos cajas grises. */
+.mission-vision { gap: var(--space-4); }
+.mission-vision__col { gap: var(--space-4); padding: clamp(28px, 18px + 3vw, 72px); border: 0; border-radius: var(--radius-lg); background: var(--cobalto-700); }
+.mission-vision__col + .mission-vision__col { background: var(--mauveina-700); }
+.mission-vision__icon-box { width: 56px; height: 56px; background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.mission-vision__icon-box svg { width: 28px; height: 28px; }
+.mission-vision__title { font-size: var(--text-h2); color: #FFFFFF; }
+.mission-vision__prose { color: rgba(255, 255, 255, 0.94); font-size: var(--text-h4); line-height: 1.65; }
+[data-copy="mision-vision"].section-ruled { border-top: 0; padding-top: 0; }
+
+/* Valores: el ícono sobre su pigmento y sin caja alrededor. */
+.card--valor { border: 0; border-radius: 0; background: transparent; padding: var(--space-5) 0 0; min-height: 0; border-top: 3px solid var(--p-pleno); }
+.card--valor__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-md); background: var(--p-claro); color: var(--p-medio); transition: background-color var(--transition-normal), color var(--transition-normal); }
+.card--valor__icon svg { width: 26px; height: 26px; }
+.card--valor__title { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h3); }
+@media (hover: hover) {
+  .card--valor:hover { border-color: var(--p-pleno); }
+  .card--valor:hover .card--valor__icon { background: var(--p-pleno); color: var(--p-tinta); }
+}
+[data-copy="valores"].grid-cards { gap: var(--space-10) var(--space-8); }
+.card--valor:nth-child(4n + 2), .card-integrante:nth-child(4n + 2) { --p-pleno: var(--viridian-700); --p-medio: var(--viridian-700); --p-claro: var(--viridian-100); }
+.card--valor:nth-child(4n + 3), .card-integrante:nth-child(4n + 3) { --p-pleno: var(--ambar-400); --p-medio: var(--ambar-700); --p-claro: var(--ambar-100); --p-tinta: var(--grafito-950); }
+.card--valor:nth-child(4n + 4), .card-integrante:nth-child(4n + 4) { --p-pleno: var(--mauveina-700); --p-medio: var(--mauveina-700); --p-claro: var(--mauveina-100); }
+
+/* Comisión directiva: el monograma es color pleno mientras no haya
+   retrato; en el teléfono, dos por fila. */
+.card-integrante__photo { border: 0; aspect-ratio: 5 / 4; }
+.card-integrante__placeholder { background: var(--p-claro); color: var(--p-medio); font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); transition: background-color var(--transition-normal), color var(--transition-normal); }
+.card-integrante:hover .card-integrante__placeholder { background: var(--p-pleno); color: var(--p-tinta); }
+.card-integrante__name { font-size: var(--text-h4); font-weight: var(--weight-semibold); }
+.card-integrante__role { font-family: var(--font-body); font-size: var(--text-small); letter-spacing: 0; color: var(--color-text-soft); }
+@media (max-width: 559px) {
+  .grid-cards--4:has(> .card-integrante) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
 }

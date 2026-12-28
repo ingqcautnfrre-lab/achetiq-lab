@@ -12,8 +12,7 @@
    las tres vistas de Recursos sin tocar el motor data-loader, el
    esquema JSON ni la lógica de las herramientas:
      1. HUB (pages/recursos.html) — el acceso editorial a los dos
-        servicios, resuelto como ÍNDICE (no grilla de tarjetas):
-        .recursos-index.
+        servicios, con las fichas ilustradas de fichas.css.
      2. APUNTES (pages/recursos/apuntes.html) — la barra de filtro
         por año legible (.apuntes-filter) y el aire del grid de
         materias. Las tarjetas (.card-materia) y las pills
@@ -27,30 +26,8 @@
    ============================================================ */
 
 
-/* ─────────────────────────────────────────────────────────────
-   1.  HUB — ÍNDICE EDITORIAL DE SERVICIOS — .recursos-index
-   ─────────────────────────────────────────────────────────────
-   Los dos servicios del núcleo académico (Apuntes, Seguimiento) NO
-   se listan como una grilla de tarjetas idénticas —el «recurso
-   perezoso» que el sistema veta— sino como el SUMARIO editorial de
-   firma (DESIGN.md «Índice editorial»): cada servicio es una FILA
-   a ANCHO COMPLETO, en una sola columna, separada por filetes de
-   tinta. Espejo arquitectónico directo de .gabinetes-hub
-   (gabinetes.css §1, E04): tres zonas estables —ícono de orientación
-   a la izquierda, nombre Fraunces + bajada al centro, flecha cobalto
-   a la derecha— sin retícula 50/50 ni ejes en conflicto. La fila
-   ENTERA es el destino (enlace en bloque); el realce de hover/foco es
-   un LAVADO COBALTO de toda la fila, no de un fragmento.
-
-   SIN CAJA. El contenido se apoya directamente en el fondo de página
-   y respira: la separación la hacen los filetes de tinta (--rule-ink),
-   no un panel teñido. Por eso, en estado revelado, se neutraliza el
-   tratamiento de «panel protagónico» del contenedor de la cuenta
-   regresiva (centrado, padding y glows de fondo) — ver bloque 1.b.
-
-   El cobalto firma la navegación; la mauveína NO aparece aquí
-   (queda reservada a la acción primaria del sitio).
-   ───────────────────────────────────────────────────────────── */
+/* 1. HUB — las cuatro fichas ilustradas viven en fichas.css (.bento),
+   compartidas con la portada. Aquí queda sólo el bloque 1.a. */
 
 /* ── 1.a  Desencajar el contenedor de la cuenta en estado revelado ──
    El partial de la cuenta regresiva exige que [data-countdown-revealed]
@@ -72,122 +49,6 @@
 .countdown[data-countdown-state="revealed"] .countdown__backdrop {
   display: none;
 }
-
-/* ── 1.b  Índice de servicios — filas a ancho completo ──────────── */
-.recursos-index {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  /* Sin gap: los filetes de tinta forman el sumario continuo. El
-     filete inferior lo cierra; cada entrada aporta el superior. */
-  border-bottom: var(--rule-ink);
-  text-align: left;
-}
-
-.recursos-index__item {
-  border-top: var(--rule-ink);
-}
-
-/* Toda la fila es el destino: <a> en bloque, retícula estable de tres
-   zonas (ícono | cuerpo | flecha). Sin padding lateral: la fila ocupa
-   el ancho del índice y el lavado de hover/foco sangra de borde a
-   borde. Afordancia ≫ 24 px (la fila entera). */
-.recursos-index__link {
-  position: relative;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
-  align-items: start;
-  column-gap: var(--space-5);
-  padding-block: var(--space-6);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: background-color var(--transition-fast);
-}
-
-/* Ícono de orientación a la izquierda (zona 1). Línea cobalto medio,
-   bajada a la altura óptica del nombre. */
-.recursos-index__icon {
-  grid-column: 1;
-  display: inline-flex;
-  flex: none;
-  margin-top: 0.1em;
-  color: var(--color-accent-soft);
-}
-
-.recursos-index__icon svg {
-  width: var(--icon-md);                /* 28 px */
-  height: var(--icon-md);
-}
-
-/* Cuerpo al centro (zona 2): nombre + bajada. */
-.recursos-index__body {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-/* Nombre del servicio en voz editorial (Fraunces display): elemento
-   dominante de cada entrada del sumario. Es la excepción canónica
-   del ÍNDICE (el nombre ES el titular), no del cuerpo. */
-.recursos-index__name {
-  font-family: var(--font-display);
-  font-size: var(--text-kpi);           /* 28 → 33 px serif */
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
-  text-wrap: balance;
-  transition: color var(--transition-fast);
-}
-
-.recursos-index__desc {
-  font-size: var(--text-small);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-soft);
-  max-width: var(--measure-narrow);
-}
-
-/* Flecha de afordancia a la derecha (zona 3): cobalto, centrada en la
-   fila. */
-.recursos-index__arrow {
-  grid-column: 3;
-  flex: none;
-  align-self: center;
-  width: var(--space-5);                /* 20 px */
-  height: var(--space-5);
-  color: var(--color-accent);
-  transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
-/* Realce de la FILA COMPLETA: lavado cobalto frío sobre toda la fila
-   (no sólo el texto), el nombre vira a cobalto y la flecha avanza.
-   La afordancia es la fila entera. */
-@media (hover: hover) {
-  .recursos-index__link:hover {
-    background-color: var(--color-surface-accent);
-  }
-  .recursos-index__link:hover .recursos-index__name {
-    color: var(--color-accent);
-  }
-  .recursos-index__link:hover .recursos-index__arrow {
-    transform: translateX(var(--space-1));
-  }
-}
-
-/* Foco por teclado: el mismo lavado de fila además del anillo global
-   (focus.css). */
-.recursos-index__link:focus-visible {
-  background-color: var(--color-surface-accent);
-}
-.recursos-index__link:focus-visible .recursos-index__name {
-  color: var(--color-accent);
-}
-.recursos-index__link:focus-visible .recursos-index__arrow {
-  transform: translateX(var(--space-1));
-}
-
 
 /* ─────────────────────────────────────────────────────────────
    2.  APUNTES — BARRA DE FILTRO LEGIBLE — .apuntes-filter

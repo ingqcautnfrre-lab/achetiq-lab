@@ -114,7 +114,6 @@
 
 .quote__text {
   font-family: var(--font-display);
-  font-style: italic;
   font-size: var(--text-h3);          /* 20 px */
   line-height: var(--leading-snug);
   color: var(--color-text);

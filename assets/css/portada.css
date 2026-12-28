@@ -1,0 +1,238 @@
+/* ============================================================
+   AChETIQ — Pigmentos, portadas y banda cromatográfica
+   ------------------------------------------------------------
+   Rediseño «Cromatografía» (dic. 2026). Fundamento y referencias:
+   docs/REDISENO_CROMATOGRAFIA.md
+
+   1. Pigmentos     clases .pigmento--*  (una por gabinete/servicio)
+   2. A sangre      .a-sangre: banda de borde a borde dentro de .page
+   3. Banda croma   .croma: la separación en cuatro pigmentos
+   4. Portada       .portada: cabecera de las páginas interiores
+   ============================================================ */
+
+/* ── 1. PIGMENTOS ─────────────────────────────────────────────
+   Cada clase redefine la misma familia de variables, de modo que
+   un componente se escribe una vez y toma el color del contexto.
+   --p-tinta es el texto legible sobre --p-pleno (AA en los cuatro:
+   blanco sobre cobalto/mauveína/viridian 700, tinta sobre ámbar 400). */
+:root,
+.pigmento--cobalto {
+  --p-velo:   var(--cobalto-50);
+  --p-claro:  var(--cobalto-100);
+  --p-luz:    var(--cobalto-300);
+  --p-medio:  var(--cobalto-700);
+  --p-pleno:  var(--cobalto-700);
+  --p-hondo:  var(--cobalto-900);
+  --p-tinta:  #FFFFFF;
+  --p-tinta-suave: var(--cobalto-100);
+}
+.pigmento--mauveina {
+  --p-velo:   var(--mauveina-50);
+  --p-claro:  var(--mauveina-100);
+  --p-luz:    var(--mauveina-300);
+  --p-medio:  var(--mauveina-700);
+  --p-pleno:  var(--mauveina-700);
+  --p-hondo:  var(--mauveina-900);
+  --p-tinta:  #FFFFFF;
+  --p-tinta-suave: var(--mauveina-100);
+}
+.pigmento--viridian {
+  --p-velo:   var(--viridian-50);
+  --p-claro:  var(--viridian-100);
+  --p-luz:    var(--viridian-300);
+  --p-medio:  var(--viridian-700);
+  --p-pleno:  var(--viridian-700);
+  --p-hondo:  var(--viridian-900);
+  --p-tinta:  #FFFFFF;
+  --p-tinta-suave: var(--viridian-100);
+}
+.pigmento--ambar {
+  --p-velo:   var(--ambar-50);
+  --p-claro:  var(--ambar-100);
+  --p-luz:    var(--ambar-300);
+  --p-medio:  var(--ambar-700);
+  --p-pleno:  var(--ambar-400);
+  --p-hondo:  var(--ambar-900);
+  --p-tinta:  var(--grafito-950);
+  --p-tinta-suave: var(--ambar-900);
+}
+
+/* ── 2. A SANGRE ──────────────────────────────────────────────
+   La banda llega a los bordes de la ventana y su contenido conserva
+   la columna del sitio. `clip` (no `hidden`) evita el desborde de la
+   barra de scroll sin romper el position: sticky de la navbar. */
+html,
+body { overflow-x: clip; }
+
+.a-sangre {
+  --canal: var(--page-padding-x);
+  margin-inline: calc(-1 * var(--canal));
+  padding-inline: var(--canal);
+}
+/* Por encima del ancho máximo, el canal suma el margen de la ventana. */
+@media (min-width: 1481px) {
+  .a-sangre {
+    --canal: max(var(--page-padding-x), calc(50vw - var(--max-width) / 2 + var(--page-padding-x)));
+    margin-inline: calc(50% - 50vw);
+  }
+}
+
+/* ── 3. BANDA CROMATOGRÁFICA ──────────────────────────────────
+   Cuatro pigmentos con distinto factor de retención. La posición
+   de cada frente es fija; lo que se escala es la elución completa. */
+.croma {
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--cobalto-700)  0 34%,
+    var(--viridian-600) 34% 58%,
+    var(--ambar-400)    58% 78%,
+    var(--mauveina-600) 78% 100%);
+  transform-origin: left center;
+}
+/* Variante de lectura: colgada de la navbar, eluye con el scroll.
+   Animación ligada al desplazamiento en CSS puro, sin JavaScript; el
+   navegador que no la soporta simplemente no muestra la banda. */
+.croma--lectura {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 4px;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .croma--lectura {
+      display: block;
+      animation: croma-corrida linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+.croma--apertura { height: 10px; }
+@keyframes croma-corrida {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── 4. PORTADA DE PÁGINA INTERIOR ────────────────────────────
+   Banda de pigmento pleno que contiene migas, titular y bajada.
+   Con fotografía (.portada--foto) la imagen desborda la banda por
+   abajo; sin ella, un cromatograma dibujado ocupa el margen. */
+.portada {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-8);
+  margin-block: calc(-1 * var(--page-padding-y)) var(--section-gap);
+  padding-block: var(--space-8) clamp(48px, 34px + 3.8vw, 88px);
+  background-color: var(--p-pleno);
+  color: var(--p-tinta);
+  --focus-ring-color: var(--p-tinta);
+}
+.portada__texto { min-width: 0; }
+
+.portada .breadcrumbs,
+.portada .breadcrumbs a,
+.portada .breadcrumbs__list li:not(:first-child)::before {
+  color: var(--p-tinta-suave);
+  font-size: var(--text-small);
+}
+.portada .breadcrumbs a:hover {
+  color: var(--p-tinta);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.portada .breadcrumbs__list li[aria-current="page"] { color: var(--p-tinta); }
+
+.portada .page-header {
+  padding-block: clamp(32px, 20px + 3vw, 72px) 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+  gap: var(--space-5);
+}
+.portada .page-header__title {
+  color: var(--p-tinta);
+  font-size: var(--text-display-xl);
+  letter-spacing: var(--tracking-display);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.portada .page-header__lead {
+  color: var(--p-tinta-suave);
+  max-width: 54ch;
+}
+
+/* 4.1 Con fotografía */
+.portada__foto {
+  position: relative;
+  margin: 0 0 calc(-1 * clamp(48px, 34px + 3.8vw, 88px) - 32px);
+  aspect-ratio: 4 / 3;
+  background: var(--p-hondo);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.portada__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portada--foto { margin-bottom: calc(var(--section-gap) + 32px); }
+
+@media (min-width: 1024px) {
+  .portada--foto {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    column-gap: var(--space-16);
+  }
+  .portada__foto {
+    margin-bottom: calc(-1 * clamp(48px, 34px + 3.8vw, 88px) - 56px);
+    align-self: end;
+  }
+  .portada--foto { margin-bottom: calc(var(--section-gap) + 56px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada__foto img { animation: portada-foto 1100ms var(--ease-emphasized) both; }
+}
+@keyframes portada-foto {
+  from { transform: scale(1.08); }
+  to   { transform: none; }
+}
+
+/* 4.2 Sin fotografía: cromatograma. Se registra de izquierda a
+   derecha, como el trazo de un detector. */
+.portada--trazo { padding-bottom: clamp(136px, 110px + 7vw, 176px); }
+.portada--trazo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  height: clamp(110px, 70px + 12vw, 250px);
+  background: url('../img/motivos/cromatograma.svg') right bottom / auto 100% no-repeat;
+}
+.pigmento--ambar.portada--trazo::after {
+  background-image: url('../img/motivos/cromatograma-tinta.svg');
+}
+@media (min-width: 1024px) {
+  .portada--trazo { padding-bottom: clamp(64px, 40px + 5vw, 120px); }
+  .portada--trazo::after { height: 88%; background-size: min(46%, 860px) auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada--trazo::after { animation: portada-trazo 1500ms var(--ease-in-out) 150ms both; }
+}
+@keyframes portada-trazo {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0); }
+}
+
+/* 4.3 Con descargas en la cabecera (Seguimiento, guía de series):
+   las fichas ocupan el margen y el cromatograma baja la voz. */
+.portada--fichas.portada--trazo { padding-bottom: clamp(56px, 40px + 4vw, 96px); }
+.portada--fichas.portada--trazo::after { opacity: 0.35; }
+.portada .header-resource { border-color: transparent; }
+
+@media print {
+  .portada { background: none; color: inherit; padding-block: 0; }
+  .portada .page-header__title,
+  .portada .page-header__lead { color: inherit; }
+  .portada--trazo::after, .croma { display: none; }
+}

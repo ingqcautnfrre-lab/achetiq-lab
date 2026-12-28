@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
   <link rel="preload" href="../../../assets/fonts/geist-mono-400-500.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="../../../assets/css/main.bundle.css">
@@ -139,78 +139,84 @@
     </noscript>
   </div>
 
-  <main id="main-content" class="page" tabindex="-1">
+  <main id="main-content" class="page con-pigmento pigmento--mauveina" tabindex="-1">
 
     <!-- ════════════════════════════════════════════════════════
          BREADCRUMBS — Inicio › Recursos académicos › Series Resueltas
          › Ingeniería de las Reacciones Químicas
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../../../">Inicio</a></li>
-        <li><a href="../../recursos">Recursos académicos</a></li>
-        <li><a href="../series-resueltas">Series Resueltas</a></li>
-        <li aria-current="page">Ingeniería de las Reacciones Químicas</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--mauveina portada--trazo portada--fichas">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../../">Inicio</a></li>
+            <li><a href="../../recursos">Recursos académicos</a></li>
+            <li><a href="../series-resueltas">Series Resueltas</a></li>
+            <li aria-current="page">Ingeniería de las Reacciones Químicas</li>
+          </ol>
+        </nav>
 
-    <!-- ════════════════════════════════════════════════════════
-         PAGE-HEADER dividido (headers.css §2.2b): título + bajada a
-         la izquierda y, a la derecha, los dos accesos a la guía de
-         ejercicios resueltos (documento HTML autocontenido en
-         assets/docs/series-resueltas/, generado por la rutina de
-         guías de estudio del repositorio IRQui).
-           · «Abrir la guía»: pestaña con nombre (target="guia-irq").
-             Todos los enlaces a la guía de esta página apuntan a la
-             misma pestaña: el primero la abre y los siguientes solo
-             cambian el ancla, sin volver a descargar el documento.
-           · «Descargar la guía»: el mismo archivo, para leer sin
-             conexión (no depende de ningún recurso externo).
-         ════════════════════════════════════════════════════════ -->
-    <header class="page-header page-header--split">
-      <div class="page-header__main">
-        <h1 class="page-header__title">Ingeniería de las Reacciones Químicas</h1>
-        <p class="page-header__lead">
-          Series de la cátedra resueltas paso a paso. Cada ejercicio sigue la misma secuencia: enunciado, datos e incógnitas, interpretación, hipótesis, modelo, resolución con unidades, resultados, verificación, interpretación física, limitaciones y procedimiento general.
-        </p>
+        <!-- ════════════════════════════════════════════════════════
+             PAGE-HEADER dividido (headers.css §2.2b): título + bajada a
+             la izquierda y, a la derecha, los dos accesos a la guía de
+             ejercicios resueltos (documento HTML autocontenido en
+             assets/docs/series-resueltas/, generado por la rutina de
+             guías de estudio del repositorio IRQui).
+               · «Abrir la guía»: pestaña con nombre (target="guia-irq").
+                 Todos los enlaces a la guía de esta página apuntan a la
+                 misma pestaña: el primero la abre y los siguientes solo
+                 cambian el ancla, sin volver a descargar el documento.
+               · «Descargar la guía»: el mismo archivo, para leer sin
+                 conexión (no depende de ningún recurso externo).
+             ════════════════════════════════════════════════════════ -->
+        <header class="page-header page-header--split">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Ingeniería de las Reacciones Químicas</h1>
+            <p class="page-header__lead">
+              Series de la cátedra resueltas paso a paso. Cada ejercicio sigue la misma secuencia: enunciado, datos e incógnitas, interpretación, hipótesis, modelo, resolución con unidades, resultados, verificación, interpretación física, limitaciones y procedimiento general.
+            </p>
+          </div>
+
+          <aside class="header-resources" aria-label="Guía de ejercicios resueltos">
+            <a class="header-resource" href="../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html"
+               target="guia-irq">
+              <span class="header-resource__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </span>
+              <span class="header-resource__text">
+                <span class="header-resource__title">Abrir la guía</span>
+                <span class="header-resource__meta">Series 4, 5 y 6 · 27 ejercicios</span>
+                <span class="sr-only">(se abre en otra pestaña)</span>
+              </span>
+            </a>
+
+            <a class="header-resource" href="../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html"
+               download="Series_Resueltas_IRQ.html">
+              <span class="header-resource__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 11 5 5 5-5"></path>
+                  <path d="M5 20h14"></path>
+                </svg>
+              </span>
+              <span class="header-resource__text">
+                <span class="header-resource__title">Descargar la guía</span>
+                <span class="header-resource__meta">HTML para leer sin conexión · 37 MB</span>
+              </span>
+            </a>
+          </aside>
+        </header>
       </div>
-
-      <aside class="header-resources" aria-label="Guía de ejercicios resueltos">
-        <a class="header-resource" href="../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html"
-           target="guia-irq">
-          <span class="header-resource__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.75"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"></path>
-              <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path>
-            </svg>
-          </span>
-          <span class="header-resource__text">
-            <span class="header-resource__title">Abrir la guía</span>
-            <span class="header-resource__meta">Series 4, 5 y 6 · 27 ejercicios</span>
-            <span class="sr-only">(se abre en otra pestaña)</span>
-          </span>
-        </a>
-
-        <a class="header-resource" href="../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html"
-           download="Series_Resueltas_IRQ.html">
-          <span class="header-resource__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.75"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v12"></path>
-              <path d="m7 11 5 5 5-5"></path>
-              <path d="M5 20h14"></path>
-            </svg>
-          </span>
-          <span class="header-resource__text">
-            <span class="header-resource__title">Descargar la guía</span>
-            <span class="header-resource__meta">HTML para leer sin conexión · 37 MB</span>
-          </span>
-        </a>
-      </aside>
-    </header>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          SERIES — desplegables nativos (<details>), con la gramática

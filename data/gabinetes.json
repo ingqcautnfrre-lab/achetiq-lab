@@ -4,13 +4,14 @@
     "nombre": "Gabinete de Cursos y Conferencias",
     "orden": 1,
     "icono": "cursos",
+    "pigmento": "cobalto",
     "email": "achetiq.resistencia+cursosyconferencias@aneiqa.org",
     "descripcion_corta": "El Gabinete de Cursos y Conferencias tiene como finalidad acompañar la formación continua de los estudiantes de la regional, complementando el trayecto curricular con propuestas de capacitación dictadas por profesionales.",
     "proposito": "Su labor se orienta a enriquecer el desarrollo académico y profesional del estudiantado, ampliando el alcance de la formación más allá del aula. El gabinete desarrolla su actividad desde 2016, año en que ofreció su primera propuesta: un curso de elaboración de cerveza. Desde entonces ha consolidado su rol como espacio de formación complementaria dentro de la asociación.",
     "actividades": "El gabinete organiza talleres prácticos y charlas a cargo de docentes y graduados, con una planificación que contempla entre tres y cuatro actividades anuales. Determinadas propuestas otorgan certificación, y su dictado está a cargo tanto de personal interno como de profesionales de la industria.",
     "historia": "",
-    "imagen": "",
-    "imagen_alt": "",
+    "imagen": "assets/img/actividades/joreiq-charla-2026-1280.webp",
+    "imagen_alt": "Una persona expone ante estudiantes en un aula durante las IV JoREIQ NEA, en 2026",
     "imagen_og": ""
   },
   {
@@ -18,13 +19,14 @@
     "nombre": "Gabinete de Eventos",
     "orden": 2,
     "icono": "eventos",
+    "pigmento": "mauveina",
     "email": "achetiq.resistencia+eventos@aneiqa.org",
     "descripcion_corta": "El Gabinete de Eventos tiene como finalidad fortalecer los vínculos dentro de la comunidad estudiantil de Ingeniería Química.",
     "proposito": "Su misión consiste en generar espacios de encuentro que trasciendan la rutina académica, fortaleciendo los lazos entre pares. En funcionamiento desde 2014, el gabinete ha sostenido a lo largo de los años el rol de articular la dimensión social de la comunidad estudiantil nucleada en la asociación.",
     "actividades": "Entre sus propuestas regulares se cuentan encuentros de integración entre socios, reuniones en la terraza de la facultad y celebraciones institucionales. Su actividad más representativa es la conmemoración del aniversario de AChETIQ, un encuentro nocturno (joda) que invita a los socios en torno a pasarla bien con música y recreativas.",
     "historia": "",
-    "imagen": "",
-    "imagen_alt": "",
+    "imagen": "assets/img/congresos/recreativo-coneiq-2025.webp",
+    "imagen_alt": "Estudiantes juegan al vóley en la playa al atardecer durante el recreativo del XXVIII CoNEIQ, en 2025",
     "imagen_og": ""
   },
   {
@@ -32,13 +34,14 @@
     "nombre": "Gabinete de Prensa y Difusión",
     "orden": 3,
     "icono": "prensa",
+    "pigmento": "ambar",
     "email": "achetiq.resistencia+prensaydifusion@aneiqa.org",
     "descripcion_corta": "El Gabinete de Prensa y Difusión tiene como finalidad gestionar la comunicación institucional de AChETIQ, encargándose de la difusión de las actividades y eventos de la asociación.",
     "proposito": "Su labor comprende la administración de las redes sociales, la construcción de la identidad visual y la visibilidad de la organización, así como el sostenimiento del vínculo con los socios. En funcionamiento desde 2014, el gabinete ha acompañado el desarrollo de la asociación como responsable de su comunicación y su imagen institucional.",
     "actividades": "El gabinete gestiona la presencia en redes sociales, el diseño gráfico y la producción de piezas visuales, la cobertura fotográfica y audiovisual de los eventos, la elaboración de boletines y la administración del sitio web institucional. Opera principalmente a través de LinkedIn e Instagram, y mantiene actualizada su página web. Su trabajo se desarrolla de forma transversal, brindando apoyo de difusión a los restantes gabinetes.",
     "historia": "",
-    "imagen": "",
-    "imagen_alt": "",
+    "imagen": "assets/img/congresos/comision-organizadora-coneiq-2014.webp",
+    "imagen_alt": "Integrantes de la comisión organizadora sostienen carteles que forman «CoNEIQ Resistencia 2014»",
     "imagen_og": ""
   },
   {
@@ -46,13 +49,14 @@
     "nombre": "Gabinete Solidario",
     "orden": 4,
     "icono": "solidario",
+    "pigmento": "viridian",
     "email": "achetiq.resistencia+solidario@aneiqa.org",
     "descripcion_corta": "El Gabinete Solidario tiene como finalidad canalizar el compromiso social de la asociación, promoviendo entre los estudiantes una reflexión sobre el privilegio y la responsabilidad que conlleva la formación en Ingeniería Química.",
     "proposito": "Su labor busca fomentar la solidaridad, el voluntariado y el vínculo con la comunidad, propiciando el acercamiento a otras realidades. El gabinete opera desde 2014, en consonancia con los valores que orientan la formación promovida por la asociación.",
     "actividades": "El gabinete organiza colectas de alimentos, ropa y útiles, campañas de donación, jornadas de voluntariado y eventos a beneficio, con un mínimo de tres acciones de colecta anuales. Sus iniciativas se desarrollan en articulación con otras organizaciones, fundaciones e instituciones, orientadas a comunidades vulnerables y causas específicas.",
     "historia": "",
-    "imagen": "",
-    "imagen_alt": "",
+    "imagen": "assets/img/congresos/gabinete-solidario-2015.webp",
+    "imagen_alt": "Estudiantes pintan la fachada de un edificio durante una jornada del Gabinete Solidario en 2014",
     "imagen_og": ""
   }
 ]

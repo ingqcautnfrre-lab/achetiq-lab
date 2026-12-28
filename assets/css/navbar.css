@@ -131,14 +131,14 @@
 }
 
 /* Wordmark editorial (E02): la marca abandona el sans de UI y adopta
-   la familia display (Fraunces) en regular con --tracking-tight, el
+   la familia display (Archivo) con --tracking-tight, el
    MISMO tratamiento del wordmark del footer (footer.css §3.1). Los dos
    extremos del frame —cabecera y pie— comparten así una sola firma de
    masthead. Tamaño heredado del brand (--text-h4) para caber en la
    barra de --navbar-height sin romper el ritmo. */
 .navbar__wordmark {
   font-family: var(--font-display);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-tight);
 }
 
@@ -646,13 +646,39 @@
 }
 
 .navbar-fallback__brand {
-  /* Misma firma de masthead que .navbar__wordmark (display Fraunces),
+  /* Misma firma de masthead que .navbar__wordmark (display Archivo),
      para que el fallback sin JS conserve la identidad editorial. */
   font-family: var(--font-display);
   font-size: var(--text-h4);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-tight);
   color: var(--color-text);
   text-decoration: none;
 }
 
+
+
+/* ═════════════════════════════════════════════════════════════
+   REDISEÑO «CROMATOGRAFÍA» (dic. 2026)
+   Barra blanca y opaca (sin desenfoque), marca en la display nueva,
+   menús con el realce lleno y acción de contacto con frente de color.
+   ═════════════════════════════════════════════════════════════ */
+.navbar { border-bottom-color: var(--color-border-soft); }
+.navbar::before { background-color: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.navbar__logo { width: 44px; height: 44px; }
+.navbar__wordmark { font-size: 1.375rem; letter-spacing: -0.02em; }
+.nav-link { font-size: var(--text-body); font-weight: var(--weight-semibold); }
+.nav-link--ghost::after { height: 3px; border-radius: 0; bottom: 0; transform-origin: left; transition: transform var(--dur-normal) var(--ease-out); }
+.nav-link[aria-current]::after { transform: scaleX(1); }
+.nav-link[aria-current] { color: var(--color-accent); }
+.nav-link--primary { padding: 10px var(--space-5); background: linear-gradient(var(--cobalto-900), var(--cobalto-900)) left bottom / 100% 0 no-repeat var(--color-accent); transition: background-size var(--dur-normal) var(--ease-out), transform var(--dur-instant) var(--ease-out); }
+.nav-link--primary:hover,
+.nav-link--primary:focus-visible { background-color: var(--color-accent); background-size: 100% 100%; border-color: transparent; }
+.navbar__submenu { min-width: 250px; border: 0; border-radius: var(--radius-lg); background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-border-soft), var(--shadow-lg); }
+.navbar__sublink { padding: var(--space-3) var(--space-3); font-size: var(--text-body); font-weight: var(--weight-medium); border-radius: var(--radius-md); }
+.navbar__sublink:hover,
+.navbar__sublink:focus-visible { background-color: var(--cobalto-100); color: var(--cobalto-900); }
+.navbar__panel { background-color: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.navbar__overlay { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: color-mix(in srgb, var(--cobalto-950) 62%, transparent); }
+.navbar__panel-link { padding-block: var(--space-4); font-weight: var(--weight-semibold); }
+.navbar__panel-sublink { padding-block: var(--space-3); }

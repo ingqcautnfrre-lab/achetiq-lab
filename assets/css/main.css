@@ -80,11 +80,16 @@
    lists.css) para reescribir .card-gabinete y la composición de
    detalle por orden de aparición además de por especificidad. */
 @import url('gabinetes.css');
-/* congresos.css — hoja de SECCIÓN de la portada: sección «Congresos
-   y Actividades» con auto image slider. Va tras gabinetes.css (mismo
-   nivel de página) y antes de recursos.css (orden de aparición en el
-   documento). */
-@import url('congresos.css');
+/* portada.css — pigmentos (.pigmento--*), bandas a sangre, banda
+   cromatográfica y cabecera de las páginas interiores. Va tras
+   headers.css y nav-secondary.css, a los que reescribe dentro de
+   .portada. La sección «Congresos» de la portada vive ahora en
+   inicio.css (sólo index.html) y su cinta de fotos en cinta.css
+   (index.html y gabinetes); se enlazan aparte. */
+@import url('portada.css');
+/* fichas.css — titulares de sección, enlace con flecha y fichas
+   ilustradas (portada y hub de Recursos). */
+@import url('fichas.css');
 /* recursos.css — hoja de PÁGINA de la familia E05 (hub + apuntes).
    Va tras los componentes (cards.css, nav-secondary.css, states.css)
    para componer el índice de servicios y la barra de filtro por
@@ -116,28 +121,31 @@
    Las tres familias se sirven como FUENTES VARIABLES con rango de
    peso declarado: todo peso intermedio (400/500/600) es real,
    interpolado por la propia fuente, nunca sintetizado por el
-   navegador. Fraunces se instancia con la óptica de display fija
+   navegador. La display se instancia con la óptica de display fija
    (opsz 72) y el rango de peso 400–600 para acotar el tamaño del
    archivo conservando los pesos reales. */
 
-/* Fraunces — títulos y display (Old Style de alto contraste,
-   opsz 72). Variable, pesos 400–600. */
+/* Archivo — títulos y display. Grotesca de Héctor Gatti para
+   Omnibus-Type (Buenos Aires), licencia SIL OFL 1.1 (ver
+   assets/fonts/LICENSE-Archivo-OFL.txt). Instancia propia: ancho fijo
+   114 %, peso variable 500–800, juego latino. Un solo archivo de 29 KB
+   que reemplaza a Fraunces fuera del hero de la portada. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('../fonts/archivo-500-800-expandida.woff2') format('woff2');
+}
+
+/* Fraunces — sólo para el hero de la portada, que se conserva como
+   estaba (headers.css «HERO CONGELADO»). Ninguna otra página la baja. */
 @font-face {
   font-family: 'Fraunces';
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
   src: url('../fonts/fraunces-400-600.woff2') format('woff2');
-}
-
-/* Fraunces — itálica. Reservada a citas (.quote__text) y al hito
-   «por venir» del timeline (sobre-asociacion.css). Variable 400–600. */
-@font-face {
-  font-family: 'Fraunces';
-  font-style: italic;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url('../fonts/fraunces-400-600-italic.woff2') format('woff2');
 }
 
 /* Hanken Grotesk — cuerpo de texto y UI. Variable, pesos 400–600. */
@@ -188,11 +196,18 @@
   line-gap-override: 0%;
 }
 
-/* Fraunces → Georgia (ascent 1956/2000, descent 510/2000,
-   xWidthAvg 869 vs Georgia 913/2048). Cubre regular e itálica:
-   ambas comparten métricas verticales (la pequeña diferencia de
-   ancho de la itálica es imperceptible en el texto breve de
-   énfasis). */
+/* Archivo 114 % → Arial (ascent 878/1000, descent 210/1000; ancho
+   medio 0,565 em contra 0,468 em de Arial sobre un texto en castellano). */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  size-adjust: 120.60%;
+  ascent-override: 72.80%;
+  descent-override: 17.41%;
+  line-gap-override: 0%;
+}
+
+/* Fraunces → Georgia (hero de la portada). */
 @font-face {
   font-family: 'Fraunces Fallback';
   src: local('Georgia');
@@ -327,7 +342,7 @@ body {
 }
 
 /* Jerarquía tipográfica — escala definida en tokens.css.
-   H1 y H2 usan la familia display (Fraunces); H3 y H4 usan
+   H1 y H2 usan la familia display (Archivo); H3 y H4 usan
    la familia de cuerpo en peso medio, según indican los comentarios
    de la escala en tokens.css (--text-h3 / --text-h4: «Font: body, 500»).
    H5 y H6 no figuran en la escala formal del catálogo: se resuelven
@@ -336,7 +351,7 @@ body {
 h1 {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   color: var(--color-text);
@@ -345,7 +360,7 @@ h1 {
 h2 {
   font-family: var(--font-display);
   font-size: var(--text-h2);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
   color: var(--color-text);
@@ -431,7 +446,7 @@ pre {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--page-padding-x);
-  padding-block: var(--page-padding-y);
+  padding-block: var(--page-padding-y) var(--section-gap);
 }
 
 /* Ritmo vertical entre secciones (contrato S2, tokens.css

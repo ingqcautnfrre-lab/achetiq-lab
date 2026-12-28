@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../../assets/css/main.bundle.css">
   <!-- Hoja de página de Series Resueltas (no entra en el bundle). -->
@@ -136,25 +136,31 @@
     </noscript>
   </div>
 
-  <main id="main-content" class="page" tabindex="-1">
+  <main id="main-content" class="page con-pigmento pigmento--mauveina" tabindex="-1">
 
     <!-- ════════════════════════════════════════════════════════
          BREADCRUMBS — Inicio › Recursos académicos › Series Resueltas
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../../">Inicio</a></li>
-        <li><a href="../recursos">Recursos académicos</a></li>
-        <li aria-current="page">Series Resueltas</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--mauveina portada--trazo">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../">Inicio</a></li>
+            <li><a href="../recursos">Recursos académicos</a></li>
+            <li aria-current="page">Series Resueltas</li>
+          </ol>
+        </nav>
 
-    <header class="page-header">
-      <h1 class="page-header__title">Series Resueltas</h1>
-      <p class="page-header__lead">
-        Series de ejercicios de la carrera resueltas paso a paso, organizadas por materia del Plan 2023. Cada resolución explicita las hipótesis, el modelo adoptado, el desarrollo completo con unidades, la verificación de los resultados y su interpretación física.
-      </p>
-    </header>
+        <header class="page-header">
+          <h1 class="page-header__title">Series Resueltas</h1>
+          <p class="page-header__lead">
+            Series de ejercicios de la carrera resueltas paso a paso, organizadas por materia del Plan 2023. Cada resolución explicita las hipótesis, el modelo adoptado, el desarrollo completo con unidades, la verificación de los resultados y su interpretación física.
+          </p>
+        </header>
+      </div>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          GRILLA DE MATERIAS — data-loader="series-resueltas"

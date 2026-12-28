@@ -1,292 +1,89 @@
 /* ============================================================
    AChETIQ — Familia «Gabinetes» (gabinetes.css)
    ------------------------------------------------------------
-   Versión: 1.0 · Fase 2 — Elevación editorial E04
-   Fundamento: DIRECCION_EDITORIAL.md §d (reglas hairline, blanco
-               estructural, tipografía antes que color) ·
-               FASE_1 §4.2 (gabinete hub + plantilla de detalle) ·
-               tokens.css «Cobalto & Mauveína».
-
-   ALCANCE. Una sola hoja gobierna las dos piezas de la familia:
-     1. El HUB (pages/gabinetes.html) — el «índice de gabinetes».
-     2. La PLANTILLA DE DETALLE compartida por los cuatro
-        pages/gabinetes/<slug>.html — la «monografía».
-   Ambas heredan el sistema E01 (filetes .section-ruled, escala de
-   ritmo, eyebrow con mesura) y NO tocan ni el motor data-loader, ni
-   las migas (E02), ni el foco centralizado (focus.css).
-
-   Mobile-first. Cero hex y cero familias literales: todo deriva de
-   tokens.css.
+   Rediseño «Cromatografía» (dic. 2026).
+     1. HUB       pages/gabinetes.html: una franja por gabinete, con
+                  fotografía y texto que alternan de lado.
+     2. DETALLE   pages/gabinetes/<slug>.html: titular a la izquierda,
+                  prosa a la derecha; las actividades van en un panel
+                  del pigmento del gabinete.
+   El pigmento llega por la clase .pigmento--* (portada.css §1).
    ============================================================ */
 
-
-/* ─────────────────────────────────────────────────────────────
-   1.  HUB — ÍNDICE DE GABINETES — .gabinetes-hub
-   ─────────────────────────────────────────────────────────────
-   El motor (loaders.js §4.1) renderiza dentro de la sección una
-   grilla .grid-cards--2 de <article class="card card-gabinete">.
-   Aquí esa grilla se reescribe como un SUMARIO de UNA columna:
-   cada gabinete es una FILA a ancho completo —espejo directo del
-   índice editorial de la portada (.gabinetes-index,
-   sobre-asociacion.css)— separada por filetes hairline, no por
-   cajas. La fila ENTERA es el destino (enlace estirado, sin tocar el
-   motor) y el nombre va en Fraunces como elemento dominante. El
-   cobalto firma la navegación; la mauveína queda reservada a la
-   ÚNICA acción primaria de la página (el CTA «Escribinos»).
-   ───────────────────────────────────────────────────────────── */
-
-/* Sumario continuo: una columna, sin gap (los filetes forman la
-   grilla) y un filete inferior que lo cierra. El numeral arranca
-   en 01 por entrada. */
-.gabinetes-hub .grid-cards {
-  counter-reset: gabinete;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  border-bottom: var(--rule);
+/* Contexto: dentro de una página con pigmento propio, los enlaces y
+   acentos toman ese color. Navbar y pie quedan fuera (van en <main>). */
+.con-pigmento {
+  --color-accent: var(--p-medio);
+  --color-accent-soft: var(--p-medio);
+  --color-surface-accent: var(--p-velo);
 }
 
-/* Fila = grilla propia. Móvil: numeral | cuerpo, con el enlace bajo
-   el cuerpo. La fila entera es relativa para alojar el enlace
-   estirado. Sin caja: fondo transparente, sólo el filete superior. */
+/* Botón principal en páginas de viridian (Seguimiento): el magenta de la
+   llamada a la acción competía con la cabecera verde. :where() lo deja por
+   debajo de .cta-final .btn-primary. */
+:where(.con-pigmento.pigmento--viridian) .btn-primary { --btn-fondo: var(--p-pleno); --btn-frente: var(--p-hondo); }
+
+/* ── 1. HUB ─────────────────────────────────────────────────── */
+.gabinetes-hub .grid-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .gabinetes-hub .card-gabinete {
-  counter-increment: gabinete;
   position: relative;
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: var(--space-4);
-  row-gap: var(--space-2);
-  align-items: start;
-  background: transparent;
-  border: 0;
-  border-top: var(--rule);
-  border-radius: 0;
-  padding-block: var(--space-6);
-  box-shadow: none;
-  transition: background-color var(--transition-fast);
-}
-
-/* Neutraliza el subgrid de tarjeta-caja (lists.css §5.1): la fila usa
-   su propia grilla, no las pistas de fila del padre. */
-@supports (grid-template-rows: subgrid) {
-  .gabinetes-hub .grid-cards > .card-gabinete {
-    grid-row: auto;
-    grid-template-rows: none;
-  }
-}
-
-/* Numeral de orientación marginal (ocupa el lugar del ícono del
-   índice de portada): mono discreto, alineado a la altura óptica del
-   nombre. */
-.gabinetes-hub .card-gabinete::before {
-  content: counter(gabinete, decimal-leading-zero);
-  grid-column: 1;
-  grid-row: 1;
-  margin-top: 0.5em;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-wider);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-faint);
-}
-
-/* Nombre del gabinete en voz editorial (Fraunces display): es el
-   elemento dominante de cada entrada del sumario — espejo de
-   .gabinete-entry__name (portada). Fraunces sobre <h3> es la
-   excepción canónica del ÍNDICE (el nombre ES el titular del
-   sumario), no del cuerpo. */
-.gabinetes-hub .card-gabinete__title {
-  grid-column: 2;
-  grid-row: 1;
-  font-family: var(--font-display);
-  font-size: var(--text-kpi);            /* 28 → 33 px serif */
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
-  text-wrap: balance;
-  transition: color var(--transition-fast);
-}
-
-/* Descripción legible: cuerpo pleno (≥1rem), no el escalón pequeño. */
-.gabinetes-hub .card-gabinete__desc {
-  grid-column: 2;
-  grid-row: 2;
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-soft);
-  max-width: var(--measure-narrow);
-}
-
-/* Pie sin filete ni separación de tarjeta; aloja el enlace de
-   apertura bajo el cuerpo en móvil. */
-.gabinetes-hub .card-gabinete .card-footer {
-  grid-column: 2;
-  grid-row: 3;
-  border-top: 0;
-  padding-top: 0;
-  margin-top: 0;
-  justify-content: flex-start;
-}
-
-/* Enlace de apertura en COBALTO (navegación/estructura, no acción).
-   Estirado sobre toda la fila vía ::after para hacerla clicable sin
-   tocar el motor: cualquier punto de la entrada abre el gabinete. */
-.gabinetes-hub .card-gabinete__link {
-  color: var(--color-accent);
-  font-weight: var(--weight-medium);
-  text-decoration: none;
-}
-
-.gabinetes-hub .card-gabinete__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-/* ── Escritorio (≥768px = --bp-md): la fila se abre a tres zonas
-   —numeral | cuerpo | enlace— con el enlace empujado al borde
-   derecho, como la flecha de afordancia del índice de portada. */
-@media (min-width: 768px) {
-  .gabinetes-hub .card-gabinete {
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
-    column-gap: var(--space-8);
-  }
-
-  .gabinetes-hub .card-gabinete .card-footer {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-    align-self: center;
-  }
-}
-
-/* Estado de hover de la FILA COMPLETA: realce con la superficie de
-   acento fría (lavado cobalto) y el nombre vira a cobalto. La
-   afordancia es la fila entera, no el enlace diminuto. */
-@media (hover: hover) {
-  .gabinetes-hub .card-gabinete:hover {
-    background-color: var(--color-surface-accent);
-  }
-
-  .gabinetes-hub .card-gabinete:hover .card-gabinete__title {
-    color: var(--color-accent);
-  }
-}
-
-/* Foco por teclado en el enlace estirado: además del anillo global
-   (focus.css), la fila se realza igual que en hover. :has() es mejora
-   progresiva; sin soporte, el anillo de foco basta. */
-@supports selector(:has(*)) {
-  .gabinetes-hub .card-gabinete:has(.card-gabinete__link:focus-visible) {
-    background-color: var(--color-surface-accent);
-  }
-
-  .gabinetes-hub .card-gabinete:has(.card-gabinete__link:focus-visible) .card-gabinete__title {
-    color: var(--color-accent);
-  }
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   2.  PLANTILLA DE DETALLE — MONOGRAFÍA — .gabinete-section
-   ─────────────────────────────────────────────────────────────
-   Las cuatro páginas pages/gabinetes/<slug>.html comparten una
-   única composición tipográfica: cada bloque temático (propósito,
-   actividades, historia) APILA su título de imprenta (Fraunces, con
-   la itálica de énfasis de la familia) y, directamente debajo, la
-   prosa —de medida 65ch— en una sola columna en todos los anchos.
-   Los filetes hairline y el blanco estructural hacen la separación;
-   no hay cajas.
-
-   El motor inyecta <article class="prose"> (o un empty-state) dentro
-   de .gabinete-section__body; el body NO lleva ya la clase .prose
-   para no anidar dos medidas (la prosa la pone el motor).
-   ───────────────────────────────────────────────────────────── */
-
-.gabinete-section {
-  display: grid;
+  grid-row: auto;
+  grid-template-rows: none;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  align-content: stretch;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(var(--p-claro), var(--p-claro)) left bottom / 100% 0 no-repeat, var(--p-velo);
+  transition: background-size var(--dur-slower) var(--ease-out);
 }
-
-/* Título de sección como ladillo: Fraunces (heredado de h2). Medida
-   y balance propios de titular; sin eyebrow mono delante (se elimina
-   la cadencia automática — deuda P1 #7). */
-.gabinete-section__title {
+.gabinetes-hub .card-gabinete:hover { transform: none; box-shadow: none; background-size: 100% 100%, auto; }
+.card-gabinete__foto { overflow: hidden; aspect-ratio: 16 / 9; background: var(--p-hondo); }
+.card-gabinete__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 800ms var(--ease-out); }
+.gabinetes-hub .card-gabinete:hover .card-gabinete__foto img { transform: scale(1.04); }
+.card-gabinete__cuerpo { display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); padding: clamp(24px, 16px + 2.6vw, 64px); }
+.gabinetes-hub .card-gabinete__title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-h2);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--p-medio);
   text-wrap: balance;
-  max-width: var(--measure-title);
+}
+.gabinetes-hub .card-gabinete__desc { font-size: var(--text-body); line-height: 1.6; color: var(--color-text); max-width: 48ch; }
+.gabinetes-hub .card-footer { border: 0; padding: 0; margin: 0; }
+.gabinetes-hub .card-gabinete__link { font-size: var(--text-body); font-weight: var(--weight-semibold); color: var(--p-medio); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; text-decoration-color: var(--p-luz); transition: text-decoration-color var(--transition-fast); }
+.gabinetes-hub .card-gabinete__link::after { content: ""; position: absolute; inset: 0; }
+.gabinetes-hub .card-gabinete:hover .card-gabinete__link { text-decoration-color: currentColor; }
+.gabinetes-hub .card-gabinete:has(.card-gabinete__link:focus-visible) { outline: var(--focus-ring-width) solid var(--p-medio); outline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .gabinetes-hub .card-gabinete { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(380px, auto); }
+  .gabinetes-hub .card-gabinete:nth-child(even) .card-gabinete__foto { order: 2; }
+  .card-gabinete__foto { aspect-ratio: auto; position: relative; }
+  .card-gabinete__foto img { position: absolute; inset: 0; }
 }
 
-/* El cuerpo APILA bajo el ladillo en todos los anchos: título de
-   imprenta y, debajo, la prosa. La ALINEACIÓN (centrada en las páginas
-   de detalle) y la medida de la columna las gobierna §2b; esta regla
-   base sólo define la estructura apilada. */
-
-
-/* ─────────────────────────────────────────────────────────────
-   2b. COMPOSICIÓN CENTRADA — PÁGINAS DE DETALLE — .gabinete-detalle
-   ─────────────────────────────────────────────────────────────
-   El <main class="page gabinete-detalle"> alinea TODO el documento
-   —cabecera, bloques temáticos y divisores— sobre el EJE CENTRAL de la
-   página, en una sola columna de lectura acotada con márgenes
-   simétricos. Así el blanco deja de leerse como un vacío a la derecha
-   (la queja original) y la página gana la quietud de una portada
-   institucional, sin cajas ni columnas laterales.
-
-   El alcance es la CLASE DE PÁGINA: sólo las cuatro páginas de detalle
-   reciben el centrado; el hub y el resto del sistema no se tocan. La
-   medida de la columna se acota a --measure-prose (cabecera y filetes)
-   y la prosa cierra en --measure-narrow (56ch): centrada, una medida
-   algo más estrecha lee más serena y equilibra mejor las líneas.
-   ───────────────────────────────────────────────────────────── */
-
-/* La CABECERA (título + bajada) conserva su alineación a la IZQUIERDA
-   del sistema —no se centra—: es la firma de entrada de la página y
-   mantiene el max-width propio de .page-header__title / __lead
-   (headers.css). El centrado aplica sólo a los bloques temáticos. */
-
-/* Cada bloque temático: columna centrada y acotada; el título de
-   imprenta y la prosa comparten el eje. El centrado se logra con
-   text-align + margin-inline:auto (NO con justify-items/align-items
-   center, que encogerían los hijos a su max-content y romperían el
-   ajuste de línea del titular display en móvil). */
-.gabinete-detalle .gabinete-section {
-  max-width: var(--measure-prose);
-  margin-inline: auto;
-  text-align: center;
+/* ── 2. DETALLE ─────────────────────────────────────────────── */
+.gabinete-section { display: grid; gap: var(--space-5) var(--space-16); }
+.gabinete-section__title { font-size: var(--text-display); line-height: var(--leading-tight); max-width: 12ch; text-wrap: balance; }
+.gabinete-section__body .prose { max-width: 60ch; font-size: var(--text-h3); line-height: 1.65; color: var(--color-text); }
+@media (min-width: 900px) {
+  .gabinete-section { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
-
-.gabinete-detalle .gabinete-section__title {
-  max-width: 100%;
-}
-
-/* La prosa inyectada (.prose) se centra en la columna y afina su medida
-   para equilibrar las líneas centradas; text-wrap: pretty evita
-   huérfanas al cerrar los párrafos. */
-.gabinete-detalle .gabinete-section__body .prose {
-  margin-inline: auto;
-  max-width: var(--measure-narrow);
-  text-wrap: pretty;
-}
-
-/* Ritmo entre bloques: un filete hairline CENTRADO (acotado a la
-   columna) con aire SIMÉTRICO arriba y abajo. Antes el margen del
-   contrato de ritmo de página y el padding del filete se sumaban y
-   dejaban el filete flotando en un vano desigual; aquí ambos lados
-   valen --space-12 y el divisor queda óptimamente centrado en su aire. */
 .gabinete-detalle .gabinete-section.section-ruled {
-  margin-block-start: var(--space-12);
-  padding-top: var(--space-12);
+  border-top: 0;
+  padding: clamp(28px, 18px + 3.4vw, 80px);
+  border-radius: var(--radius-lg);
+  background: var(--p-claro);
 }
+.gabinete-detalle .gabinete-section.section-ruled .gabinete-section__title { color: var(--p-medio); }
 
-
-/* ─────────────────────────────────────────────────────────────
-   IMPRESIÓN
-   ─────────────────────────────────────────────────────────────
-   La composición centrada ya es una sola columna en todos los medios;
-   print.css gobierna el resto del documento. Aquí sólo se ajusta el gap
-   de la grilla del hub. */
 @media print {
-  .gabinetes-hub .grid-cards {
-    column-gap: var(--space-8);
-  }
+  .card-gabinete__foto { display: none; }
 }

@@ -41,7 +41,8 @@
         imagesizes="(max-width: 768px) 1px, (max-width: 1280px) 1280px, 1920px">
 
   <link rel="stylesheet" href="./assets/css/main.bundle.css">
-  <link rel="stylesheet" href="./assets/css/sobre-asociacion.css">
+  <link rel="stylesheet" href="./assets/css/cinta.css">
+  <link rel="stylesheet" href="./assets/css/inicio.css">
 
   <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
        config recién en DOMContentLoaded; precargarlos arranca esas descargas
@@ -152,272 +153,254 @@
     </div>
   </section>
 
+  <!-- Banda cromatográfica: abre el cuerpo de la página, fuera del hero. -->
+  <div class="croma croma--apertura" aria-hidden="true"></div>
+
   <main id="main-content" class="page" tabindex="-1">
 
-    <section class="about-intro section-ruled section-ruled--mast" aria-labelledby="presentacion-title">
-      <div class="about-intro__text">
-        <header class="section-title section-title--display">
-          <h2 id="presentacion-title">Quiénes somos</h2>
-        </header>
-        <p class="about-intro__lead">
+    <!-- ══ QUIÉNES SOMOS ══ texto y collage de dos fotografías que se
+         superponen; debajo, cuatro hitos reales de data/historia.json. -->
+    <section class="quienes" aria-labelledby="presentacion-title">
+      <div class="quienes__texto">
+        <h2 class="titular" id="presentacion-title">Quiénes somos</h2>
+        <p class="quienes__bajada">
           AChETIQ es una asociación civil sin fines de lucro fundada el 30 de abril de 2009 en la Universidad Tecnológica Nacional, Facultad Regional Resistencia (UTN FRRe), provincia de Chaco. Sus antecedentes se remontan a 2003, cuando comenzó la representación de la FRRe ante la Federación Nacional de Estudiantes de Ingeniería Química.
         </p>
-        <p class="about-intro__body">
+        <p class="quienes__cuerpo">
           Reúne a los estudiantes de la carrera de Ingeniería Química de la UTN FRRe y trabaja sobre cuatro frentes: cursos y conferencias, eventos, prensa y difusión, y proyectos solidarios.
         </p>
-        <a class="about-intro__cta" href="./pages/sobre-achetiq">
-          Conocé más sobre AChETIQ
-          <svg class="about-intro__cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
+        <a class="enlace-flecha" href="./pages/sobre-achetiq">Conocé más sobre AChETIQ <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></a>
       </div>
 
-      <!-- TODO: reemplazar por imagen institucional definitiva (laboratorio / congreso / facultad) -->
-      <figure class="about-intro__figure" data-scroll-reveal>
-        <img class="about-intro__img"
-             src="./assets/img/hero/2015-1-1200.webp"
-             alt="Integrantes de AChETIQ durante una actividad institucional en la UTN FRRe"
-             width="1200" height="674" loading="lazy" decoding="async">
-        <span class="about-intro__img-tint" aria-hidden="true"></span>
-      </figure>
+      <div class="quienes__collage">
+        <figure class="quienes__foto quienes__foto--mayor" data-reveal>
+          <img src="./assets/img/hero/2020-1280.webp" srcset="./assets/img/hero/2020-800.webp 800w, ./assets/img/hero/2020-1280.webp 1280w" sizes="(min-width: 1024px) 48vw, 92vw" alt="Integrantes de AChETIQ sostienen la bandera de la asociación" width="1280" height="720" loading="lazy" decoding="async">
+        </figure>
+        <figure class="quienes__foto quienes__foto--menor" data-reveal>
+          <img src="./assets/img/hero/2015-1-1200.webp" alt="Decenas de integrantes de AChETIQ con un cartel que dice «Locales otra vez»" width="1200" height="674" loading="lazy" decoding="async">
+        </figure>
+      </div>
+
+      <ol class="hitos" aria-label="Hitos de la asociación">
+        <li class="hito pigmento--cobalto" data-reveal><span class="hito__anio">2003</span><span class="hito__nombre">Primeros pasos ante la FeNEIQ</span></li>
+        <li class="hito pigmento--viridian" data-reveal><span class="hito__anio">2009</span><span class="hito__nombre">Fundación formal de AChETIQ</span></li>
+        <li class="hito pigmento--ambar" data-reveal><span class="hito__anio">2014</span><span class="hito__nombre">XIX CoNEIQ en Resistencia</span></li>
+        <li class="hito pigmento--mauveina" data-reveal><span class="hito__anio">2024</span><span class="hito__nombre">Resistencia, sede del XXVII CoNEIQ</span></li>
+      </ol>
     </section>
 
-    <section class="gabinetes-feature" aria-labelledby="gabinetes-title">
-      <header class="section-title section-title--display gabinetes-feature__header">
-        <h2 id="gabinetes-title">Nuestros gabinetes</h2>
-        <p class="section-title__standfirst">Cuatro frentes de trabajo donde la asociación toma forma. Cada gabinete reúne a quienes empujan esa tarea.</p>
+    <!-- ══ GABINETES ══ cuatro paneles con fotografía virada al pigmento de
+         cada gabinete; al señalar uno se ensancha y recupera el color. -->
+    <section class="gabinetes-franja a-sangre" aria-labelledby="gabinetes-title">
+      <header class="encabezado">
+        <h2 class="titular" id="gabinetes-title">Nuestros gabinetes</h2>
+        <p class="encabezado__bajada">Cuatro frentes de trabajo donde la asociación toma forma. Cada gabinete reúne a quienes empujan esa tarea.</p>
+        <a class="enlace-flecha" href="./pages/gabinetes">Ver todos los gabinetes <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></a>
       </header>
-
-      <ul class="gabinetes-index" role="list">
-        <li class="gabinete-entry" data-reveal>
-          <a class="gabinete-entry__link" href="./pages/gabinetes/cursos-y-conferencias">
-            <span class="gabinete-entry__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 3h20" />
-                <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
-                <path d="m7 21 5-5 5 5" />
-              </svg>
-            </span>
-            <span class="gabinete-entry__body">
-              <h3 class="gabinete-entry__name">Cursos y Conferencias</h3>
-              <span class="gabinete-entry__desc">Formación continua dictada por profesionales, más allá del aula.</span>
-            </span>
-            <svg class="gabinete-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
+      <ul class="paneles" role="list">
+        <li class="panel pigmento--cobalto">
+          <a class="panel__enlace" href="./pages/gabinetes/cursos-y-conferencias">
+            <img class="panel__foto" src="./assets/img/congresos/quimica-cosmetica-coneiq-2024.webp" alt="" width="920" height="613" loading="lazy" decoding="async">
+            <span class="panel__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg></span>
+            <div class="panel__pie">
+              <h3 class="panel__nombre">Cursos y Conferencias</h3>
+              <p class="panel__desc">Formación continua dictada por profesionales, más allá del aula.</p>
+              <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+            </div>
           </a>
         </li>
-
-        <li class="gabinete-entry" data-reveal>
-          <a class="gabinete-entry__link" href="./pages/gabinetes/eventos">
-            <span class="gabinete-entry__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 2v4" />
-                <path d="M16 2v4" />
-                <rect width="18" height="18" x="3" y="4" rx="2" />
-                <path d="M3 10h18" />
-                <path d="M8 14h.01" />
-                <path d="M12 14h.01" />
-                <path d="M16 14h.01" />
-                <path d="M8 18h.01" />
-                <path d="M12 18h.01" />
-                <path d="M16 18h.01" />
-              </svg>
-            </span>
-            <span class="gabinete-entry__body">
-              <h3 class="gabinete-entry__name">Eventos</h3>
-              <span class="gabinete-entry__desc">Encuentros que fortalecen los vínculos de la comunidad estudiantil.</span>
-            </span>
-            <svg class="gabinete-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
+        <li class="panel pigmento--mauveina">
+          <a class="panel__enlace" href="./pages/gabinetes/eventos">
+            <img class="panel__foto" src="./assets/img/hero/2025-1280.webp" srcset="./assets/img/hero/2025-800.webp 800w, ./assets/img/hero/2025-1280.webp 1280w" sizes="(min-width: 1024px) 45vw, 92vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="panel__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg></span>
+            <div class="panel__pie">
+              <h3 class="panel__nombre">Eventos</h3>
+              <p class="panel__desc">Encuentros que fortalecen los vínculos de la comunidad estudiantil.</p>
+              <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+            </div>
           </a>
         </li>
-
-        <li class="gabinete-entry" data-reveal>
-          <a class="gabinete-entry__link" href="./pages/gabinetes/prensa-y-difusion">
-            <span class="gabinete-entry__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
-                <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" />
-                <path d="M8 6v8" />
-              </svg>
-            </span>
-            <span class="gabinete-entry__body">
-              <h3 class="gabinete-entry__name">Prensa y Difusión</h3>
-              <span class="gabinete-entry__desc">Comunicación institucional y difusión de las actividades de la asociación.</span>
-            </span>
-            <svg class="gabinete-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
+        <li class="panel pigmento--ambar">
+          <a class="panel__enlace" href="./pages/gabinetes/prensa-y-difusion">
+            <img class="panel__foto" src="./assets/img/congresos/comision-organizadora-coneiq-2014.webp" alt="" width="920" height="517" loading="lazy" decoding="async">
+            <span class="panel__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" /></svg></span>
+            <div class="panel__pie">
+              <h3 class="panel__nombre">Prensa y Difusión</h3>
+              <p class="panel__desc">Comunicación institucional y difusión de las actividades de la asociación.</p>
+              <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+            </div>
           </a>
         </li>
-
-        <li class="gabinete-entry" data-reveal>
-          <a class="gabinete-entry__link" href="./pages/gabinetes/solidario">
-            <span class="gabinete-entry__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z" />
-                <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08v0c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
-                <path d="m18 15-2-2" />
-                <path d="m15 18-2-2" />
-              </svg>
-            </span>
-            <span class="gabinete-entry__body">
-              <h3 class="gabinete-entry__name">Solidario</h3>
-              <span class="gabinete-entry__desc">Colectas, voluntariado y eventos a beneficio de la comunidad.</span>
-            </span>
-            <svg class="gabinete-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
+        <li class="panel pigmento--viridian">
+          <a class="panel__enlace" href="./pages/gabinetes/solidario">
+            <img class="panel__foto" src="./assets/img/congresos/gabinete-solidario-2015.webp" alt="" width="920" height="690" loading="lazy" decoding="async">
+            <span class="panel__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z" /><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08v0c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" /><path d="m18 15-2-2" /><path d="m15 18-2-2" /></svg></span>
+            <div class="panel__pie">
+              <h3 class="panel__nombre">Solidario</h3>
+              <p class="panel__desc">Colectas, voluntariado y eventos a beneficio de la comunidad.</p>
+              <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+            </div>
           </a>
         </li>
       </ul>
-
-      <p class="gabinetes-feature__more">
-        <a href="./pages/gabinetes">Ver todos los gabinetes →</a>
-      </p>
     </section>
 
-    <section class="congresos-feature section-ruled" aria-labelledby="congresos-title">
-      <header class="section-title section-title--display congresos-feature__header">
-        <h2 id="congresos-title">Congresos y Actividades</h2>
-        <p class="section-title__standfirst">Encuentros académicos, jornadas técnicas y eventos donde la ingeniería química chaqueña construye comunidad y conocimiento.</p>
+    <!-- ══ CONGRESOS ══ banda cobalto a sangre. La cinta se desplaza sola y
+         en ciclo; al pulsar una fotografía se detiene y la amplía
+         (assets/js/cinta.js). Botones de pausa y avance manual. -->
+    <section class="congresos-franja cinta-franja a-sangre pigmento--cobalto" aria-labelledby="congresos-title">
+      <header class="encabezado encabezado--claro">
+        <h2 class="titular" id="congresos-title">Congresos y Actividades</h2>
+        <p class="encabezado__bajada">Encuentros académicos, jornadas técnicas y eventos donde la ingeniería química chaqueña construye comunidad y conocimiento.</p>
       </header>
-
-      <div class="congresos-slider">
-        <div class="congresos-slider__track">
-          <!-- Serie 1 (leída por lectores de pantalla). -->
-          <figure class="congresos-slider__item">
-            <img src="./assets/img/congresos/presentacion-oral-coneiq-2025.webp"
-                 alt="Dos estudiantes exponen una presentación oral ante el público en el CoNEIQ 2025"
-                 width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Presentación Oral — CoNEIQ 2025</figcaption>
-          </figure>
-          <figure class="congresos-slider__item">
-            <img src="./assets/img/congresos/recreativo-coneiq-2025.webp"
-                 alt="Estudiantes juegan al vóley en la playa al atardecer durante una actividad recreativa del CoNEIQ 2025"
-                 width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Recreativo — CoNEIQ 2025</figcaption>
-          </figure>
-          <figure class="congresos-slider__item">
-            <img src="./assets/img/congresos/quimica-cosmetica-coneiq-2024.webp"
-                 alt="Estudiantes con guardapolvo realizan una práctica de laboratorio en el curso de Química Cosmética del CoNEIQ 2024"
-                 width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Curso de Química Cosmética — CoNEIQ 2024</figcaption>
-          </figure>
-          <figure class="congresos-slider__item">
-            <img src="./assets/img/congresos/fiesta-disfraces-coneiq-2024.webp"
-                 alt="Dos asistentes disfrazados posan en la Fiesta de Disfraces del CoNEIQ 2024"
-                 width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Fiesta de Disfraces — CoNEIQ 2024</figcaption>
-          </figure>
-          <figure class="congresos-slider__item">
-            <img src="./assets/img/congresos/comision-organizadora-coneiq-2014.webp"
-                 alt="Integrantes de la comisión organizadora sostienen carteles que forman «CoNEIQ Resistencia 2014»"
-                 width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Comisión Organizadora — CoNEIQ 2014</figcaption>
-          </figure>
-          <figure class="congresos-slider__item">
-            <img src="./assets/img/congresos/panificados-curso-2023.webp"
-                 alt="Grupo de estudiantes muestra los panificados elaborados en el curso de Tecnología de los Panificados de 2023"
-                 width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Tecnología de los Panificados — Curso 2023</figcaption>
-          </figure>
-          <figure class="congresos-slider__item">
-            <img src="./assets/img/congresos/gabinete-solidario-2015.webp"
-                 alt="Estudiantes pintan la fachada de un edificio durante una jornada del Gabinete Solidario en 2015"
-                 width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Gabinete Solidario — 2015</figcaption>
-          </figure>
-          <!-- Serie 2: duplicado visual para el loop continuo. Oculto a
-               lectores de pantalla (aria-hidden) para no leer dos veces
-               cada pie de foto. -->
-          <figure class="congresos-slider__item" aria-hidden="true">
-            <img src="./assets/img/congresos/presentacion-oral-coneiq-2025.webp"
-                 alt="" width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Presentación Oral — CoNEIQ 2025</figcaption>
-          </figure>
-          <figure class="congresos-slider__item" aria-hidden="true">
-            <img src="./assets/img/congresos/recreativo-coneiq-2025.webp"
-                 alt="" width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Recreativo — CoNEIQ 2025</figcaption>
-          </figure>
-          <figure class="congresos-slider__item" aria-hidden="true">
-            <img src="./assets/img/congresos/quimica-cosmetica-coneiq-2024.webp"
-                 alt="" width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Curso de Química Cosmética — CoNEIQ 2024</figcaption>
-          </figure>
-          <figure class="congresos-slider__item" aria-hidden="true">
-            <img src="./assets/img/congresos/fiesta-disfraces-coneiq-2024.webp"
-                 alt="" width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Fiesta de Disfraces — CoNEIQ 2024</figcaption>
-          </figure>
-          <figure class="congresos-slider__item" aria-hidden="true">
-            <img src="./assets/img/congresos/comision-organizadora-coneiq-2014.webp"
-                 alt="" width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Comisión Organizadora — CoNEIQ 2014</figcaption>
-          </figure>
-          <figure class="congresos-slider__item" aria-hidden="true">
-            <img src="./assets/img/congresos/panificados-curso-2023.webp"
-                 alt="" width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Tecnología de los Panificados — Curso 2023</figcaption>
-          </figure>
-          <figure class="congresos-slider__item" aria-hidden="true">
-            <img src="./assets/img/congresos/gabinete-solidario-2015.webp"
-                 alt="" width="280" height="230" loading="lazy" decoding="async">
-            <figcaption class="congresos-slider__caption">Gabinete Solidario — 2015</figcaption>
-          </figure>
+      <div class="cinta" data-cinta role="group" aria-roledescription="carrusel" aria-labelledby="congresos-title">
+        <div class="cinta__mandos">
+          <button class="cinta__boton cinta__pausa" type="button" data-cinta-pausa aria-controls="cinta-congresos" aria-label="Detener el desplazamiento" hidden><svg class="cinta__i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M9 6v12" /><path d="M15 6v12" /></svg><svg class="cinta__i-marcha" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg></button>
+          <button class="cinta__boton" type="button" data-cinta-anterior aria-controls="cinta-congresos" aria-label="Fotografía anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M20 12H5" /><path d="m11 6-6 6 6 6" /></svg></button>
+          <button class="cinta__boton" type="button" data-cinta-siguiente aria-controls="cinta-congresos" aria-label="Fotografía siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></button>
         </div>
+        <ul class="cinta__pista" id="cinta-congresos" role="list" tabindex="0" aria-label="Fotografías de congresos y actividades" data-cinta-pista>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/actividades/salta-escenario-2026-1280.webp" srcset="./assets/img/actividades/salta-escenario-2026-720.webp 720w, ./assets/img/actividades/salta-escenario-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Letras iluminadas que forman «XXIX CoNEIQ» sobre el escenario de un teatro a oscuras, con el logotipo del congreso proyectado detrás" width="1280" height="682" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Escenario del XXIX CoNEIQ</span><span class="cinta__evento">Salta, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item cinta__item--alta">
+            <figure>
+              <img src="./assets/img/actividades/joreiq-silos-2026-960.webp" srcset="./assets/img/actividades/joreiq-silos-2026-560.webp 560w, ./assets/img/actividades/joreiq-silos-2026-960.webp 960w" sizes="(min-width: 768px) 560px, 84vw" alt="Tres silos blancos numerados vistos desde abajo contra el cielo, en una visita a planta" width="960" height="1101" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Visita a planta</span><span class="cinta__evento">IV JoREIQ NEA, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/actividades/joreiq-planta-2026-1280.webp" srcset="./assets/img/actividades/joreiq-planta-2026-720.webp 720w, ./assets/img/actividades/joreiq-planta-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Estudiantes escuchan una explicación junto a los equipos de una planta industrial" width="1280" height="960" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Recorrido por una planta industrial</span><span class="cinta__evento">IV JoREIQ NEA, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/actividades/salta-hall-2026-1280.webp" srcset="./assets/img/actividades/salta-hall-2026-720.webp 720w, ./assets/img/actividades/salta-hall-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Vista desde arriba de estudiantes reunidos en el hall del congreso" width="1280" height="807" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Hall del XXIX CoNEIQ</span><span class="cinta__evento">Salta, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/actividades/joreiq-charla-2026-1280.webp" srcset="./assets/img/actividades/joreiq-charla-2026-720.webp 720w, ./assets/img/actividades/joreiq-charla-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Una persona expone sobre polímeros ante estudiantes en un aula" width="1280" height="850" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Charla técnica</span><span class="cinta__evento">IV JoREIQ NEA, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/actividades/salta-dique-2026-1280.webp" srcset="./assets/img/actividades/salta-dique-2026-720.webp 720w, ./assets/img/actividades/salta-dique-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Lago rodeado de cerros verdes bajo un cielo con nubes, en Salta" width="1280" height="721" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Lago y cerros de Salta</span><span class="cinta__evento">XXIX CoNEIQ, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/congresos/presentacion-oral-coneiq-2025.webp" alt="Lucero Müller y Micaela Palacios exponen una presentación oral ante el público" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Presentación oral (Lucero Müller y Micaela Palacios)</span><span class="cinta__evento">XXVIII CoNEIQ Misiones, 2025</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/congresos/recreativo-coneiq-2025.webp" alt="Estudiantes juegan al vóley en la playa al atardecer durante una actividad recreativa del XXVIII CoNEIQ, en 2025" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Recreativo</span><span class="cinta__evento">XXVIII CoNEIQ Misiones, 2025</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/congresos/quimica-cosmetica-coneiq-2024.webp" alt="Estudiantes con guardapolvo realizan una práctica de laboratorio en el curso de Química Cosmética del XXVII CoNEIQ, en 2024" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Curso de Química Cosmética</span><span class="cinta__evento">XXVII CoNEIQ Chaco, 2024</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/congresos/fiesta-disfraces-coneiq-2024.webp" alt="Dos asistentes disfrazados posan en la Fiesta de Disfraces del XXVII CoNEIQ, en 2024" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Fiesta de Disfraces</span><span class="cinta__evento">XXVII CoNEIQ Chaco, 2024</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/congresos/panificados-curso-2023.webp" alt="Grupo de estudiantes muestra los panificados elaborados en el curso de Tecnología de los Panificados de 2023" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Tecnología de los Panificados</span><span class="cinta__evento">Curso, 2023</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/congresos/gabinete-solidario-2015.webp" alt="Estudiantes pintan la fachada de un edificio durante una jornada del Gabinete Solidario en 2014" width="920" height="690" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Gabinete Solidario</span><span class="cinta__evento">2014</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="./assets/img/congresos/comision-organizadora-coneiq-2014.webp" alt="Integrantes de la comisión organizadora sostienen carteles que forman «CoNEIQ Resistencia 2014»" width="920" height="517" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Comisión organizadora</span><span class="cinta__evento">CoNEIQ 2014</span></figcaption>
+            </figure>
+          </li>
+        </ul>
       </div>
-
-      <article class="prose congresos-feature__prose">
-        <p>
-          Cada año AChETIQ organiza una delegación que viaja al Congreso Nacional de Estudiantes de Ingeniería Química (CoNEIQ) y participa de las actividades de la federación, llevando la representación de la UTN FRRe a la red nacional de la carrera.
+      <div class="congresos-franja__texto">
+        <p>Cada año AChETIQ organiza una delegación que viaja al Congreso Nacional de Estudiantes de Ingeniería Química (CoNEIQ) y participa de las actividades de la federación, llevando la representación de la UTN FRRe a la red nacional de la carrera.</p>
+        <p>Entre congreso y congreso sostenemos un calendario propio: jornadas técnicas, visitas a planta, charlas con egresados y encuentros de integración que acercan la vida profesional a las aulas y fortalecen los vínculos entre las camadas.</p>
+        <p class="congresos-franja__enlaces">
+          <a class="enlace-flecha" href="./pages/gabinetes/eventos">Conocé el gabinete de Eventos <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></a>
+          <a class="enlace-flecha" href="./pages/sobre-achetiq#galeria">Ver la galería completa <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></a>
         </p>
-        <p>
-          Entre congreso y congreso sostenemos un calendario propio: jornadas técnicas, visitas a planta, charlas con egresados y encuentros de integración que acercan la vida profesional a las aulas y fortalecen los vínculos entre las camadas.
-        </p>
-        <p>
-          <a href="./pages/gabinetes/eventos">Conocé el gabinete de Eventos →</a>
-        </p>
-      </article>
+      </div>
     </section>
 
-    <section class="recursos-feature section-ruled" aria-labelledby="recursos-title">
-      <header class="section-title section-title--display">
-        <h2 id="recursos-title">Recursos para tu carrera</h2>
-        <p class="section-title__standfirst">Material académico de las cuarenta y una materias del Plan 2023, abierto a toda la carrera.</p>
+    <!-- ══ RECURSOS ══ cada herramienta se anuncia con lo que contiene. -->
+    <section class="recursos-franja" aria-labelledby="recursos-title">
+      <header class="encabezado">
+        <h2 class="titular" id="recursos-title">Recursos para tu carrera</h2>
+        <p class="encabezado__bajada">Material académico de las cuarenta y una materias del Plan 2023, abierto a toda la carrera.</p>
+        <a class="enlace-flecha" href="./pages/recursos">Acceder al hub de Recursos Académicos <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></a>
       </header>
-      <article class="prose">
-        <p>
-          Centralizamos los apuntes organizados por año y por materia. Provienen de los propios estudiantes, con el correo institucional como canal de aporte continuo.
-        </p>
-        <p>
-          <a href="./pages/recursos/apuntes">Apuntes Académicos →</a>
-        </p>
-        <p>
-          <a href="./pages/recursos/seguimiento">Seguimiento de Carrera →</a>
-        </p>
-        <p>
-          <a href="./pages/recursos/series-resueltas">Series Resueltas →</a>
-        </p>
-        <p>
-          <a href="./pages/recursos/simulaciones">Simulaciones →</a>
-        </p>
-        <p>
-          <a href="./pages/recursos">Acceder al hub de Recursos Académicos →</a>
-        </p>
-      </article>
+      <ul class="bento" role="list">
+        <li class="ficha ficha--apuntes pigmento--cobalto" data-reveal>
+          <a class="ficha__enlace" href="./pages/recursos/apuntes">
+            <div class="ficha__arte arte-abanico" aria-hidden="true"><img src="./assets/img/materias/quimica-organica.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="./assets/img/materias/fenomenos-de-transporte.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="./assets/img/materias/termodinamica.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="./assets/img/materias/operaciones-unitarias-i.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="./assets/img/materias/quimica.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
+            <div class="ficha__texto"><h3 class="ficha__nombre">Apuntes Académicos</h3>
+              <p class="ficha__desc">Centralizamos los apuntes organizados por año y por materia. Provienen de los propios estudiantes, con el correo institucional como canal de aporte continuo.</p></div>
+            <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+          </a>
+        </li>
+        <li class="ficha ficha--simulaciones pigmento--ambar" data-reveal>
+          <a class="ficha__enlace" href="./pages/recursos/simulaciones">
+            <div class="ficha__arte"><svg class="arte-mccabe" viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false">
+              <path class="arte-mccabe__marco" d="M10 10V230H230" />
+              <path class="arte-mccabe__diagonal" d="M10 230 230 10" />
+              <path class="arte-mccabe__curva" d="M10.0 230.0L15.5 216.2L21.0 203.5L26.5 191.7L32.0 180.7L37.5 170.4L43.0 160.8L48.5 151.8L54.0 143.3L59.5 135.4L65.0 127.9L70.5 120.8L76.0 114.1L81.5 107.7L87.0 101.7L92.5 95.9L98.0 90.5L103.5 85.3L109.0 80.3L114.5 75.6L120.0 71.1L125.5 66.8L131.0 62.7L136.5 58.7L142.0 54.9L147.5 51.2L153.0 47.7L158.5 44.4L164.0 41.1L169.5 38.0L175.0 35.0L180.5 32.1L186.0 29.3L191.5 26.6L197.0 24.0L202.5 21.5L208.0 19.0L213.5 16.7L219.0 14.4L224.5 12.1L230.0 10.0" />
+              <path class="arte-mccabe__operacion" d="M219.0 21.0L120.0 85.9L23.2 216.8" />
+              <path class="arte-mccabe__etapas" pathLength="1" d="M219.0 21.0L203.5 21.0L203.5 31.1L182.4 31.1L182.4 45.0L157.4 45.0L157.4 61.3L132.8 61.3L132.8 77.5L112.3 77.5L112.3 96.2L92.2 96.2L92.2 123.5L68.4 123.5L68.4 155.7L46.1 155.7L46.1 185.8L29.4 185.8L29.4 208.4L18.8 208.4L18.8 221.2" />
+            </svg></div>
+            <div class="ficha__texto"><h3 class="ficha__nombre">Simulaciones</h3>
+              <p class="ficha__desc">Modificá las variables de diseño y observá en tiempo real la construcción gráfica.</p></div>
+            <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+          </a>
+        </li>
+        <li class="ficha ficha--seguimiento pigmento--viridian" data-reveal>
+          <a class="ficha__enlace" href="./pages/recursos/seguimiento">
+            <div class="ficha__arte"><svg class="arte-plan" viewBox="0 0 216 106" aria-hidden="true" focusable="false"><rect class="n1" x="0" y="0" width="18" height="18" rx="2" /><rect class="n1" x="22" y="0" width="18" height="18" rx="2" /><rect class="n1" x="44" y="0" width="18" height="18" rx="2" /><rect class="n1" x="66" y="0" width="18" height="18" rx="2" /><rect class="n1" x="88" y="0" width="18" height="18" rx="2" /><rect class="n1" x="110" y="0" width="18" height="18" rx="2" /><rect class="n1" x="132" y="0" width="18" height="18" rx="2" /><rect class="n1" x="154" y="0" width="18" height="18" rx="2" /><rect class="n2" x="0" y="22" width="18" height="18" rx="2" /><rect class="n2" x="22" y="22" width="18" height="18" rx="2" /><rect class="n2" x="44" y="22" width="18" height="18" rx="2" /><rect class="n2" x="66" y="22" width="18" height="18" rx="2" /><rect class="n2" x="88" y="22" width="18" height="18" rx="2" /><rect class="n2" x="110" y="22" width="18" height="18" rx="2" /><rect class="n2" x="132" y="22" width="18" height="18" rx="2" /><rect class="n2" x="154" y="22" width="18" height="18" rx="2" /><rect class="n3" x="0" y="44" width="18" height="18" rx="2" /><rect class="n3" x="22" y="44" width="18" height="18" rx="2" /><rect class="n3" x="44" y="44" width="18" height="18" rx="2" /><rect class="n3" x="66" y="44" width="18" height="18" rx="2" /><rect class="n3" x="88" y="44" width="18" height="18" rx="2" /><rect class="n3" x="110" y="44" width="18" height="18" rx="2" /><rect class="n3" x="132" y="44" width="18" height="18" rx="2" /><rect class="n3" x="154" y="44" width="18" height="18" rx="2" /><rect class="n3" x="176" y="44" width="18" height="18" rx="2" /><rect class="n3" x="198" y="44" width="18" height="18" rx="2" /><rect class="n4" x="0" y="66" width="18" height="18" rx="2" /><rect class="n4" x="22" y="66" width="18" height="18" rx="2" /><rect class="n4" x="44" y="66" width="18" height="18" rx="2" /><rect class="n4" x="66" y="66" width="18" height="18" rx="2" /><rect class="n4" x="88" y="66" width="18" height="18" rx="2" /><rect class="n4" x="110" y="66" width="18" height="18" rx="2" /><rect class="n4" x="132" y="66" width="18" height="18" rx="2" /><rect class="n4" x="154" y="66" width="18" height="18" rx="2" /><rect class="n5" x="0" y="88" width="18" height="18" rx="2" /><rect class="n5" x="22" y="88" width="18" height="18" rx="2" /><rect class="n5" x="44" y="88" width="18" height="18" rx="2" /><rect class="n5" x="66" y="88" width="18" height="18" rx="2" /><rect class="n5" x="88" y="88" width="18" height="18" rx="2" /><rect class="n5" x="110" y="88" width="18" height="18" rx="2" /><rect class="n5" x="132" y="88" width="18" height="18" rx="2" /></svg></div>
+            <div class="ficha__texto"><h3 class="ficha__nombre">Seguimiento de Carrera</h3>
+              <p class="ficha__desc">Registrá el estado de cada materia, calculá el avance y verificá correlativas.</p></div>
+            <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+          </a>
+        </li>
+        <li class="ficha ficha--series pigmento--mauveina" data-reveal>
+          <a class="ficha__enlace" href="./pages/recursos/series-resueltas">
+            <div class="ficha__arte arte-ecuacion" aria-hidden="true"><span>−<i>r</i><sub>A</sub></span><span>=</span><span><i>k</i><sub>0</sub></span><span>e<sup>−<i>E</i>/<i>RT</i></sup></span><span><i>C</i><sub>A</sub></span></div>
+            <div class="ficha__texto"><h3 class="ficha__nombre">Series Resueltas</h3>
+              <p class="ficha__desc">Ejercicios de la carrera resueltos paso a paso, con hipótesis, desarrollo con unidades y verificación.</p></div>
+            <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+          </a>
+        </li>
+      </ul>
     </section>
 
-    <section class="cta-final" aria-labelledby="cta-sumate-title">
+    <section class="cta-final cta-final--foto a-sangre pigmento--mauveina" aria-labelledby="cta-sumate-title">
+      <img class="cta-final__foto" src="./assets/img/hero/2026-1280.webp" srcset="./assets/img/hero/2026-800.webp 800w, ./assets/img/hero/2026-1280.webp 1280w" sizes="(min-width: 1024px) 55vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
       <h2 class="cta-final__title" id="cta-sumate-title">Sumate a AChETIQ</h2>
       <p class="cta-final__lead">
         Participá en los gabinetes de trabajo, accedé a recursos académicos y conectá con otros estudiantes de Ingeniería Química.
@@ -464,6 +447,7 @@
   <script src="./assets/js/easter-egg.js" defer></script>
   <script src="./assets/js/hero-carrousel.js" defer></script>
   <script src="./assets/js/scroll-reveal.js" defer></script>
+  <script src="./assets/js/cinta.js" defer></script>
   <script type="module" src="./assets/js/main.js"></script>
 
 </body>

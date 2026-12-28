@@ -1,0 +1,191 @@
+/* ============================================================
+   AChETIQ — Portada (sólo index.html)
+   ------------------------------------------------------------
+   Rediseño «Cromatografía» (dic. 2026). Fundamento, referencias y
+   comparación con la versión anterior: docs/REDISENO_CROMATOGRAFIA.md
+
+   1. Quiénes somos   2. Gabinetes   3. Congresos   4. Recursos
+   Lo compartido con otras páginas (.titular, .encabezado,
+   .enlace-flecha, .bento) está en fichas.css.
+   ============================================================ */
+
+/* ── 1. QUIÉNES SOMOS ───────────────────────────────────────── */
+.page { padding-top: 0; }
+
+.quienes {
+  display: grid;
+  gap: var(--space-12) var(--space-16);
+  padding-block: clamp(56px, 40px + 5vw, 128px) clamp(56px, 40px + 4vw, 112px);
+}
+.quienes__texto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.quienes__bajada { font-size: var(--text-h3); line-height: 1.6; color: var(--color-text); max-width: 58ch; }
+.quienes__cuerpo { max-width: 58ch; }
+
+/* Collage: la foto menor pisa a la mayor y un plano de mauveína
+   asoma detrás. Las tres capas dan la profundidad que antes no había. */
+.quienes__collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-self: start;
+  padding-bottom: clamp(40px, 9vw, 120px);
+}
+.quienes__collage::before {
+  content: "";
+  position: absolute;
+  inset: 22% -20px 0 34%;
+  background: var(--mauveina-100);
+  border-radius: var(--radius-lg);
+}
+.quienes__foto { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--cobalto-100); }
+.quienes__foto img { width: 100%; height: 100%; object-fit: cover; }
+.quienes__foto--mayor { grid-column: 1 / 12; aspect-ratio: 16 / 10; }
+.quienes__foto--menor {
+  position: absolute;
+  right: 0;
+  bottom: clamp(16px, 2vw, 32px);
+  width: 54%;
+  aspect-ratio: 16 / 10;
+  border: 6px solid var(--color-surface);
+  border-radius: var(--radius-xl);
+  --index: 2;
+}
+@media (min-width: 1024px) {
+  .quienes { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); align-items: center; }
+  .quienes__collage::before { inset: 18% -40px 0 30%; }
+}
+
+/* Hitos: cada año deja su mancha en la línea de base. */
+.hitos {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hito { position: relative; padding-top: var(--space-5); border-top: 2px solid var(--color-text); }
+.hito::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--p-pleno);
+  box-shadow: 0 0 0 5px var(--color-surface);
+}
+.hito__anio {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--p-medio);
+}
+.hito__nombre { display: block; margin-top: var(--space-2); max-width: 24ch; line-height: 1.4; color: var(--color-text-soft); }
+.hito:nth-child(2) { --index: 1; }
+.hito:nth-child(3) { --index: 2; }
+.hito:nth-child(4) { --index: 3; }
+@media (min-width: 900px) {
+  .hitos { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
+  .hito { padding-right: var(--space-6); }
+}
+
+/* ── 2. GABINETES ───────────────────────────────────────────── */
+.gabinetes-franja {
+  background: var(--cobalto-50);
+  padding-block: clamp(56px, 40px + 5vw, 120px);
+}
+.page > .gabinetes-franja,
+.page > .congresos-franja { margin-block-start: 0; }
+
+.paneles { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.panel { position: relative; min-width: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--p-hondo); }
+.panel__enlace {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: 300px;
+  height: 100%;
+  padding: var(--space-5);
+  color: #FFFFFF;
+}
+.panel__enlace:hover { color: #FFFFFF; }
+.panel__enlace:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -6px; }
+.panel__foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.panel__enlace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top,
+    var(--p-hondo) 0,
+    color-mix(in srgb, var(--p-hondo) 88%, transparent) 30%,
+    color-mix(in srgb, var(--p-hondo) 30%, transparent) 68%,
+    color-mix(in srgb, var(--p-hondo) 10%, transparent) 100%);
+}
+.panel__icono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--p-pleno);
+  color: var(--p-tinta);
+}
+.panel__icono svg { width: 24px; height: 24px; }
+.panel__pie { position: relative; padding-right: var(--space-10); }
+.panel__nombre { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem); line-height: 1.12; letter-spacing: -0.01em; color: #FFFFFF; text-wrap: balance; }
+.panel__desc { margin-top: var(--space-2); max-width: 34ch; line-height: 1.45; color: rgba(255, 255, 255, 0.92); }
+.panel__pie .flecha { position: absolute; right: 0; bottom: 4px; width: 26px; height: 26px; color: var(--p-luz); }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .paneles { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .paneles { display: flex; height: clamp(460px, 38vw, 580px); }
+  .panel { flex: 1 1 0; transition: flex-grow var(--dur-slower) var(--ease-out); }
+  .panel__enlace { padding: var(--space-6); }
+}
+/* Con puntero: en reposo la foto está virada al pigmento; al señalar,
+   el panel se ensancha y la fotografía recupera su color. */
+@media (min-width: 1024px) and (hover: hover) {
+  .panel__foto { filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; opacity: 0.75; transform: scale(1.04);
+    transition: filter var(--dur-slower) var(--ease-out), opacity var(--dur-slower) var(--ease-out), transform 900ms var(--ease-out); }
+  .panel { background: var(--p-medio); }
+  .panel:hover,
+  .panel:focus-within { flex-grow: 1.75; }
+  .panel:hover .panel__foto,
+  .panel:focus-within .panel__foto { filter: none; mix-blend-mode: normal; opacity: 1; transform: none; }
+  .panel:hover .flecha,
+  .panel:focus-within .flecha { transform: translateX(4px); }
+  /* El renglón no se recompone mientras el panel cambia de ancho. */
+  .panel__pie { width: max-content; max-width: min(100%, 17.5rem); }
+}
+
+/* ── 3. CONGRESOS ───────────────────────────────────────────── */
+/* La cinta de fotografías está en cinta.css, compartida con los gabinetes. */
+.congresos-franja__texto { display: grid; gap: var(--space-5) var(--space-12); margin-top: clamp(32px, 24px + 2vw, 64px); }
+.congresos-franja__texto p { max-width: 60ch; color: var(--p-claro); }
+.congresos-franja .enlace-flecha { color: #FFFFFF; }
+.congresos-franja__enlaces { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); max-width: none; }
+@media (min-width: 1024px) {
+  .congresos-franja__texto { grid-template-columns: 1fr 1fr; }
+  .congresos-franja__enlaces { grid-column: 1 / -1; }
+}
+
+/* ── 4. RECURSOS ────────────────────────────────────────────── */
+.recursos-franja { padding-block: clamp(56px, 40px + 5vw, 120px); }
+.page > .recursos-franja { margin-block-start: 0; }
+
+@media print {
+  .ficha__arte { display: none; }
+}

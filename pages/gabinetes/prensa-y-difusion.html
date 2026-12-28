@@ -20,9 +20,10 @@
   <meta name="theme-color" content="#1344A5">
 
   <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../../assets/css/main.bundle.css">
+  <link rel="stylesheet" href="../../assets/css/cinta.css">
 
   <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
        config recién en DOMContentLoaded; precargarlos arranca esas descargas
@@ -136,30 +137,41 @@
     </noscript>
   </div>
 
-  <main id="main-content" class="page gabinete-detalle" tabindex="-1">
+  <main id="main-content" class="page gabinete-detalle con-pigmento pigmento--ambar" tabindex="-1">
 
     <!-- ════════════════════════════════════════════════════════
          [0] BREADCRUMBS — FASE_1 §7.1 (.breadcrumbs)
          Inicio › Gabinetes › Prensa y Difusión
          ════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <ol class="breadcrumbs__list">
-        <li><a href="../../">Inicio</a></li>
-        <li><a href="../gabinetes">Gabinetes</a></li>
-        <li aria-current="page">Prensa y Difusión</li>
-      </ol>
-    </nav>
+    <!-- PORTADA (portada.css §4): banda de pigmento con migas, titular y
+         bajada. El pigmento identifica a la sección en todo el sitio. -->
+    <div class="portada a-sangre pigmento--ambar portada--foto">
+      <div class="portada__texto">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../">Inicio</a></li>
+            <li><a href="../gabinetes">Gabinetes</a></li>
+            <li aria-current="page">Prensa y Difusión</li>
+          </ol>
+        </nav>
 
-    <!-- ════════════════════════════════════════════════════════
-         [1] PAGE-HEADER · nombre del gabinete
-         Fuente: data/gabinetes.json (id: "prensa-y-difusion").
-         ════════════════════════════════════════════════════════ -->
-    <header class="page-header">
-      <h1 class="page-header__title">Prensa y Difusión</h1>
-      <p class="page-header__lead">
-        El Gabinete de Prensa y Difusión tiene como finalidad gestionar la comunicación institucional de AChETIQ, encargándose de la difusión de las actividades y eventos de la asociación.
-      </p>
-    </header>
+        <!-- ════════════════════════════════════════════════════════
+             [1] PAGE-HEADER · nombre del gabinete
+             Fuente: data/gabinetes.json (id: "prensa-y-difusion").
+             ════════════════════════════════════════════════════════ -->
+        <header class="page-header">
+          <h1 class="page-header__title">Prensa y Difusión</h1>
+          <p class="page-header__lead">
+            El Gabinete de Prensa y Difusión tiene como finalidad gestionar la comunicación institucional de AChETIQ, encargándose de la difusión de las actividades y eventos de la asociación.
+          </p>
+        </header>
+      </div>
+      <figure class="portada__foto">
+        <img src="../../assets/img/congresos/comision-organizadora-coneiq-2014.webp"
+             alt="Integrantes de la comisión organizadora sostienen carteles que forman «CoNEIQ Resistencia 2014»"
+             width="920" height="517" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
 
     <!-- ════════════════════════════════════════════════════════
          [2] SOBRE EL GABINETE — campo `proposito`
@@ -173,6 +185,66 @@
       <div class="gabinete-section__body" data-loader="gabinetes"
            data-gabinete-id="prensa-y-difusion"
            data-gabinete-field="proposito"></div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         [2b] EN IMÁGENES — cinta de fotografías del gabinete. Se
+         desplaza sola y al pulsar una foto la amplía (cinta.css y
+         cinta.js, compartidos con la portada).
+         ════════════════════════════════════════════════════════ -->
+    <section class="cinta-franja cinta-franja--breve a-sangre pigmento--ambar" aria-labelledby="imagenes-title">
+      <h2 class="titular" id="imagenes-title">En imágenes</h2>
+      <div class="cinta" data-cinta role="group" aria-roledescription="carrusel" aria-labelledby="imagenes-title">
+        <div class="cinta__mandos">
+          <button class="cinta__boton cinta__pausa" type="button" data-cinta-pausa aria-controls="cinta-gabinete" aria-label="Detener el desplazamiento" hidden><svg class="cinta__i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M9 6v12" /><path d="M15 6v12" /></svg><svg class="cinta__i-marcha" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg></button>
+          <button class="cinta__boton" type="button" data-cinta-anterior aria-controls="cinta-gabinete" aria-label="Fotografía anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M20 12H5" /><path d="m11 6-6 6 6 6" /></svg></button>
+          <button class="cinta__boton" type="button" data-cinta-siguiente aria-controls="cinta-gabinete" aria-label="Fotografía siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></button>
+        </div>
+        <ul class="cinta__pista" id="cinta-gabinete" role="list" tabindex="0" aria-label="Fotografías del gabinete Prensa y Difusión" data-cinta-pista>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/preconeiq-entrevista-2018-960.webp" srcset="../../assets/img/actividades/preconeiq-entrevista-2018-720.webp 720w, ../../assets/img/actividades/preconeiq-entrevista-2018-960.webp 960w" sizes="(min-width: 768px) 560px, 84vw" alt="Un equipo de televisión entrevista a una estudiante" width="960" height="857" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Entrevista para la televisión</span><span class="cinta__evento">PreCoNEIQ, 2018</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/actividades-stand-2018-1280.webp" srcset="../../assets/img/actividades/actividades-stand-2018-720.webp 720w, ../../assets/img/actividades/actividades-stand-2018-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Cuatro integrantes con la remera de AChETIQ en una mesa con computadora y afiche institucional" width="1280" height="720" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Mesa de difusión</span><span class="cinta__evento">2018</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/salta-escenario-2026-1280.webp" srcset="../../assets/img/actividades/salta-escenario-2026-720.webp 720w, ../../assets/img/actividades/salta-escenario-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Letras iluminadas que forman «XXIX CoNEIQ» sobre un escenario con el logotipo del congreso proyectado" width="1280" height="682" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Escenario del XXIX CoNEIQ</span><span class="cinta__evento">Salta, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/actividades-afiche-2018-1280.webp" srcset="../../assets/img/actividades/actividades-afiche-2018-720.webp 720w, ../../assets/img/actividades/actividades-afiche-2018-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Integrantes de AChETIQ posan junto al afiche de la asociación sobre un escenario" width="1280" height="720" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">El equipo con el afiche de AChETIQ</span><span class="cinta__evento">2018</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/comision-trabajo-2017-720.webp" alt="Dos integrantes trabajan con computadoras portátiles en una mesa" width="720" height="672" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Trabajo previo al congreso</span><span class="cinta__evento">Comisión organizadora, 2017</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/actividades-bandera-2018-1280.webp" srcset="../../assets/img/actividades/actividades-bandera-2018-720.webp 720w, ../../assets/img/actividades/actividades-bandera-2018-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Un grupo numeroso posa detrás de la bandera de AChETIQ" width="1280" height="825" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">La bandera de AChETIQ</span><span class="cinta__evento">2018</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/elecciones-bandera-2014-1280.webp" srcset="../../assets/img/actividades/elecciones-bandera-2014-720.webp 720w, ../../assets/img/actividades/elecciones-bandera-2014-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Bandera de AChETIQ desplegada sobre un escenario" width="1280" height="845" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Bandera en el escenario</span><span class="cinta__evento">Elecciones, 2014</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- ════════════════════════════════════════════════════════
@@ -193,7 +265,7 @@
          editorial, y se replica aquí literal en el mailto: para
          enlazado estático sin dependencia de JS.
          ════════════════════════════════════════════════════════ -->
-    <section class="cta-final" aria-labelledby="cta-sumate-title">
+    <section class="cta-final a-sangre pigmento--ambar" aria-labelledby="cta-sumate-title">
       <h2 class="cta-final__title" id="cta-sumate-title">¿Querés sumarte a este gabinete?</h2>
       <p class="cta-final__lead">
         La participación está abierta a todo socio activo de AChETIQ. Escribinos contándonos en qué te gustaría aportar.
@@ -235,6 +307,7 @@
   <script src="../../assets/js/loader.js" defer></script>
   <script src="../../assets/js/navbar.js" defer></script>
   <script src="../../assets/js/footer.js" defer></script>
+  <script src="../../assets/js/cinta.js" defer></script>
   <script type="module" src="../../assets/js/gabinete-detalle.js"></script>
   <script type="module" src="../../assets/js/main.js"></script>
 

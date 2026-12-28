@@ -558,92 +558,77 @@
 }
 
 .gallery-archive__lead {
-  max-width: var(--measure-prose);
-  margin-bottom: var(--space-10);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
+  max-width: 56ch;
+  margin-bottom: clamp(32px, 24px + 2vw, 64px);
+  font-size: var(--text-h3);
+  line-height: 1.55;
   color: var(--color-text-soft);
 }
 
-/* Pila de grupos por año. */
-.gallery-archive {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10);
-}
-
+/* Año a la izquierda (acompaña la lectura de su grupo) y fichas a la
+   derecha. El filete lleva el pigmento del grupo. */
+.gallery-archive { display: flex; flex-direction: column; gap: clamp(40px, 28px + 3vw, 80px); }
 .gallery-archive__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  gap: var(--space-4) var(--space-10);
+  padding-top: var(--space-4);
+  border-top: 3px solid var(--p-pleno);
 }
-
-/* Año: etiqueta mono primaria, mismo registro que .timeline__year. */
 .gallery-archive__year {
-  font-family: var(--font-mono);
-  font-size: var(--text-small);       /* 13 px */
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-h2);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--p-medio);
 }
-
+@media (min-width: 900px) {
+  .gallery-archive__group { grid-template-columns: 9rem minmax(0, 1fr); }
+  .gallery-archive__year { position: sticky; top: calc(var(--navbar-height) + var(--space-6)); align-self: start; }
+}
 .gallery-archive__list {
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
-
-/* Lista sin reglas divisorias: la separación entre ítems la dan el
-   padding del enlace y el fondo de hover, no un borde. */
-.gallery-archive__item + .gallery-archive__item {
-  margin-top: var(--space-1);
-}
-
 .gallery-archive__link {
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
+  column-gap: var(--space-3);
+  overflow: hidden;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(var(--p-claro), var(--p-claro)) left bottom / 100% 0 no-repeat, var(--p-velo);
   color: var(--color-text);
   text-decoration: none;
-  transition: background var(--transition-fast),
-              color var(--transition-fast);
+  transition: background-size var(--dur-slow) var(--ease-out);
 }
-
 .gallery-archive__link:hover,
-.gallery-archive__link:focus-visible {
-  background: var(--color-surface-raised);
-  color: var(--color-accent);
-}
+.gallery-archive__link:focus-visible { background-size: 100% 100%, auto; color: var(--color-text); }
 
-.gallery-archive__icon {
-  flex: 0 0 auto;
-  width: var(--icon-sm);              /* 16 px */
-  height: var(--icon-sm);
-  color: var(--color-accent-soft);    /* stroke = currentColor */
+/* Portada: ocupa el ancho de la ficha y se acerca apenas al señalar. */
+.gallery-archive__portada {
+  grid-column: 1 / -1;
+  width: calc(100% + 2 * var(--space-4));
+  max-width: none;
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
 }
+.gallery-archive__link:hover .gallery-archive__portada,
+.gallery-archive__link:focus-visible .gallery-archive__portada { transform: scale(1.045); }
+.gallery-archive__link > :not(.gallery-archive__portada) { position: relative; }
 
-.gallery-archive__title {
-  flex: 1 1 auto;
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: var(--weight-medium);
-}
-
-/* Flecha de apertura externa: faint en reposo, primary cuando el
-   enlace recibe hover/foco (hereda currentColor del estado). */
-.gallery-archive__arrow {
-  flex: 0 0 auto;
-  width: var(--icon-sm);
-  height: var(--icon-sm);
-  color: var(--color-text-faint);
-  transition: color var(--transition-fast),
-              transform var(--transition-fast);
-}
-
+.gallery-archive__icon { width: 20px; height: 20px; color: var(--p-medio); }
+.gallery-archive__title { font-weight: var(--weight-semibold); line-height: 1.35; }
+.gallery-archive__item--portada .gallery-archive__title { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h4); }
+.gallery-archive__arrow { width: 20px; height: 20px; color: var(--p-medio); transition: transform var(--dur-normal) var(--ease-out); }
 .gallery-archive__link:hover .gallery-archive__arrow,
-.gallery-archive__link:focus-visible .gallery-archive__arrow {
-  color: var(--color-accent);
-  transform: translate(2px, -2px);
-}
+.gallery-archive__link:focus-visible .gallery-archive__arrow { transform: translate(3px, -3px); }
