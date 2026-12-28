@@ -18,6 +18,11 @@
   --color-surface-accent: var(--p-velo);
 }
 
+/* Botón principal en páginas de viridian (Seguimiento): el magenta de la
+   llamada a la acción competía con la cabecera verde. :where() lo deja por
+   debajo de .cta-final .btn-primary. */
+:where(.con-pigmento.pigmento--viridian) .btn-primary { --btn-fondo: var(--p-pleno); --btn-frente: var(--p-hondo); }
+
 /* ── 1. HUB ─────────────────────────────────────────────────── */
 .gabinetes-hub .grid-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .gabinetes-hub .card-gabinete {

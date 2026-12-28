@@ -61,7 +61,8 @@ registerLoader('series-resueltas', function (container, data) {
       attrs: attrs
     });
     card.appendChild(buildCover(m));
-    card.appendChild(buildBody(anio, m.nombre || '', buildLinkedStatus('Acceder a las series resueltas', false)));
+    card.appendChild(buildBody(anio, m.nombre || '', buildLinkedStatus('Acceder a las series resueltas', false),
+      (m.series || []).map(function (s) { return 'Serie ' + s.numero + '. ' + s.titulo; })));
     grid.appendChild(card);
   });
 

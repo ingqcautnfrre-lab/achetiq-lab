@@ -777,6 +777,31 @@ a.contact-card:hover .contact-card__icon {
 .card-materia__status { font-family: var(--font-body); font-size: var(--text-small); margin-top: auto; padding-top: var(--space-3); }
 .card-materia__status--link { font-weight: var(--weight-semibold); }
 
+/* Tarjeta única de su grilla: con una sola materia publicada, una tarjeta
+   de un cuarto de ancho deja la página vacía. Pasa a ficha apaisada, con
+   el contenido a la vista. Al sumarse la segunda materia, la grilla
+   vuelve sola a la tarjeta común. */
+.card-materia__contenido { display: none; }
+@media (min-width: 720px) {
+  .card-materia--enlace:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: stretch;
+    border: 0;
+    background: linear-gradient(var(--p-claro), var(--p-claro)) left bottom / 100% 0 no-repeat, var(--p-velo);
+    transition: background-size var(--dur-slower) var(--ease-out);
+  }
+  .card-materia--enlace:only-child:hover,
+  .card-materia--enlace:only-child:focus-visible { transform: none; box-shadow: none; background-size: 100% 100%, auto; }
+  .card-materia--enlace:only-child .card-materia__cover { aspect-ratio: auto; min-height: 340px; height: 100%; border-bottom: 0; background: #FFFFFF; }
+  .card-materia--enlace:only-child .card-materia__body { justify-content: center; gap: var(--space-3); padding: clamp(24px, 16px + 2.6vw, 64px); }
+  .card-materia--enlace:only-child .card-materia__name { font-family: var(--font-display); font-size: var(--text-h2); font-weight: var(--weight-display); line-height: 1.12; color: var(--p-medio); }
+  .card-materia--enlace:only-child .card-materia__contenido { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; color: var(--color-text-soft); }
+  .card-materia--enlace:only-child .card-materia__contenido li { padding-top: var(--space-2); border-top: 1px solid color-mix(in srgb, var(--p-medio) 25%, transparent); }
+  .card-materia--enlace:only-child .card-materia__status { margin-top: var(--space-3); }
+}
+
 /* Canales de contacto */
 .contact-card { gap: var(--space-1); padding: var(--space-6); border: 0; border-radius: var(--radius-lg); background: linear-gradient(var(--p-claro), var(--p-claro)) left bottom / 100% 0 no-repeat, var(--p-velo); transition: background-size var(--dur-slow) var(--ease-out); }
 a.contact-card:hover,

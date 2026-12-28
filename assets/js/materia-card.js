@@ -63,7 +63,9 @@ export function buildCover(m) {
   return cover;
 }
 
-export function buildBody(anio, nombre, statusNode) {
+/* `contenido` (opcional): lista de títulos que la tarjeta contiene. Sólo
+   se ve en la variante ancha (tarjeta única de su grilla, cards.css). */
+export function buildBody(anio, nombre, statusNode, contenido) {
   var body = createElement('div', { class: 'card-materia__body' });
   if (anio) {
     body.appendChild(createElement('p', {
@@ -75,6 +77,11 @@ export function buildBody(anio, nombre, statusNode) {
     class: 'card-materia__name',
     text: nombre
   }));
+  if (Array.isArray(contenido) && contenido.length) {
+    var ul = createElement('ul', { class: 'card-materia__contenido' });
+    contenido.forEach(function (t) { ul.appendChild(createElement('li', { text: t })); });
+    body.appendChild(ul);
+  }
   body.appendChild(statusNode);
   return body;
 }
