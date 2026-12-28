@@ -228,19 +228,28 @@
   visor.append(cerrarB, figura, antB, sigB);
   document.body.appendChild(visor);
 
-  var cual = 0, origen = null, cerrando = false;
+  var cual = 0, origen = null, cerrando = false, conPuntero = false;
 
   function mostrar(i) {
     cual = (i + fotos.length) % fotos.length;
     var f = fotos[cual];
     grande.width = f.ancho;
     grande.height = f.alto;
-    grande.src = f.src;
+    if (grande.getAttribute('src') !== f.src) {
+      grande.classList.add('esta-cargando');
+      grande.src = f.src;
+      if (grande.complete) grande.classList.remove('esta-cargando');
+    }
     grande.alt = f.alt;
     pTitulo.textContent = f.titulo;
     pEvento.textContent = f.evento;
     pCuenta.textContent = (cual + 1) + ' de ' + fotos.length;
+    /* Adelanta las vecinas para que anterior/siguiente sea inmediato. */
+    [cual + 1, cual - 1 + fotos.length].forEach(function (n) {
+      new Image().src = fotos[n % fotos.length].src;
+    });
   }
+  grande.addEventListener('load', function () { grande.classList.remove('esta-cargando'); });
 
   /* La fotografía crece desde su lugar en la cinta, y vuelve a él. */
   function trayecto(desde) {
@@ -280,6 +289,9 @@
   visor.addEventListener('close', function () {
     ampliada = false;
     hasta = 0;
+    /* El diálogo devuelve el foco a la fotografía. Con teclado, la cinta
+       espera ahí; con ratón o dedo, retoma la marcha enseguida. */
+    if (conPuntero) { conFoco = false; origen.parentNode.blur(); }
     marchar();
   });
   visor.addEventListener('cancel', function (e) {
@@ -309,7 +321,7 @@
 
   pista.addEventListener('click', function (e) {
     var b = e.target.closest('.cinta__foto');
-    if (b) abrir(b);
+    if (b) { conPuntero = e.detail > 0; abrir(b); }
   });
 
   /* ── Arranque y cambios de preferencia ──────────────────────── */

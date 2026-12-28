@@ -208,7 +208,7 @@
   display: flex;
   gap: var(--space-5);
   margin: 0 calc(-1 * var(--canal));
-  padding: 4px var(--canal) var(--space-5);
+  padding: 8px var(--canal) var(--space-5);
   scroll-padding-inline: var(--canal);
   overflow-x: auto;
   scroll-snap-type: x proximity;
@@ -255,6 +255,7 @@
 .visor.se-va::backdrop { opacity: 0; transition: opacity 240ms ease-in; }
 .visor__figura { grid-area: foto; display: grid; grid-template-rows: minmax(0, auto) auto; place-content: center; justify-items: center; gap: var(--space-4); min-height: 0; margin: 0; }
 .visor__foto { display: block; width: auto; height: auto; max-width: min(100%, 1180px); max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); object-fit: contain; border-radius: var(--radius-lg); background: var(--cobalto-900); }
+.visor__foto.esta-cargando { opacity: 0.35; }
 .visor__pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px var(--space-3); max-width: 60ch; text-align: center; color: var(--cobalto-100); }
 .visor__titulo { font-weight: var(--weight-semibold); color: #FFFFFF; }
 .visor__cuenta { font-family: var(--font-mono); font-size: var(--text-small); align-self: center; }
