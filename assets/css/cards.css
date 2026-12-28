@@ -795,6 +795,7 @@ a.contact-card:hover .contact-card__icon {
   .card-materia--enlace:only-child:hover,
   .card-materia--enlace:only-child:focus-visible { transform: none; box-shadow: none; background-size: 100% 100%, auto; }
   .card-materia--enlace:only-child .card-materia__cover { aspect-ratio: auto; min-height: 340px; height: 100%; border-bottom: 0; background: #FFFFFF; }
+  .card-materia--enlace:only-child .card-materia__cover img { object-fit: contain; padding: var(--space-5); }
   .card-materia--enlace:only-child .card-materia__body { justify-content: center; gap: var(--space-3); padding: clamp(24px, 16px + 2.6vw, 64px); }
   .card-materia--enlace:only-child .card-materia__name { font-family: var(--font-display); font-size: var(--text-h2); font-weight: var(--weight-display); line-height: 1.12; color: var(--p-medio); }
   .card-materia--enlace:only-child .card-materia__contenido { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; color: var(--color-text-soft); }

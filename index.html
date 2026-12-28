@@ -244,8 +244,9 @@
       </ul>
     </section>
 
-    <!-- ══ CONGRESOS ══ banda cobalto a sangre. La cinta ya no se mueve sola:
-         la conduce quien la mira (botones, arrastre, teclado o rueda). -->
+    <!-- ══ CONGRESOS ══ banda cobalto a sangre. La cinta se desplaza sola y
+         en ciclo; al pulsar una fotografía se detiene y la amplía
+         (assets/js/inicio.js). Botones de pausa y avance manual. -->
     <section class="congresos-franja a-sangre" aria-labelledby="congresos-title">
       <header class="encabezado encabezado--claro">
         <h2 class="titular" id="congresos-title">Congresos y Actividades</h2>
@@ -253,9 +254,9 @@
       </header>
       <div class="cinta" data-cinta role="group" aria-roledescription="carrusel" aria-labelledby="congresos-title">
         <div class="cinta__mandos">
-          <p class="cinta__cuenta" aria-hidden="true"><span data-cinta-actual>1</span> / 13</p>
-          <button class="cinta__boton" type="button" data-cinta-anterior aria-controls="cinta-congresos" aria-label="Fotografías anteriores" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M20 12H5" /><path d="m11 6-6 6 6 6" /></svg></button>
-          <button class="cinta__boton" type="button" data-cinta-siguiente aria-controls="cinta-congresos" aria-label="Fotografías siguientes" aria-disabled="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></button>
+          <button class="cinta__boton cinta__pausa" type="button" data-cinta-pausa aria-controls="cinta-congresos" aria-label="Detener el desplazamiento" hidden><svg class="cinta__i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M9 6v12" /><path d="M15 6v12" /></svg><svg class="cinta__i-marcha" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg></button>
+          <button class="cinta__boton" type="button" data-cinta-anterior aria-controls="cinta-congresos" aria-label="Fotografía anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M20 12H5" /><path d="m11 6-6 6 6 6" /></svg></button>
+          <button class="cinta__boton" type="button" data-cinta-siguiente aria-controls="cinta-congresos" aria-label="Fotografía siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></button>
         </div>
         <ul class="cinta__pista" id="cinta-congresos" role="list" tabindex="0" aria-label="Fotografías de congresos y actividades" data-cinta-pista>
           <li class="cinta__item">
