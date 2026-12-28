@@ -114,6 +114,8 @@ html:has(.visor[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .cinta-franja > .titular { margin-bottom: var(--space-6); color: #FFFFFF; }
 @media (min-width: 700px) {
   .cinta-franja--breve { padding-block: clamp(48px, 36px + 3.4vw, 96px); }
+  /* Título y mandos comparten renglón. */
+  .cinta-franja--breve .cinta__mandos { width: fit-content; margin: calc(-52px - var(--space-6)) 0 var(--space-6) auto; }
 }
 
 @media print {

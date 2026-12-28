@@ -109,7 +109,7 @@ Está en el Inicio y en las cuatro páginas de gabinete, cada una con su pigment
 
 ### 5.6 Gabinetes
 - Índice: franjas alternadas de foto y texto, una por gabinete.
-- Detalle: cabecera con fotografía, tira «En imágenes» que se desplaza sola (§5.4; diez fotos en Cursos y Conferencias, nueve en Eventos, siete en Prensa y Difusión, seis en Solidario), panel de actividades y llamada final en el pigmento correspondiente.
+- Detalle: cabecera con fotografía, tira «En imágenes» que se desplaza sola (§5.4; diez fotos en Cursos y Conferencias, nueve en Eventos, siete en Prensa y Difusión, cinco en Solidario), panel de actividades y llamada final en el pigmento correspondiente.
 
 ### 5.7 Recursos
 - Índice con las mismas fichas que el Inicio.
@@ -140,7 +140,7 @@ Provienen de las carpetas públicas de la galería de la asociación. Se eligier
 | `recreativo-laguna` | Recreativo 2018 |
 | `cumple-torta` | Cumpleaños 2015 |
 | `solidario-festejo` | Gabinete Solidario 2015 |
-| `solidario-pintura`, `solidario-puertas` | Gabinete Solidario 2014, «Pintando escuelita» |
+| `solidario-puertas`, `gabinete-solidario-2015` | Gabinete Solidario 2014, «Pintando escuelita». La segunda ya estaba en el sitio con el año 2015; el original es del 22/11/2014 y está en la carpeta 2014, de modo que se corrigió el epígrafe (el nombre del archivo no) |
 | `elecciones`, `elecciones-bandera` | Elecciones 2014 |
 
 En las carpetas del Gabinete Solidario hay muchas fotos con niñas y niños; no se usó ninguna. Los epígrafes describen lo que se ve y el nombre de la carpeta: conviene que la asociación los revise, en especial los de la jornada con perros de 2024.
@@ -175,7 +175,7 @@ El texto sobre fotografías se apoya en un degradado oscuro; se revisó a la vis
 - Sin bibliotecas ni dependencias nuevas; el sitio sigue siendo estático y conserva su política de seguridad de contenido.
 - Hoja de estilos: de 114 a 132 KB (de 18,6 a 22,6 KB comprimida).
 - Archivo: 29 KB, recortada al alfabeto necesario. Se eliminó Fraunces itálica.
-- Fotos nuevas en dos tamaños, entre 11 y 279 KB, con carga diferida. `cinta.css` (unos 9 KB) sólo se descarga donde hay tira.
+- Fotos nuevas en dos tamaños, entre 11 y 280 KB, con carga diferida. `cinta.css` (unos 7 KB) sólo se descarga donde hay tira.
 - No se midió con Lighthouse ni en una red móvil real.
 
 ## 9. Comparador «Antes | Después»
