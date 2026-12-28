@@ -23,6 +23,7 @@
   <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 
   <link rel="stylesheet" href="../../assets/css/main.bundle.css">
+  <link rel="stylesheet" href="../../assets/css/cinta.css">
 
   <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
        config recién en DOMContentLoaded; precargarlos arranca esas descargas
@@ -190,6 +191,84 @@
     </section>
 
     <!-- ════════════════════════════════════════════════════════
+         [2b] EN IMÁGENES — cinta de fotografías del gabinete. Se
+         desplaza sola y al pulsar una foto la amplía (cinta.css y
+         cinta.js, compartidos con la portada).
+         ════════════════════════════════════════════════════════ -->
+    <section class="cinta-franja cinta-franja--breve a-sangre pigmento--cobalto" aria-labelledby="imagenes-title">
+      <h2 class="titular" id="imagenes-title">En imágenes</h2>
+      <div class="cinta" data-cinta role="group" aria-roledescription="carrusel" aria-labelledby="imagenes-title">
+        <div class="cinta__mandos">
+          <button class="cinta__boton cinta__pausa" type="button" data-cinta-pausa aria-controls="cinta-gabinete" aria-label="Detener el desplazamiento" hidden><svg class="cinta__i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M9 6v12" /><path d="M15 6v12" /></svg><svg class="cinta__i-marcha" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg></button>
+          <button class="cinta__boton" type="button" data-cinta-anterior aria-controls="cinta-gabinete" aria-label="Fotografía anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M20 12H5" /><path d="m11 6-6 6 6 6" /></svg></button>
+          <button class="cinta__boton" type="button" data-cinta-siguiente aria-controls="cinta-gabinete" aria-label="Fotografía siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></button>
+        </div>
+        <ul class="cinta__pista" id="cinta-gabinete" role="list" tabindex="0" aria-label="Fotografías del gabinete Cursos y Conferencias" data-cinta-pista>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/coneiq-agitador-2024-1280.webp" srcset="../../assets/img/actividades/coneiq-agitador-2024-720.webp 720w, ../../assets/img/actividades/coneiq-agitador-2024-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Estudiantes con guardapolvo operan un agitador sobre un vaso de precipitados en un laboratorio" width="1280" height="853" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Curso de Química Cosmética</span><span class="cinta__evento">XXVII CoNEIQ Chaco, 2024</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/joreiq-cv-2026-1280.webp" srcset="../../assets/img/actividades/joreiq-cv-2026-720.webp 720w, ../../assets/img/actividades/joreiq-cv-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Una profesional expone sobre el currículum ante estudiantes en un aula" width="1280" height="704" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Charla sobre el currículum</span><span class="cinta__evento">IV JoREIQ NEA, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/congresos/panificados-curso-2023.webp" alt="Grupo de estudiantes muestra los panificados elaborados en el curso" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Tecnología de los Panificados</span><span class="cinta__evento">Curso, 2023</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/joreiq-planta-2026-1280.webp" srcset="../../assets/img/actividades/joreiq-planta-2026-720.webp 720w, ../../assets/img/actividades/joreiq-planta-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Estudiantes escuchan una explicación junto a los equipos de una planta industrial" width="1280" height="960" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Recorrido por una planta industrial</span><span class="cinta__evento">IV JoREIQ NEA, 2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/congresos/presentacion-oral-coneiq-2025.webp" alt="Lucero Müller y Micaela Palacios exponen una presentación oral ante el público" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Presentación oral (Lucero Müller y Micaela Palacios)</span><span class="cinta__evento">XXVIII CoNEIQ Misiones, 2025</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/coneiq-laboratorio-2024-1280.webp" srcset="../../assets/img/actividades/coneiq-laboratorio-2024-720.webp 720w, ../../assets/img/actividades/coneiq-laboratorio-2024-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Estudiantes con guardapolvo trabajan alrededor de una mesada de laboratorio" width="1280" height="853" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Práctica de laboratorio</span><span class="cinta__evento">XXVII CoNEIQ Chaco, 2024</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/joreiq-auditorio-2018-1280.webp" srcset="../../assets/img/actividades/joreiq-auditorio-2018-720.webp 720w, ../../assets/img/actividades/joreiq-auditorio-2018-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Un orador expone en un auditorio colmado, visto desde las últimas filas" width="1280" height="787" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Conferencia en el auditorio</span><span class="cinta__evento">JoREIQ, 2018</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/preconeiq-visita-2018-720.webp" alt="Un grupo con cascos camina de espaldas hacia una planta industrial" width="720" height="720" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Visita a planta</span><span class="cinta__evento">PreCoNEIQ, 2018</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/joreiq-practica-2018-1280.webp" srcset="../../assets/img/actividades/joreiq-practica-2018-720.webp 720w, ../../assets/img/actividades/joreiq-practica-2018-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Estudiantes con guardapolvo toman notas en un aula" width="1280" height="864" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Trabajo en el aula</span><span class="cinta__evento">JoREIQ, 2018</span></figcaption>
+            </figure>
+          </li>
+          <li class="cinta__item">
+            <figure>
+              <img src="../../assets/img/actividades/preconeiq-laboratorio-2018-1280.webp" srcset="../../assets/img/actividades/preconeiq-laboratorio-2018-720.webp 720w, ../../assets/img/actividades/preconeiq-laboratorio-2018-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Un grupo de estudiantes posa en un laboratorio" width="1280" height="720" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Visita a un laboratorio</span><span class="cinta__evento">PreCoNEIQ, 2018</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
          [3] ACTIVIDADES REGULARES — campo `actividades`
          ════════════════════════════════════════════════════════ -->
     <section class="gabinete-section section-ruled" aria-labelledby="actividades-title">
@@ -249,6 +328,7 @@
   <script src="../../assets/js/loader.js" defer></script>
   <script src="../../assets/js/navbar.js" defer></script>
   <script src="../../assets/js/footer.js" defer></script>
+  <script src="../../assets/js/cinta.js" defer></script>
   <script type="module" src="../../assets/js/gabinete-detalle.js"></script>
   <script type="module" src="../../assets/js/main.js"></script>
 

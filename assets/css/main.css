@@ -84,7 +84,8 @@
    cromatográfica y cabecera de las páginas interiores. Va tras
    headers.css y nav-secondary.css, a los que reescribe dentro de
    .portada. La sección «Congresos» de la portada vive ahora en
-   inicio.css, que sólo enlaza index.html. */
+   inicio.css (sólo index.html) y su cinta de fotos en cinta.css
+   (index.html y gabinetes); se enlazan aparte. */
 @import url('portada.css');
 /* fichas.css — titulares de sección, enlace con flecha y fichas
    ilustradas (portada y hub de Recursos). */

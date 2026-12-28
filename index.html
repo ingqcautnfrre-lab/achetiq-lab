@@ -41,6 +41,7 @@
         imagesizes="(max-width: 768px) 1px, (max-width: 1280px) 1280px, 1920px">
 
   <link rel="stylesheet" href="./assets/css/main.bundle.css">
+  <link rel="stylesheet" href="./assets/css/cinta.css">
   <link rel="stylesheet" href="./assets/css/inicio.css">
 
   <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
@@ -246,8 +247,8 @@
 
     <!-- ══ CONGRESOS ══ banda cobalto a sangre. La cinta se desplaza sola y
          en ciclo; al pulsar una fotografía se detiene y la amplía
-         (assets/js/inicio.js). Botones de pausa y avance manual. -->
-    <section class="congresos-franja a-sangre" aria-labelledby="congresos-title">
+         (assets/js/cinta.js). Botones de pausa y avance manual. -->
+    <section class="congresos-franja cinta-franja a-sangre pigmento--cobalto" aria-labelledby="congresos-title">
       <header class="encabezado encabezado--claro">
         <h2 class="titular" id="congresos-title">Congresos y Actividades</h2>
         <p class="encabezado__bajada">Encuentros académicos, jornadas técnicas y eventos donde la ingeniería química chaqueña construye comunidad y conocimiento.</p>
@@ -261,11 +262,11 @@
         <ul class="cinta__pista" id="cinta-congresos" role="list" tabindex="0" aria-label="Fotografías de congresos y actividades" data-cinta-pista>
           <li class="cinta__item">
             <figure>
-              <img src="./assets/img/actividades/salta-letras-2026-1280.webp" srcset="./assets/img/actividades/salta-letras-2026-720.webp 720w, ./assets/img/actividades/salta-letras-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Letras corpóreas iluminadas que forman la palabra CoNEIQ sobre el escenario del teatro, en Salta" width="1280" height="711" loading="lazy" decoding="async">
+              <img src="./assets/img/actividades/salta-escenario-2026-1280.webp" srcset="./assets/img/actividades/salta-escenario-2026-720.webp 720w, ./assets/img/actividades/salta-escenario-2026-1280.webp 1280w" sizes="(min-width: 768px) 560px, 84vw" alt="Letras iluminadas que forman «XXIX CoNEIQ» sobre el escenario de un teatro a oscuras, con el logotipo del congreso proyectado detrás" width="1280" height="682" loading="lazy" decoding="async">
               <figcaption><span class="cinta__titulo">Escenario del XXIX CoNEIQ</span><span class="cinta__evento">Salta, 2026</span></figcaption>
             </figure>
           </li>
-          <li class="cinta__item">
+          <li class="cinta__item cinta__item--alta">
             <figure>
               <img src="./assets/img/actividades/joreiq-silos-2026-960.webp" srcset="./assets/img/actividades/joreiq-silos-2026-560.webp 560w, ./assets/img/actividades/joreiq-silos-2026-960.webp 960w" sizes="(min-width: 768px) 560px, 84vw" alt="Tres silos blancos numerados vistos desde abajo contra el cielo, en una visita a planta" width="960" height="1101" loading="lazy" decoding="async">
               <figcaption><span class="cinta__titulo">Visita a planta</span><span class="cinta__evento">IV JoREIQ NEA, 2026</span></figcaption>
@@ -297,26 +298,26 @@
           </li>
           <li class="cinta__item">
             <figure>
-              <img src="./assets/img/congresos/presentacion-oral-coneiq-2025.webp" alt="Dos estudiantes exponen una presentación oral ante el público en el CoNEIQ 2025" width="920" height="613" loading="lazy" decoding="async">
-              <figcaption><span class="cinta__titulo">Presentación oral</span><span class="cinta__evento">CoNEIQ 2025</span></figcaption>
+              <img src="./assets/img/congresos/presentacion-oral-coneiq-2025.webp" alt="Lucero Müller y Micaela Palacios exponen una presentación oral ante el público" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Presentación oral (Lucero Müller y Micaela Palacios)</span><span class="cinta__evento">XXVIII CoNEIQ Misiones, 2025</span></figcaption>
             </figure>
           </li>
           <li class="cinta__item">
             <figure>
-              <img src="./assets/img/congresos/recreativo-coneiq-2025.webp" alt="Estudiantes juegan al vóley en la playa al atardecer durante una actividad recreativa del CoNEIQ 2025" width="920" height="613" loading="lazy" decoding="async">
-              <figcaption><span class="cinta__titulo">Recreativo</span><span class="cinta__evento">CoNEIQ 2025</span></figcaption>
+              <img src="./assets/img/congresos/recreativo-coneiq-2025.webp" alt="Estudiantes juegan al vóley en la playa al atardecer durante una actividad recreativa del XXVIII CoNEIQ, en 2025" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Recreativo</span><span class="cinta__evento">XXVIII CoNEIQ Misiones, 2025</span></figcaption>
             </figure>
           </li>
           <li class="cinta__item">
             <figure>
-              <img src="./assets/img/congresos/quimica-cosmetica-coneiq-2024.webp" alt="Estudiantes con guardapolvo realizan una práctica de laboratorio en el curso de Química Cosmética del CoNEIQ 2024" width="920" height="613" loading="lazy" decoding="async">
-              <figcaption><span class="cinta__titulo">Curso de Química Cosmética</span><span class="cinta__evento">CoNEIQ 2024</span></figcaption>
+              <img src="./assets/img/congresos/quimica-cosmetica-coneiq-2024.webp" alt="Estudiantes con guardapolvo realizan una práctica de laboratorio en el curso de Química Cosmética del XXVII CoNEIQ, en 2024" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Curso de Química Cosmética</span><span class="cinta__evento">XXVII CoNEIQ Chaco, 2024</span></figcaption>
             </figure>
           </li>
           <li class="cinta__item">
             <figure>
-              <img src="./assets/img/congresos/fiesta-disfraces-coneiq-2024.webp" alt="Dos asistentes disfrazados posan en la Fiesta de Disfraces del CoNEIQ 2024" width="920" height="613" loading="lazy" decoding="async">
-              <figcaption><span class="cinta__titulo">Fiesta de Disfraces</span><span class="cinta__evento">CoNEIQ 2024</span></figcaption>
+              <img src="./assets/img/congresos/fiesta-disfraces-coneiq-2024.webp" alt="Dos asistentes disfrazados posan en la Fiesta de Disfraces del XXVII CoNEIQ, en 2024" width="920" height="613" loading="lazy" decoding="async">
+              <figcaption><span class="cinta__titulo">Fiesta de Disfraces</span><span class="cinta__evento">XXVII CoNEIQ Chaco, 2024</span></figcaption>
             </figure>
           </li>
           <li class="cinta__item">
@@ -446,7 +447,7 @@
   <script src="./assets/js/easter-egg.js" defer></script>
   <script src="./assets/js/hero-carrousel.js" defer></script>
   <script src="./assets/js/scroll-reveal.js" defer></script>
-  <script src="./assets/js/inicio.js" defer></script>
+  <script src="./assets/js/cinta.js" defer></script>
   <script type="module" src="./assets/js/main.js"></script>
 
   <!-- DEV:COMPARADOR — quitar con `npm run comparador:quitar` -->

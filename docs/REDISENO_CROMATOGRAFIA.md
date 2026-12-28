@@ -87,11 +87,13 @@ Se tomaron ideas y patrones, no código, imágenes ni marcas.
 - **Hero:** sin cambios (§2).
 - **Quiénes somos:** collage de dos fotos con panel mauveína y línea de cuatro hitos (2003, 2009, 2014, 2024). *SOAS.*
 - **Gabinetes:** cuatro paneles fotográficos teñidos con su pigmento; al señalarlos se ensanchan y recuperan el color real. En celular se apilan con texto visible. *Paneles expandibles.*
-- **Congresos:** banda cobalto con trece fotos grandes, seis de 2026 (§5.4).
+- **Congresos:** banda cobalto con trece fotos grandes, seis de 2026 (§5.4). La del escenario es la que eligió la dirección del proyecto (28/12/2026), y «Presentación oral» nombra a las expositoras.
 - **Recursos:** fichas de distinto tamaño, cada una con un dibujo de lo que contiene: portadas reales de apuntes, construcción de McCabe-Thiele (α = 2,6; R = 1,9), el plan de estudios como cuadrícula de materias y una ecuación de velocidad. *Bright Biotech.*
 - **Llamada final:** fotografía a todo el ancho.
 
-### 5.4 Tira de Congresos (`assets/js/inicio.js`)
+### 5.4 Tira de fotografías (`assets/js/cinta.js`, `assets/css/cinta.css`)
+Está en el Inicio y en las cuatro páginas de gabinete, cada una con su pigmento.
+
 - Se desplaza sola y en ciclo, a unos 60 px/s, la velocidad anterior.
 - Al pulsar una foto, la tira se detiene y la imagen crece desde su lugar. Se cierra con la cruz, con Escape o tocando fuera, y la tira retoma. Dentro se pasa de una foto a otra con flechas, teclado o deslizando el dedo.
 - El signo «+» de cada foto anuncia que se amplía.
@@ -103,11 +105,11 @@ Se tomaron ideas y patrones, no código, imágenes ni marcas.
 - Cabecera con fotografía que desborda la banda.
 - Línea de tiempo con los pigmentos en los años; en celular, años más chicos y texto separado del nodo.
 - Misión y Visión en paneles plenos; valores con filete de color; directiva con iniciales sobre pigmento.
-- **Galería:** agrupada por año, con ocho fichas con portada. Se suman **XXIX CoNEIQ Salta** y **IV JoREIQ NEA**.
+- **Galería:** agrupada por año; las 17 carpetas llevan portada con una foto propia. Se suman **XXIX CoNEIQ Salta** y **IV JoREIQ NEA**, y los congresos de 2024 y 2025 se nombran igual: **XXVII CoNEIQ Chaco** y **XXVIII CoNEIQ Misiones**.
 
 ### 5.6 Gabinetes
 - Índice: franjas alternadas de foto y texto, una por gabinete.
-- Detalle: cabecera con fotografía, panel de actividades y llamada final en el pigmento correspondiente.
+- Detalle: cabecera con fotografía, tira «En imágenes» que se desplaza sola (§5.4; diez fotos en Cursos y Conferencias, nueve en Eventos, siete en Prensa y Difusión, seis en Solidario), panel de actividades y llamada final en el pigmento correspondiente.
 
 ### 5.7 Recursos
 - Índice con las mismas fichas que el Inicio.
@@ -122,17 +124,32 @@ Se tomaron ideas y patrones, no código, imágenes ni marcas.
 
 Provienen de las carpetas públicas de la galería de la asociación. Se eligieron por mostrar actividad o lugar, sin primeros planos incómodos ni material privado. Sólo se recortaron, redimensionaron y comprimieron a WebP.
 
-| Archivo | Origen |
+| Archivo | Origen (carpeta de la galería) |
 |---|---|
-| `salta-letras`, `salta-hall`, `salta-dique` | XXIX CoNEIQ Salta, 2026 |
-| `joreiq-silos`, `joreiq-planta`, `joreiq-charla` | IV JoREIQ NEA, 2026 |
+| `salta-escenario` | Foto entregada por la dirección del proyecto; portada de XXIX CoNEIQ Salta |
+| `salta-hall`, `salta-dique` | XXIX CoNEIQ Salta, 2026 |
+| `joreiq-credenciales` | IV JoREIQ NEA, `IMG-20261104-WA0003.jpg`; portada de la carpeta, elegida por la dirección |
+| `joreiq-silos`, `joreiq-planta`, `joreiq-charla`, `joreiq-cv` | IV JoREIQ NEA, 2026 |
+| `coneiq-agitador`, `coneiq-laboratorio`, `coneiq-perro*` | CoNEIQ 2024, Académico, día 5 |
+| `cumple-2023` | Cuadro de un video de Cumpleaños 2023: la carpeta no tiene fotos (848 × 480) |
 | `recepcion-2019` | Recepción 2019 |
+| `actividades-afiche`, `-bandera`, `-stand`, `-kits` | Actividades 2018. `-stand` estaba espejada y se dio vuelta para que el afiche se lea |
+| `joreiq-auditorio`, `joreiq-practica` | JoREIQ 2018 |
+| `preconeiq-laboratorio`, `-visita`, `-entrevista` | PreCoNEIQ 2018 |
+| `comision-reunion`, `comision-trabajo` | Comisión Organizadora 2018 (la segunda, de 2017) |
+| `recreativo-laguna` | Recreativo 2018 |
+| `cumple-torta` | Cumpleaños 2015 |
+| `solidario-festejo` | Gabinete Solidario 2015 |
+| `solidario-pintura`, `solidario-puertas` | Gabinete Solidario 2014, «Pintando escuelita» |
+| `elecciones`, `elecciones-bandera` | Elecciones 2014 |
+
+En las carpetas del Gabinete Solidario hay muchas fotos con niñas y niños; no se usó ninguna. Los epígrafes describen lo que se ve y el nombre de la carpeta: conviene que la asociación los revise, en especial los de la jornada con perros de 2024.
 
 Las demás ya estaban en el repositorio. La foto de Cursos y Conferencias es de una charla de las JoREIQ. Conviene que la asociación confirme que las personas retratadas están de acuerdo con aparecer en estos lugares más visibles.
 
 ## 7. Contraste
 
-Relación calculada con la fórmula de WCAG 2.x sobre los valores hexadecimales. El mínimo para texto normal (AA) es 4,5:1. Los 38 pares revisados lo superan; el menor es 5,19:1.
+Relación calculada con la fórmula de WCAG 2.x sobre los valores hexadecimales. El mínimo para texto normal (AA) es 4,5:1. Los 46 pares revisados lo superan; el menor es 5,19:1.
 
 | Texto | Fondo | Relación |
 |---|---|---|
@@ -149,6 +166,8 @@ Relación calculada con la fórmula de WCAG 2.x sobre los valores hexadecimales.
 | Ámbar 700 | Ámbar 50 | 6,91 |
 | Viridian 600 | Página | 5,19 |
 
+En las tiras, blanco y tono 100 sobre el tono 900 de cada pigmento: ver `portada.css` §1.
+
 El texto sobre fotografías se apoya en un degradado oscuro; se revisó a la vista, no por cálculo.
 
 ## 8. Rendimiento
@@ -156,7 +175,7 @@ El texto sobre fotografías se apoya en un degradado oscuro; se revisó a la vis
 - Sin bibliotecas ni dependencias nuevas; el sitio sigue siendo estático y conserva su política de seguridad de contenido.
 - Hoja de estilos: de 114 a 132 KB (de 18,6 a 22,6 KB comprimida).
 - Archivo: 29 KB, recortada al alfabeto necesario. Se eliminó Fraunces itálica.
-- Fotos nuevas en dos tamaños, entre 17 y 123 KB, con carga diferida.
+- Fotos nuevas en dos tamaños, entre 11 y 279 KB, con carga diferida. `cinta.css` (unos 9 KB) sólo se descarga donde hay tira.
 - No se midió con Lighthouse ni en una red móvil real.
 
 ## 9. Comparador «Antes | Después»

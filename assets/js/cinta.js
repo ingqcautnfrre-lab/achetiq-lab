@@ -1,5 +1,5 @@
 /* ============================================================
-   AChETIQ — Cinta de fotografías de «Congresos y Actividades»
+   AChETIQ — Cinta de fotografías (portada y páginas de gabinete)
    ------------------------------------------------------------
    La cinta se desplaza sola, en ciclo continuo, a la velocidad de
    la versión anterior del sitio (≈ 60 px/s). Al pulsar una
@@ -207,6 +207,10 @@
   /* ── Fotografía ampliada (<dialog> modal) ───────────────────── */
   var visor = document.createElement('dialog');
   visor.className = 'visor';
+  /* El visor vive fuera de la sección: hereda de ella su pigmento. */
+  var franja = cinta.closest('[class*="pigmento--"]');
+  var pigmento = franja && franja.className.match(/pigmento--[\w-]+/);
+  if (pigmento) visor.classList.add(pigmento[0]);
   visor.setAttribute('aria-label', 'Fotografía ampliada');
   var figura = document.createElement('figure');
   figura.className = 'visor__figura';
