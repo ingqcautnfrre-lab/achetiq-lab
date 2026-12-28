@@ -56,9 +56,9 @@ generar los archivos del sitio oficial, fijar
 `BASE_URL = "https://achetiq.github.io"` en `site.config.mjs`, ejecutar
 `npm run build` y cargar el HTML regenerado en el repositorio oficial.
 
-## Rediseño y comparador
+## Rediseño
 
-El registro del rediseño de diciembre de 2026 está en `docs/REDISENO_CROMATOGRAFIA.md`. El botón «Antes | Después» es una herramienta de revisión: antes de publicar, ejecutar `npm run comparador:quitar`.
+El registro del rediseño de diciembre de 2026 está en `docs/REDISENO_CROMATOGRAFIA.md`.
 
 ## Contribuir
 

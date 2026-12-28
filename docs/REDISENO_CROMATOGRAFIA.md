@@ -133,8 +133,7 @@ Provienen de las carpetas públicas de la galería de la asociación. Se eligier
 | `coneiq-agitador`, `coneiq-laboratorio`, `coneiq-perro*` | CoNEIQ 2024, Académico, día 5 |
 | `cumple-2023` | Cuadro de un video de Cumpleaños 2023: la carpeta no tiene fotos (848 × 480) |
 | `recepcion-2019` | Recepción 2019 |
-| `hero/2018` y `actividades-afiche` | Archivo enviado por la dirección el 28/12/2026 (2576 × 1449), en reemplazo de `IMG_0879.PNG` de Actividades 2018, que era una captura de 1242 px de ancho. Parece una ampliación por software de esa misma captura, no el original de cámara: en el afiche, «H₃C… K⁺» se lee «H₂C… H» |
-| `congresos/equipo-coneiq-2018` | Fotografía que ocupaba el año 2018 en el carrusel; se conserva en la cabecera de Gabinetes |
+| `hero/2018` y `actividades-afiche` (también cabecera de Gabinetes) | Archivo enviado por la dirección el 28/12/2026 (2576 × 1449), en reemplazo de `IMG_0879.PNG` de Actividades 2018, que era una captura de 1242 px de ancho. Parece una ampliación por software de esa misma captura, no el original de cámara: en el afiche, «H₃C… K⁺» se lee «H₂C… H» |
 | `actividades-bandera`, `-stand`, `-kits` | Actividades 2018: `c1abd801-7012-45a6-9b21-f5289c11ba92.jpg`, `IMG_4367.JPG` e `IMG_0366.JPG`. `-stand` estaba espejada y se dio vuelta para que el afiche se lea |
 | `joreiq-auditorio`, `joreiq-practica` | JoREIQ 2018 |
 | `preconeiq-laboratorio`, `-visita`, `-entrevista` | PreCoNEIQ 2018 |
@@ -182,11 +181,7 @@ El texto sobre fotografías se apoya en un degradado oscuro; se revisó a la vis
 
 ## 9. Comparador «Antes | Después»
 
-Botón flotante abajo a la derecha, en todas las páginas de contenido. Cambia entre el sitio nuevo y una copia navegable del anterior (carpeta `antes/`), en la misma página y sección.
-
-- `×` lo oculta en esa pestaña; Alt + Mayús + C lo recupera; Alt + Mayús + A alterna.
-- **Antes de publicar:** `npm run comparador:quitar`. Borra `antes/` y `assets/dev/` y retira el botón de todas las páginas.
-- Para reponerlo: `npm run comparador:poner` (necesita el historial de git).
+Durante la revisión hubo un botón flotante que alternaba con una copia navegable del sitio anterior. Se retiró el 28/12/2026, al aprobarse el diseño, junto con esa copia y su script. La versión anterior queda en el historial de git (`cc7ba5b`).
 
 ## 10. Licencias
 
