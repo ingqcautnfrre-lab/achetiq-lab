@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- SEC:CSP — generado por scripts/build-csp.mjs · no editar a mano -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests">
+  <!-- /SEC:CSP -->
+
+  <title>Contacto - AChETIQ</title>
+  <meta name="description" content="Escribinos a AChETIQ. Datos de contacto, redes sociales y ubicación de la facultad.">
+
+  <link rel="canonical" href="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/contacto">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="../apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta name="theme-color" content="#1344A5">
+
+  <link rel="preload" href="../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+
+  <link rel="stylesheet" href="../assets/css/main.bundle.css">
+
+  <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
+       config recién en DOMContentLoaded; precargarlos arranca esas descargas
+       junto con el HTML y el chrome aparece antes (crossorigin = mismo modo
+       de credenciales que fetch(..., credentials: 'same-origin')). Se suman
+       los JSON de datos que la página consume sobre el primer viewport. -->
+  <link rel="preload" href="../partials/navbar.html" as="fetch" crossorigin>
+  <link rel="preload" href="../data/navbar.json" as="fetch" crossorigin>
+  <link rel="preload" href="../data/redes.json" as="fetch" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AChETIQ">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Contacto - AChETIQ">
+  <meta property="og:description" content="Escribinos a AChETIQ. Datos de contacto, redes sociales y ubicación de la facultad.">
+  <meta property="og:url" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/contacto">
+  <meta property="og:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contacto - AChETIQ">
+  <meta name="twitter:description" content="Escribinos a AChETIQ. Datos de contacto, redes sociales y ubicación de la facultad.">
+  <meta name="twitter:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+
+  <!-- Estilos locales de la página (.map-figure*) extraídos a
+       assets/css/contacto.css (bundleado en main.bundle.css) para
+       habilitar una CSP con style-src 'self' — sin <style> embebido. -->
+  <link rel="modulepreload" href="../assets/js/loaders.js">
+  <link rel="modulepreload" href="../assets/js/contacto-redes.js">
+  <link rel="modulepreload" href="../assets/js/main.js">
+
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div data-loader="navbar">
+    <noscript>
+      <header class="navbar-fallback">
+        <div class="navbar-fallback__inner">
+          <a class="navbar-fallback__brand" href="../">AChETIQ</a>
+        </div>
+      </header>
+    </noscript>
+  </div>
+
+  <main id="main-content" class="page" tabindex="-1">
+
+    <!-- ════════════════════════════════════════════════════════
+         BREADCRUMBS — patrón transversal §7.1 (.breadcrumbs)
+         Inicio › Contacto
+         ════════════════════════════════════════════════════════ -->
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol class="breadcrumbs__list">
+        <li><a href="../">Inicio</a></li>
+        <li aria-current="page">Contacto</li>
+      </ol>
+    </nav>
+
+    <!-- ════════════════════════════════════════════════════════
+         [3] PAGE-HEADER — Wireframe §5 bloque [3]
+         ════════════════════════════════════════════════════════ -->
+    <header class="page-header">
+      <h1 class="page-header__title">Escribinos a AChETIQ</h1>
+      <p class="page-header__lead">
+        Consultas sobre la asociación, propuestas de actividades, intención de sumarte a un gabinete o aportes de material académico.
+      </p>
+    </header>
+
+    <!-- ════════════════════════════════════════════════════════
+         [4] INFORMACIÓN DE CONTACTO DIRECTA
+         Wireframe §5 bloque [4] · catálogo §4.10 .contact-card.
+         Renderizado vía data-loader="redes" → renderer registrado
+         más abajo en este mismo documento (módulo inline). Sin
+         formulario de envío: la página se cerró el 2026-05-14 sin
+         <form>, ratificado en sesión 2026-05-27 sobre las tres
+         opciones (servicio externo / mailto / solo canales).
+         Se eligió "solo canales".
+
+         REGLAS DE RENDERIZADO
+           · email, instagram, facebook, whatsapp, youtube, twitter:
+             se renderiza tarjeta activa SOLO si el valor en
+             data/redes.json es no nulo.
+           · linkedin: caso especial — se renderiza siempre como
+             tarjeta "Próximamente" mientras el valor sea nulo;
+             cuando deje de serlo, pasa a activa automáticamente.
+           · dirección: tarjeta estática alimentada por los campos
+             direccion_facultad y web_facultad del mismo JSON;
+             enlaza al sitio web de la FRRe (nueva pestaña).
+         ════════════════════════════════════════════════════════ -->
+    <section aria-labelledby="canales-title">
+      <header class="section-title section-title--display">
+        <h2 id="canales-title">Cómo contactarnos</h2>
+        <p class="section-title__standfirst">
+          El correo institucional es la vía formal; las redes acompañan el día a día de la asociación.
+        </p>
+      </header>
+      <div data-loader="redes"></div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         [5] MAPA — Wireframe §5 bloque [5]
+         Embed liviano de Google Maps por URL pública
+         (?q=…&output=embed): sin clave de API, sin script
+         pesado, sin tracking adicional al que ya impone Google.
+         loading="lazy" difiere la carga hasta que el iframe
+         entre en viewport. El caption ofrece un link textual a
+         Google Maps para quienes no quieran cargar el iframe o
+         lo tengan bloqueado.
+         ════════════════════════════════════════════════════════ -->
+    <section class="section-ruled" aria-labelledby="ubicacion-title">
+      <header class="section-title section-title--display">
+        <h2 id="ubicacion-title">Dónde encontrarnos</h2>
+        <p class="section-title__standfirst">
+          La asociación funciona en la Facultad Regional Resistencia de la UTN, sobre calle French.
+        </p>
+      </header>
+      <figure class="map-figure">
+        <!-- Embed endurecido (sec): `sandbox` con el mínimo necesario para que
+             el embed de Maps renderice (scripts + same-origin a google.com +
+             apertura de enlaces «Ver en Maps» en pestaña nueva), pero sin
+             allow-top-navigation, allow-forms ni allow-downloads. La CSP fija
+             además frame-src https://www.google.com. `referrerpolicy` ajustado
+             a strict-origin-when-cross-origin: envía sólo el origen (no la URL
+             completa) y nada en degradación a http. -->
+        <iframe
+          class="map-figure__frame"
+          src="https://www.google.com/maps?q=Calle%20French%20414%2C%20Resistencia%2C%20Chaco&output=embed"
+          title="Mapa de la Facultad Regional Resistencia (UTN), Calle French 414, Resistencia, Chaco"
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="fullscreen"></iframe>
+        <figcaption class="map-figure__caption">
+          Facultad Regional Resistencia · UTN. Calle French 414, H3506 Resistencia, Chaco.
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+French+414%2C+Resistencia%2C+Chaco"
+             target="_blank" rel="noopener noreferrer">Abrir en Google Maps →</a>
+        </figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <div data-loader="footer">
+    <noscript>
+      <footer class="footer-fallback" role="contentinfo">
+        <div class="footer-fallback__inner">
+          <p>© 2026 Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química · UTN FRRe</p>
+        </div>
+      </footer>
+    </noscript>
+  </div>
+
+  <div class="loader loader--overlay loader--msg-bottom" id="global-loader"
+       role="status" aria-live="polite" hidden>
+    <div class="loader__dots">
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+    </div>
+    <p class="loader__message">Cargando…</p>
+  </div>
+
+  <script src="../assets/js/loader.js" defer></script>
+  <script src="../assets/js/navbar.js" defer></script>
+  <script src="../assets/js/footer.js" defer></script>
+  <script src="../assets/js/scroll-reveal.js" defer></script>
+
+  <!-- ════════════════════════════════════════════════════════════
+       Renderer local para data-loader="redes"
+       ──────────────────────────────────────────────────────────
+       Extraído a assets/js/contacto-redes.js (módulo de mismo
+       origen) para habilitar una CSP con script-src 'self' — sin
+       <script> embebido. Se carga ANTES que main.js para que el
+       renderer «redes» esté registrado cuando el motor escanee el
+       DOM en busca de nodos [data-loader].
+       ════════════════════════════════════════════════════════════ -->
+  <script type="module" src="../assets/js/contacto-redes.js"></script>
+  <script type="module" src="../assets/js/main.js"></script>
+
+  <!-- DEV:COMPARADOR — quitar con `npm run comparador:quitar` -->
+  <link rel="stylesheet" href="../../assets/dev/comparador.css">
+  <script src="../../assets/dev/comparador.js" defer></script>
+  <!-- /DEV:COMPARADOR -->
+</body>
+</html>

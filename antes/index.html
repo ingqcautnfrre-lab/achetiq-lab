@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- SEC:CSP — generado por scripts/build-csp.mjs · no editar a mano -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests">
+  <!-- /SEC:CSP -->
+
+  <title>AChETIQ — Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química</title>
+  <meta name="description" content="Asociación de estudiantes de Ingeniería Química de la UTN Facultad Regional Resistencia. Actividades académicas, eventos y recursos.">
+
+  <link rel="canonical" href="https://ingqcautnfrre-lab.github.io/achetiq-lab/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="../apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="theme-color" content="#1344A5">
+  <meta name="application-name" content="AChETIQ">
+
+  <link rel="preload" href="./assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+
+  <!-- LCP: primer cuadro del slideshow del hero (S6/S7). Es un background-image
+       que inyecta hero-carrousel.js, por lo que el navegador recién lo
+       descubriría al ejecutar JS. fetchpriority="high" lo adelanta en la
+       cola: es el elemento LCP de la página. Los cuadros restantes los
+       difiere el propio script hasta window.load.
+       imagesrcset/imagesizes deben elegir el MISMO archivo que el matchMedia
+       de hero-carrousel.js (≤768px → 800w, ≤1280px → 1280w, resto 1920w) para
+       no descargar dos cuadros. Como ese matchMedia ignora el DPR y la
+       selección por srcset no, los tramos de imagesizes se fijan en px:
+       «1px» en mobile fuerza la candidata más chica (800w) en cualquier DPR,
+       y «1920px» fuerza la 1920w en escritorios anchos aun con DPR 1.
+       Sin href: un navegador sin soporte de imagesrcset no precarga nada
+       (el JS igual descarga el cuadro) en vez de precargar el equivocado. -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="../assets/img/hero/2026-800.webp 800w, ../assets/img/hero/2026-1280.webp 1280w, ../assets/img/hero/2026-1920.webp 1920w"
+        imagesizes="(max-width: 768px) 1px, (max-width: 1280px) 1280px, 1920px">
+
+  <link rel="stylesheet" href="./assets/css/main.bundle.css">
+  <link rel="stylesheet" href="./assets/css/sobre-asociacion.css">
+
+  <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
+       config recién en DOMContentLoaded; precargarlos arranca esas descargas
+       junto con el HTML y el chrome aparece antes (crossorigin = mismo modo
+       de credenciales que fetch(..., credentials: 'same-origin')). Se suman
+       los JSON de datos que la página consume sobre el primer viewport. -->
+  <link rel="preload" href="./partials/navbar.html" as="fetch" crossorigin>
+  <link rel="preload" href="./data/navbar.json" as="fetch" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AChETIQ">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="AChETIQ — Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química">
+  <meta property="og:description" content="Asociación de estudiantes de Ingeniería Química de la UTN Facultad Regional Resistencia. Actividades académicas, eventos y recursos.">
+  <meta property="og:url" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/">
+  <!-- og:image global: dominio centralizado en site.config.mjs (BASE_URL),
+       aplicado por `npm run build:urls`. type/width/height/alt son estáticos. -->
+  <meta property="og:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo oficial de la Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AChETIQ — Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química">
+  <meta name="twitter:description" content="Asociación de estudiantes de Ingeniería Química de la UTN Facultad Regional Resistencia. Actividades académicas, eventos y recursos.">
+  <meta name="twitter:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+  <meta name="twitter:image:alt" content="Logo oficial de la Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química">
+  <link rel="modulepreload" href="./assets/js/loaders.js">
+  <link rel="modulepreload" href="./assets/js/main.js">
+
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div data-loader="navbar">
+    <noscript>
+      <header class="navbar-fallback">
+        <div class="navbar-fallback__inner">
+          <a class="navbar-fallback__brand" href="./">AChETIQ</a>
+        </div>
+      </header>
+    </noscript>
+  </div>
+
+  <!-- Hero a pantalla completa: vive fuera de <main class="page"> para
+       romper el ancho máximo del contenedor y ocupar todo el viewport
+       (slideshow de fondo edge-to-edge). -->
+  <section class="hero" aria-label="Presentación de AChETIQ">
+    <div class="hero__slideshow" data-hero-slideshow aria-hidden="true"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="hero__years" data-hero-years aria-hidden="true"></div>
+    <div class="hero__content">
+      <h1 class="hero__title">Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química</h1>
+      <h2 class="hero__subtitle">Estudiantes de Ingeniería Química organizados, formados y conectados.</h2>
+      <div class="hero__cta">
+        <a href="./pages/sobre-achetiq" class="btn btn-primary">Conocé la asociación</a>
+        <a href="./pages/gabinetes" class="btn btn-secondary">Ver gabinetes</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="page" tabindex="-1">
+
+    <section class="about-intro section-ruled section-ruled--mast" aria-labelledby="presentacion-title">
+      <div class="about-intro__text">
+        <header class="section-title section-title--display">
+          <h2 id="presentacion-title">Quiénes somos</h2>
+        </header>
+        <p class="about-intro__lead">
+          AChETIQ es una asociación civil sin fines de lucro fundada el 30 de abril de 2009 en la Universidad Tecnológica Nacional, Facultad Regional Resistencia (UTN FRRe), provincia de Chaco. Sus antecedentes se remontan a 2003, cuando comenzó la representación de la FRRe ante la Federación Nacional de Estudiantes de Ingeniería Química.
+        </p>
+        <p class="about-intro__body">
+          Reúne a los estudiantes de la carrera de Ingeniería Química de la UTN FRRe y trabaja sobre cuatro frentes: cursos y conferencias, eventos, prensa y difusión, y proyectos solidarios.
+        </p>
+        <a class="about-intro__cta" href="./pages/sobre-achetiq">
+          Conocé más sobre AChETIQ
+          <svg class="about-intro__cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- TODO: reemplazar por imagen institucional definitiva (laboratorio / congreso / facultad) -->
+      <figure class="about-intro__figure" data-scroll-reveal>
+        <img class="about-intro__img"
+             src="../assets/img/hero/2015-1-1200.webp"
+             alt="Integrantes de AChETIQ durante una actividad institucional en la UTN FRRe"
+             width="1200" height="674" loading="lazy" decoding="async">
+        <span class="about-intro__img-tint" aria-hidden="true"></span>
+      </figure>
+    </section>
+
+    <section class="gabinetes-feature" aria-labelledby="gabinetes-title">
+      <header class="section-title section-title--display gabinetes-feature__header">
+        <h2 id="gabinetes-title">Nuestros gabinetes</h2>
+        <p class="section-title__standfirst">Cuatro frentes de trabajo donde la asociación toma forma. Cada gabinete reúne a quienes empujan esa tarea.</p>
+      </header>
+
+      <ul class="gabinetes-index" role="list">
+        <li class="gabinete-entry" data-reveal>
+          <a class="gabinete-entry__link" href="./pages/gabinetes/cursos-y-conferencias">
+            <span class="gabinete-entry__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h20" />
+                <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
+                <path d="m7 21 5-5 5 5" />
+              </svg>
+            </span>
+            <span class="gabinete-entry__body">
+              <h3 class="gabinete-entry__name">Cursos y Conferencias</h3>
+              <span class="gabinete-entry__desc">Formación continua dictada por profesionales, más allá del aula.</span>
+            </span>
+            <svg class="gabinete-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </li>
+
+        <li class="gabinete-entry" data-reveal>
+          <a class="gabinete-entry__link" href="./pages/gabinetes/eventos">
+            <span class="gabinete-entry__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 2v4" />
+                <path d="M16 2v4" />
+                <rect width="18" height="18" x="3" y="4" rx="2" />
+                <path d="M3 10h18" />
+                <path d="M8 14h.01" />
+                <path d="M12 14h.01" />
+                <path d="M16 14h.01" />
+                <path d="M8 18h.01" />
+                <path d="M12 18h.01" />
+                <path d="M16 18h.01" />
+              </svg>
+            </span>
+            <span class="gabinete-entry__body">
+              <h3 class="gabinete-entry__name">Eventos</h3>
+              <span class="gabinete-entry__desc">Encuentros que fortalecen los vínculos de la comunidad estudiantil.</span>
+            </span>
+            <svg class="gabinete-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </li>
+
+        <li class="gabinete-entry" data-reveal>
+          <a class="gabinete-entry__link" href="./pages/gabinetes/prensa-y-difusion">
+            <span class="gabinete-entry__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+                <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" />
+                <path d="M8 6v8" />
+              </svg>
+            </span>
+            <span class="gabinete-entry__body">
+              <h3 class="gabinete-entry__name">Prensa y Difusión</h3>
+              <span class="gabinete-entry__desc">Comunicación institucional y difusión de las actividades de la asociación.</span>
+            </span>
+            <svg class="gabinete-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </li>
+
+        <li class="gabinete-entry" data-reveal>
+          <a class="gabinete-entry__link" href="./pages/gabinetes/solidario">
+            <span class="gabinete-entry__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z" />
+                <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08v0c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+                <path d="m18 15-2-2" />
+                <path d="m15 18-2-2" />
+              </svg>
+            </span>
+            <span class="gabinete-entry__body">
+              <h3 class="gabinete-entry__name">Solidario</h3>
+              <span class="gabinete-entry__desc">Colectas, voluntariado y eventos a beneficio de la comunidad.</span>
+            </span>
+            <svg class="gabinete-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+
+      <p class="gabinetes-feature__more">
+        <a href="./pages/gabinetes">Ver todos los gabinetes →</a>
+      </p>
+    </section>
+
+    <section class="congresos-feature section-ruled" aria-labelledby="congresos-title">
+      <header class="section-title section-title--display congresos-feature__header">
+        <h2 id="congresos-title">Congresos y Actividades</h2>
+        <p class="section-title__standfirst">Encuentros académicos, jornadas técnicas y eventos donde la ingeniería química chaqueña construye comunidad y conocimiento.</p>
+      </header>
+
+      <div class="congresos-slider">
+        <div class="congresos-slider__track">
+          <!-- Serie 1 (leída por lectores de pantalla). -->
+          <figure class="congresos-slider__item">
+            <img src="../assets/img/congresos/presentacion-oral-coneiq-2025.webp"
+                 alt="Dos estudiantes exponen una presentación oral ante el público en el CoNEIQ 2025"
+                 width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Presentación Oral — CoNEIQ 2025</figcaption>
+          </figure>
+          <figure class="congresos-slider__item">
+            <img src="../assets/img/congresos/recreativo-coneiq-2025.webp"
+                 alt="Estudiantes juegan al vóley en la playa al atardecer durante una actividad recreativa del CoNEIQ 2025"
+                 width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Recreativo — CoNEIQ 2025</figcaption>
+          </figure>
+          <figure class="congresos-slider__item">
+            <img src="../assets/img/congresos/quimica-cosmetica-coneiq-2024.webp"
+                 alt="Estudiantes con guardapolvo realizan una práctica de laboratorio en el curso de Química Cosmética del CoNEIQ 2024"
+                 width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Curso de Química Cosmética — CoNEIQ 2024</figcaption>
+          </figure>
+          <figure class="congresos-slider__item">
+            <img src="../assets/img/congresos/fiesta-disfraces-coneiq-2024.webp"
+                 alt="Dos asistentes disfrazados posan en la Fiesta de Disfraces del CoNEIQ 2024"
+                 width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Fiesta de Disfraces — CoNEIQ 2024</figcaption>
+          </figure>
+          <figure class="congresos-slider__item">
+            <img src="../assets/img/congresos/comision-organizadora-coneiq-2014.webp"
+                 alt="Integrantes de la comisión organizadora sostienen carteles que forman «CoNEIQ Resistencia 2014»"
+                 width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Comisión Organizadora — CoNEIQ 2014</figcaption>
+          </figure>
+          <figure class="congresos-slider__item">
+            <img src="../assets/img/congresos/panificados-curso-2023.webp"
+                 alt="Grupo de estudiantes muestra los panificados elaborados en el curso de Tecnología de los Panificados de 2023"
+                 width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Tecnología de los Panificados — Curso 2023</figcaption>
+          </figure>
+          <figure class="congresos-slider__item">
+            <img src="../assets/img/congresos/gabinete-solidario-2015.webp"
+                 alt="Estudiantes pintan la fachada de un edificio durante una jornada del Gabinete Solidario en 2015"
+                 width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Gabinete Solidario — 2015</figcaption>
+          </figure>
+          <!-- Serie 2: duplicado visual para el loop continuo. Oculto a
+               lectores de pantalla (aria-hidden) para no leer dos veces
+               cada pie de foto. -->
+          <figure class="congresos-slider__item" aria-hidden="true">
+            <img src="../assets/img/congresos/presentacion-oral-coneiq-2025.webp"
+                 alt="" width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Presentación Oral — CoNEIQ 2025</figcaption>
+          </figure>
+          <figure class="congresos-slider__item" aria-hidden="true">
+            <img src="../assets/img/congresos/recreativo-coneiq-2025.webp"
+                 alt="" width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Recreativo — CoNEIQ 2025</figcaption>
+          </figure>
+          <figure class="congresos-slider__item" aria-hidden="true">
+            <img src="../assets/img/congresos/quimica-cosmetica-coneiq-2024.webp"
+                 alt="" width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Curso de Química Cosmética — CoNEIQ 2024</figcaption>
+          </figure>
+          <figure class="congresos-slider__item" aria-hidden="true">
+            <img src="../assets/img/congresos/fiesta-disfraces-coneiq-2024.webp"
+                 alt="" width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Fiesta de Disfraces — CoNEIQ 2024</figcaption>
+          </figure>
+          <figure class="congresos-slider__item" aria-hidden="true">
+            <img src="../assets/img/congresos/comision-organizadora-coneiq-2014.webp"
+                 alt="" width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Comisión Organizadora — CoNEIQ 2014</figcaption>
+          </figure>
+          <figure class="congresos-slider__item" aria-hidden="true">
+            <img src="../assets/img/congresos/panificados-curso-2023.webp"
+                 alt="" width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Tecnología de los Panificados — Curso 2023</figcaption>
+          </figure>
+          <figure class="congresos-slider__item" aria-hidden="true">
+            <img src="../assets/img/congresos/gabinete-solidario-2015.webp"
+                 alt="" width="280" height="230" loading="lazy" decoding="async">
+            <figcaption class="congresos-slider__caption">Gabinete Solidario — 2015</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <article class="prose congresos-feature__prose">
+        <p>
+          Cada año AChETIQ organiza una delegación que viaja al Congreso Nacional de Estudiantes de Ingeniería Química (CoNEIQ) y participa de las actividades de la federación, llevando la representación de la UTN FRRe a la red nacional de la carrera.
+        </p>
+        <p>
+          Entre congreso y congreso sostenemos un calendario propio: jornadas técnicas, visitas a planta, charlas con egresados y encuentros de integración que acercan la vida profesional a las aulas y fortalecen los vínculos entre las camadas.
+        </p>
+        <p>
+          <a href="./pages/gabinetes/eventos">Conocé el gabinete de Eventos →</a>
+        </p>
+      </article>
+    </section>
+
+    <section class="recursos-feature section-ruled" aria-labelledby="recursos-title">
+      <header class="section-title section-title--display">
+        <h2 id="recursos-title">Recursos para tu carrera</h2>
+        <p class="section-title__standfirst">Material académico de las cuarenta y una materias del Plan 2023, abierto a toda la carrera.</p>
+      </header>
+      <article class="prose">
+        <p>
+          Centralizamos los apuntes organizados por año y por materia. Provienen de los propios estudiantes, con el correo institucional como canal de aporte continuo.
+        </p>
+        <p>
+          <a href="./pages/recursos/apuntes">Apuntes Académicos →</a>
+        </p>
+        <p>
+          <a href="./pages/recursos/seguimiento">Seguimiento de Carrera →</a>
+        </p>
+        <p>
+          <a href="./pages/recursos/series-resueltas">Series Resueltas →</a>
+        </p>
+        <p>
+          <a href="./pages/recursos/simulaciones">Simulaciones →</a>
+        </p>
+        <p>
+          <a href="./pages/recursos">Acceder al hub de Recursos Académicos →</a>
+        </p>
+      </article>
+    </section>
+
+    <section class="cta-final" aria-labelledby="cta-sumate-title">
+      <h2 class="cta-final__title" id="cta-sumate-title">Sumate a AChETIQ</h2>
+      <p class="cta-final__lead">
+        Participá en los gabinetes de trabajo, accedé a recursos académicos y conectá con otros estudiantes de Ingeniería Química.
+      </p>
+      <a class="cta-final__email" href="mailto:achetiq.resistencia@aneiqa.org">
+        <svg class="cta-final__email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m3.5 7.5 8.5 6 8.5-6"></path>
+        </svg>
+        <span class="cta-final__email-address">achetiq.resistencia@aneiqa.org</span>
+      </a>
+      <div class="cta-final__actions">
+        <a href="./pages/contacto" class="btn btn-primary">Sumate</a>
+        <a href="./pages/gabinetes" class="btn btn-secondary">Conocé los gabinetes</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-loader="footer">
+    <noscript>
+      <footer class="footer-fallback" role="contentinfo">
+        <div class="footer-fallback__inner">
+          <p>© 2026 Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química · UTN FRRe</p>
+        </div>
+      </footer>
+    </noscript>
+  </div>
+
+  <div class="loader loader--overlay loader--msg-bottom" id="global-loader"
+       role="status" aria-live="polite" hidden>
+    <div class="loader__dots">
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+    </div>
+    <p class="loader__message">Cargando…</p>
+  </div>
+
+  <script src="./assets/js/loader.js" defer></script>
+  <script src="./assets/js/navbar.js" defer></script>
+  <script src="./assets/js/footer.js" defer></script>
+  <!-- Easter egg de agradecimientos: EXCLUSIVO del Inicio. -->
+  <script src="./assets/js/easter-egg.js" defer></script>
+  <script src="./assets/js/hero-carrousel.js" defer></script>
+  <script src="./assets/js/scroll-reveal.js" defer></script>
+  <script type="module" src="./assets/js/main.js"></script>
+
+  <!-- DEV:COMPARADOR — quitar con `npm run comparador:quitar` -->
+  <link rel="stylesheet" href="../assets/dev/comparador.css">
+  <script src="../assets/dev/comparador.js" defer></script>
+  <!-- /DEV:COMPARADOR -->
+</body>
+</html>

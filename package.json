@@ -11,6 +11,8 @@
     "build:css": "node scripts/build-css.mjs",
     "build:seo": "node scripts/build-seo.mjs",
     "build": "npm run build:urls && npm run build:jsonld && npm run build:csp && npm run build:css && npm run build:seo",
+    "comparador:poner": "node scripts/comparador.mjs poner",
+    "comparador:quitar": "node scripts/comparador.mjs quitar",
     "test:sim": "node --test scripts/test-simuladores.mjs"
   },
   "devDependencies": {

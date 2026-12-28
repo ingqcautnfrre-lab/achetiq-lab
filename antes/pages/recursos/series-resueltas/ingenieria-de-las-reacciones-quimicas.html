@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- SEC:CSP — generado por scripts/build-csp.mjs · no editar a mano -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests">
+  <!-- /SEC:CSP -->
+
+  <title>Series Resueltas de Ingeniería de las Reacciones Químicas - AChETIQ</title>
+  <meta name="description" content="Series resueltas paso a paso de Ingeniería de las Reacciones Químicas (UTN FRRe, Plan 2023): Serie 4, reactores no isotérmicos; Serie 5, reactores reales, y Serie 6, catálisis heterogénea y reactores catalíticos, con guía de estudio para leer en línea o descargar.">
+
+  <link rel="canonical" href="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos/series-resueltas/ingenieria-de-las-reacciones-quimicas">
+  <link rel="icon" href="../../../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../../../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="../apple-touch-icon" href="../../../../apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#1344A5">
+
+  <link rel="preload" href="../../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="../../../assets/fonts/geist-mono-400-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../../assets/css/main.bundle.css">
+  <!-- Hoja de página (no va en el bundle): desplegables de series y
+       lista de ejercicios. Precedente: simuladores.css. -->
+  <link rel="stylesheet" href="../../../assets/css/series-resueltas.css">
+
+  <!-- Precarga del camino crítico de fetch (S6): partial + config de la
+       navbar, igual que el resto de las páginas internas. -->
+  <link rel="preload" href="../../../partials/navbar.html" as="fetch" crossorigin>
+  <link rel="preload" href="../../../data/navbar.json" as="fetch" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AChETIQ">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Series Resueltas de Ingeniería de las Reacciones Químicas - AChETIQ">
+  <meta property="og:description" content="Serie 4, reactores no isotérmicos; Serie 5, reactores reales, y Serie 6, catálisis heterogénea y reactores catalíticos, resueltas paso a paso.">
+  <meta property="og:url" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos/series-resueltas/ingenieria-de-las-reacciones-quimicas">
+  <meta property="og:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Series Resueltas de Ingeniería de las Reacciones Químicas - AChETIQ">
+  <meta name="twitter:description" content="Serie 4, reactores no isotérmicos; Serie 5, reactores reales, y Serie 6, catálisis heterogénea y reactores catalíticos, resueltas paso a paso.">
+  <meta name="twitter:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div data-loader="navbar">
+    <noscript>
+      <header class="navbar-fallback">
+        <div class="navbar-fallback__inner">
+          <a class="navbar-fallback__brand" href="../../../">AChETIQ</a>
+        </div>
+      </header>
+    </noscript>
+  </div>
+
+  <main id="main-content" class="page" tabindex="-1">
+
+    <!-- ════════════════════════════════════════════════════════
+         BREADCRUMBS — Inicio › Recursos académicos › Series Resueltas
+         › Ingeniería de las Reacciones Químicas
+         ════════════════════════════════════════════════════════ -->
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol class="breadcrumbs__list">
+        <li><a href="../../../">Inicio</a></li>
+        <li><a href="../../recursos">Recursos académicos</a></li>
+        <li><a href="../series-resueltas">Series Resueltas</a></li>
+        <li aria-current="page">Ingeniería de las Reacciones Químicas</li>
+      </ol>
+    </nav>
+
+    <!-- ════════════════════════════════════════════════════════
+         PAGE-HEADER dividido (headers.css §2.2b): título + bajada a
+         la izquierda y, a la derecha, los dos accesos a la guía de
+         ejercicios resueltos (documento HTML autocontenido en
+         ../assets/docs/series-resueltas/, generado por la rutina de
+         guías de estudio del repositorio IRQui).
+           · «Abrir la guía»: pestaña con nombre (target="guia-irq").
+             Todos los enlaces a la guía de esta página apuntan a la
+             misma pestaña: el primero la abre y los siguientes solo
+             cambian el ancla, sin volver a descargar el documento.
+           · «Descargar la guía»: el mismo archivo, para leer sin
+             conexión (no depende de ningún recurso externo).
+         ════════════════════════════════════════════════════════ -->
+    <header class="page-header page-header--split">
+      <div class="page-header__main">
+        <h1 class="page-header__title">Ingeniería de las Reacciones Químicas</h1>
+        <p class="page-header__lead">
+          Series de la cátedra resueltas paso a paso. Cada ejercicio sigue la misma secuencia: enunciado, datos e incógnitas, interpretación, hipótesis, modelo, resolución con unidades, resultados, verificación, interpretación física, limitaciones y procedimiento general.
+        </p>
+      </div>
+
+      <aside class="header-resources" aria-label="Guía de ejercicios resueltos">
+        <a class="header-resource" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html"
+           target="guia-irq">
+          <span class="header-resource__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.75"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </span>
+          <span class="header-resource__text">
+            <span class="header-resource__title">Abrir la guía</span>
+            <span class="header-resource__meta">Series 4, 5 y 6 · 27 ejercicios</span>
+            <span class="sr-only">(se abre en otra pestaña)</span>
+          </span>
+        </a>
+
+        <a class="header-resource" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html"
+           download="Series_Resueltas_IRQ.html">
+          <span class="header-resource__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.75"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"></path>
+              <path d="m7 11 5 5 5-5"></path>
+              <path d="M5 20h14"></path>
+            </svg>
+          </span>
+          <span class="header-resource__text">
+            <span class="header-resource__title">Descargar la guía</span>
+            <span class="header-resource__meta">HTML para leer sin conexión · 37 MB</span>
+          </span>
+        </a>
+      </aside>
+    </header>
+
+    <!-- ════════════════════════════════════════════════════════
+         SERIES — desplegables nativos (<details>), con la gramática
+         de Simulaciones (triángulo cobalto, título Fraunces, filete
+         hairline). Cada ejercicio enlaza su resolución en la guía
+         (#Sxx-Eyy, ids del documento generado) y ofrece, al
+         comienzo de la fila, el menú «Descargar» con dos formatos
+         del ejercicio: «Descargar PDF» (versión completa) y «Óptimo
+         para IA» (Markdown con las ecuaciones en LaTeX), generados
+         desde la guía con scripts/series-descargas.mjs
+         (../assets/docs/series-resueltas/<materia>/Sxx-Eyy.pdf y .md).
+         El menú es un <details> nativo: funciona sin JavaScript;
+         assets/js/series-descargas.js solo lo cierra al hacer clic
+         fuera, con Esc o al elegir un formato. Para sumar una serie:
+         ver ../docs/SERIES_RESUELTAS.md.
+         ════════════════════════════════════════════════════════ -->
+    <section class="series-lista" aria-label="Series resueltas">
+
+      <p class="series-lista__nota">
+        Cada ejercicio se abre en la guía o se descarga por separado con «Descargar», en dos formatos: PDF, con la versión completa lista para imprimir, o Markdown con las ecuaciones en LaTeX, óptimo para cargar en un asistente de IA.
+      </p>
+
+      <!-- ── Serie 4 · Reactores no isotérmicos ───────────────── -->
+      <details class="serie" id="serie-4">
+        <summary class="serie__summary">
+          <h2 class="serie__titulo">Serie 4 — Reactores no isotérmicos</h2>
+          <span class="serie__cuenta">10 ejercicios</span>
+        </summary>
+
+        <div class="serie__panel">
+          <p class="serie__intro">
+            Equilibrio químico y su dependencia con la temperatura, diagrama conversión–temperatura con curvas isocinéticas, balance de energía en operación adiabática, progresión óptima de temperatura, estados estacionarios del tanque agitado continuo no isotérmico, reactores adiabáticos en serie con enfriamiento intermedio y reactor discontinuo no isotérmico.
+          </p>
+
+          <ol class="serie-ejercicios">
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 1 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E01.pdf" download="IRQ_Serie_4_Ej_01.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,58 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E01.md" download="IRQ_Serie_4_Ej_01.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 57 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E01" target="guia-irq"><span class="serie-ejercicios__num">Ej. 1</span><span class="serie-ejercicios__titulo">Conversión de equilibrio en función de la temperatura y temperatura adiabática de equilibrio de una reacción reversible exotérmica A ⇌ B en fase líquida</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 2 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E02.pdf" download="IRQ_Serie_4_Ej_02.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,56 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E02.md" download="IRQ_Serie_4_Ej_02.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 61 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E02" target="guia-irq"><span class="serie-ejercicios__num">Ej. 2</span><span class="serie-ejercicios__titulo">Conversión de equilibrio de una reacción reversible exotérmica en fase acuosa en función de la temperatura y temperatura máxima de un reactor isotérmico</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 3 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E03.pdf" download="IRQ_Serie_4_Ej_03.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,72 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E03.md" download="IRQ_Serie_4_Ej_03.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 73 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E03" target="guia-irq"><span class="serie-ejercicios__num">Ej. 3</span><span class="serie-ejercicios__titulo">Expresión cinética de una reacción reversible de primer orden a partir de ensayos en reactor discontinuo a dos temperaturas y diagrama conversión–temperatura con curvas isocinéticas</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 4 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E04.pdf" download="IRQ_Serie_4_Ej_04.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,73 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E04.md" download="IRQ_Serie_4_Ej_04.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 96 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E04" target="guia-irq"><span class="serie-ejercicios__num">Ej. 4</span><span class="serie-ejercicios__titulo">Reactor de flujo pistón con progresión óptima de temperatura para una reacción reversible exotérmica con temperatura máxima, y calores intercambiados en la alimentación, el reactor y la corriente de salida</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 5 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E05.pdf" download="IRQ_Serie_4_Ej_05.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,59 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E05.md" download="IRQ_Serie_4_Ej_05.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 68 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E05" target="guia-irq"><span class="serie-ejercicios__num">Ej. 5</span><span class="serie-ejercicios__titulo">Tanque agitado continuo no isotérmico para una reacción reversible exotérmica: volumen mínimo en el lugar de los máximos, temperatura de ingreso por la recta adiabática y calores de las corrientes de entrada y salida</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 6 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E06.pdf" download="IRQ_Serie_4_Ej_06.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,58 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E06.md" download="IRQ_Serie_4_Ej_06.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 62 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E06" target="guia-irq"><span class="serie-ejercicios__num">Ej. 6</span><span class="serie-ejercicios__titulo">Tres reactores adiabáticos en serie con dos enfriadores intermedios para una reacción reversible exotérmica: conversión alcanzable, caudal de refrigerante y área de los intercambiadores</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 7 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E07.pdf" download="IRQ_Serie_4_Ej_07.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,43 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E07.md" download="IRQ_Serie_4_Ej_07.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 46 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E07" target="guia-irq"><span class="serie-ejercicios__num">Ej. 7</span><span class="serie-ejercicios__titulo">Redimensionamiento de un CSTR isotérmico para una reacción reversible exotérmica de primer orden en fase gaseosa al aumentar la temperatura de operación</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 8 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E08.pdf" download="IRQ_Serie_4_Ej_08.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,74 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E08.md" download="IRQ_Serie_4_Ej_08.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 78 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E08" target="guia-irq"><span class="serie-ejercicios__num">Ej. 8</span><span class="serie-ejercicios__titulo">CSTR adiabático en fase líquida para una reacción exotérmica de segundo orden con solvente: volumen para una conversión dada y estado estacionario para un volumen dado</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 9 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E09.pdf" download="IRQ_Serie_4_Ej_09.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,56 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E09.md" download="IRQ_Serie_4_Ej_09.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 63 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E09" target="guia-irq"><span class="serie-ejercicios__num">Ej. 9</span><span class="serie-ejercicios__titulo">Estado estacionario de un CSTR no isotérmico de volumen dado: hidrólisis de óxido de propileno en operación adiabática y con serpentín de enfriamiento frente a una temperatura máxima</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 10 de la Serie 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E10.pdf" download="IRQ_Serie_4_Ej_10.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,56 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S04-E10.md" download="IRQ_Serie_4_Ej_10.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 65 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S04-E10" target="guia-irq"><span class="serie-ejercicios__num">Ej. 10</span><span class="serie-ejercicios__titulo">Tiempo de reacción en un reactor discontinuo no isotérmico: hidrólisis de anhídrido acético en operación isotérmica, adiabática y con calefacción eléctrica por tramos</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- ── Serie 5 · Reactores reales ───────────────────────── -->
+      <details class="serie" id="serie-5">
+        <summary class="serie__summary">
+          <h2 class="serie__titulo">Serie 5 — Reactores reales</h2>
+          <span class="serie__cuenta">3 ejercicios</span>
+        </summary>
+
+        <div class="serie__panel">
+          <p class="serie__intro">
+            Distribución de tiempos de residencia a partir de la respuesta a un pulso de trazador: función E(t), momentos y fracciones de edades; conversión en reactores reales con fluido totalmente segregado y con mezclado máximo, y comparación con los reactores ideales de flujo pistón y de mezcla completa.
+          </p>
+
+          <ol class="serie-ejercicios">
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 1 de la Serie 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S05-E01.pdf" download="IRQ_Serie_5_Ej_01.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,64 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S05-E01.md" download="IRQ_Serie_5_Ej_01.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 76 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S05-E01" target="guia-irq"><span class="serie-ejercicios__num">Ej. 1</span><span class="serie-ejercicios__titulo">Distribución de tiempos de residencia a partir de una respuesta a pulso: función E(t), fracciones de edades, momentos y conversión de primer orden con fluido totalmente segregado</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 2 de la Serie 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S05-E02.pdf" download="IRQ_Serie_5_Ej_02.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,53 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S05-E02.md" download="IRQ_Serie_5_Ej_02.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 49 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S05-E02" target="guia-irq"><span class="serie-ejercicios__num">Ej. 2</span><span class="serie-ejercicios__titulo">Distribución de edades a partir de la respuesta a un impulso y conversión de primer orden en un reactor real, comparada con un PFR del mismo tamaño</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 3 de la Serie 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S05-E03.pdf" download="IRQ_Serie_5_Ej_03.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,67 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S05-E03.md" download="IRQ_Serie_5_Ej_03.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 72 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S05-E03" target="guia-irq"><span class="serie-ejercicios__num">Ej. 3</span><span class="serie-ejercicios__titulo">Reactor real con DTR medida por pulso: cotas de conversión por segregación completa y mezclado máximo para una reacción de segundo orden y comparación con PFR y CSTR ideales</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- ── Serie 6 · Catálisis heterogénea y reactores catalíticos ── -->
+      <!-- Los ids de la guía de los ejercicios 1 a 8 llevan el sufijo del
+           año de la serie (#S06-E01-2024 … #S06-E08-2024); los parciales
+           se publican con el nombre corto (S06-E01.html … S06-E14.html). -->
+      <details class="serie" id="serie-6">
+        <summary class="serie__summary">
+          <h2 class="serie__titulo">Serie 6 — Cinética de las reacciones catalíticas heterogéneas. Reactores catalíticos</h2>
+          <span class="serie__cuenta">14 ejercicios</span>
+        </summary>
+
+        <div class="serie__panel">
+          <p class="serie__intro">
+            Síntesis de leyes de velocidad catalíticas a partir del mecanismo (Langmuir–Hinshelwood y Eley–Rideal) y del paso limitante, con velocidades iniciales y datos de reactor diferencial; adsorción y área superficial por el método BET; diseño de reactores de lecho fijo y de lecho fluidizado, caída de presión con la ecuación de Ergun, y efectos de la transferencia de masa externa y de la difusión interna (módulo de Thiele y factor de efectividad).
+          </p>
+
+          <ol class="serie-ejercicios">
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 1 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E01.pdf" download="IRQ_Serie_6_Ej_01.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,73 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E01.md" download="IRQ_Serie_6_Ej_01.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 87 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E01-2024" target="guia-irq"><span class="serie-ejercicios__num">Ej. 1</span><span class="serie-ejercicios__titulo">Deducción de la ley de velocidad del cracking catalítico del cumeno a partir de velocidades iniciales: mecanismo, paso limitante y estimación de la constante cinética aparente k' y de la constante de adsorción del cumeno</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 2 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E02.pdf" download="IRQ_Serie_6_Ej_02.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,58 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E02.md" download="IRQ_Serie_6_Ej_02.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 89 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E02-2024" target="guia-irq"><span class="serie-ejercicios__num">Ej. 2</span><span class="serie-ejercicios__titulo">Leyes de velocidad de la hidratación catalítica de isobuteno a alcohol terbutílico según el mecanismo y el paso limitante</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 3 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E03.pdf" download="IRQ_Serie_6_Ej_03.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,76 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E03.md" download="IRQ_Serie_6_Ej_03.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 77 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E03-2024" target="guia-irq"><span class="serie-ejercicios__num">Ej. 3</span><span class="serie-ejercicios__titulo">Mecanismo de Eley–Rideal y paso limitante congruentes con la ley de velocidad de la hidrogenación catalítica de etileno</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 4 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E04.pdf" download="IRQ_Serie_6_Ej_04.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,80 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E04.md" download="IRQ_Serie_6_Ej_04.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 101 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E04-2024" target="guia-irq"><span class="serie-ejercicios__num">Ej. 4</span><span class="serie-ejercicios__titulo">Deducción de una ley de Eley–Rideal con inhibición por el producto a partir de datos de un reactor diferencial y relación de sitios ocupados en un PBR</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 5 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E05.pdf" download="IRQ_Serie_6_Ej_05.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,66 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E05.md" download="IRQ_Serie_6_Ej_05.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 80 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E05-2024" target="guia-irq"><span class="serie-ejercicios__num">Ej. 5</span><span class="serie-ejercicios__titulo">Isoterma de adsorción de N₂ y área superficial específica de un sólido por el método BET</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 6 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E06.pdf" download="IRQ_Serie_6_Ej_06.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,61 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E06.md" download="IRQ_Serie_6_Ej_06.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 65 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E06-2024" target="guia-irq"><span class="serie-ejercicios__num">Ej. 6</span><span class="serie-ejercicios__titulo">Masa de catalizador de un reactor de lecho fijo isotérmico para la oxidación de NO con una ley de velocidad racional en presiones parciales</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 7 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E07.pdf" download="IRQ_Serie_6_Ej_07.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,62 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E07.md" download="IRQ_Serie_6_Ej_07.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 65 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E07-2024" target="guia-irq"><span class="serie-ejercicios__num">Ej. 7</span><span class="serie-ejercicios__titulo">Dos reactores de lecho fijo iguales para una isomerización reversible de primer orden: conexión directa en serie frente a separación intermedia del producto</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 8 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E08.pdf" download="IRQ_Serie_6_Ej_08.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,64 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E08.md" download="IRQ_Serie_6_Ej_08.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 67 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E08-2024" target="guia-irq"><span class="serie-ejercicios__num">Ej. 8</span><span class="serie-ejercicios__titulo">Caída de presión de un gas en un reactor de lecho fijo: ecuación de Ergun con densidad variable</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 9 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E09.pdf" download="IRQ_Serie_6_Ej_09.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,56 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E09.md" download="IRQ_Serie_6_Ej_09.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 56 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E09" target="guia-irq"><span class="serie-ejercicios__num">Ej. 9</span><span class="serie-ejercicios__titulo">Diseño de un reactor catalítico de lecho fijo isotérmico para la hidrodemetilación de tolueno con una ley de velocidad de adsorción–reacción inhibida por el producto</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 10 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E10.pdf" download="IRQ_Serie_6_Ej_10.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,49 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E10.md" download="IRQ_Serie_6_Ej_10.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 49 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E10" target="guia-irq"><span class="serie-ejercicios__num">Ej. 10</span><span class="serie-ejercicios__titulo">Diseño de un reactor catalítico de lecho fluidizado, modelado como mezcla completa, para la hidrodemetilación de tolueno y comparación con el lecho fijo</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 11 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E11.pdf" download="IRQ_Serie_6_Ej_11.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,38 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E11.md" download="IRQ_Serie_6_Ej_11.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 36 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E11" target="guia-irq"><span class="serie-ejercicios__num">Ej. 11</span><span class="serie-ejercicios__titulo">Transferencia de masa externa a un gránulo de catalizador aislado con reacción superficial instantánea (correlación de Frössling)</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 12 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E12.pdf" download="IRQ_Serie_6_Ej_12.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,56 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E12.md" download="IRQ_Serie_6_Ej_12.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 55 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E12" target="guia-irq"><span class="serie-ejercicios__num">Ej. 12</span><span class="serie-ejercicios__titulo">Masa de catalizador de un lecho relleno con transferencia de masa externa y reacción superficial de primer orden, en operación isotérmica y adiabática</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 13 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E13.pdf" download="IRQ_Serie_6_Ej_13.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,51 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E13.md" download="IRQ_Serie_6_Ej_13.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 49 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E13" target="guia-irq"><span class="serie-ejercicios__num">Ej. 13</span><span class="serie-ejercicios__titulo">Conversión en un reactor de lecho empacado con la reacción limitada por la transferencia de masa externa (descomposición de hidracina, correlación de Thoenes–Kramers)</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+            <li class="serie-ejercicios__item">
+              <details class="serie-ejercicios__descarga" name="descarga-ejercicio">
+                <summary aria-label="Descargar el ejercicio 14 de la Serie 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg><span class="serie-ejercicios__descarga-texto">Descargar</span><svg class="serie-ejercicios__descarga-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                <ul class="serie-ejercicios__formatos">
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E14.pdf" download="IRQ_Serie_6_Ej_14.pdf"><span class="serie-ejercicios__formato-titulo">Descargar PDF</span><span class="serie-ejercicios__formato-detalle">Versión completa, lista para imprimir · 0,62 MB</span></a></li>
+                  <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas/S06-E14.md" download="IRQ_Serie_6_Ej_14.md"><span class="serie-ejercicios__formato-titulo">Óptimo para IA</span><span class="serie-ejercicios__formato-detalle">Markdown con todo el ejercicio y las ecuaciones en LaTeX · 51 KB</span></a></li>
+                </ul>
+              </details>
+              <a class="serie-ejercicios__link" href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#S06-E14" target="guia-irq"><span class="serie-ejercicios__num">Ej. 14</span><span class="serie-ejercicios__titulo">Módulo de Thiele y factor de efectividad de gránulos esféricos a partir de velocidades medidas con dos tamaños, y radio máximo para eliminar la resistencia a la difusión interna</span><span class="sr-only"> (se abre en otra pestaña)</span><span class="serie-ejercicios__flecha" aria-hidden="true">→</span></a>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         MATERIAL DE CONSULTA DE LA GUÍA + nota de uso
+         Accesos directos a las secciones comunes del documento
+         (anclas #temas, #nomenclatura y #formulario de la guía).
+         ════════════════════════════════════════════════════════ -->
+    <section class="series-consulta" aria-labelledby="series-consulta-title">
+      <h2 class="series-consulta__titulo" id="series-consulta-title">En la guía también encontrás</h2>
+      <ul class="series-consulta__lista">
+        <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#temas" target="guia-irq">Índice por tema<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#nomenclatura" target="guia-irq">Nomenclatura<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="../../../../assets/docs/series-resueltas/ingenieria-de-las-reacciones-quimicas.html#formulario" target="guia-irq">Formulario del curso<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+      </ul>
+      <p class="series-consulta__nota">
+        Material de apoyo para el estudio. Se recomienda plantear cada problema antes de leer su resolución. Ante cualquier diferencia de criterio, prevalece el de la cátedra.
+      </p>
+    </section>
+
+  </main>
+
+  <div data-loader="footer">
+    <noscript>
+      <footer class="footer-fallback" role="contentinfo">
+        <div class="footer-fallback__inner">
+          <p>© 2026 Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química · UTN FRRe</p>
+        </div>
+      </footer>
+    </noscript>
+  </div>
+
+  <div class="loader loader--overlay loader--msg-bottom" id="global-loader"
+       role="status" aria-live="polite" hidden>
+    <div class="loader__dots">
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+    </div>
+    <p class="loader__message">Cargando…</p>
+  </div>
+
+  <script src="../../../assets/js/series-descargas.js" defer></script>
+  <script src="../../../assets/js/loader.js" defer></script>
+  <script src="../../../assets/js/navbar.js" defer></script>
+  <script src="../../../assets/js/footer.js" defer></script>
+
+  <!-- DEV:COMPARADOR — quitar con `npm run comparador:quitar` -->
+  <link rel="stylesheet" href="../../../../assets/dev/comparador.css">
+  <script src="../../../../assets/dev/comparador.js" defer></script>
+  <!-- /DEV:COMPARADOR -->
+</body>
+</html>

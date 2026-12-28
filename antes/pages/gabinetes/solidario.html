@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- SEC:CSP — generado por scripts/build-csp.mjs · no editar a mano -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests">
+  <!-- /SEC:CSP -->
+
+  <title>Gabinete Solidario - AChETIQ</title>
+  <meta name="description" content="El Gabinete Solidario tiene como finalidad canalizar el compromiso social de la asociación, promoviendo entre los estudiantes una reflexión sobre el privilegio y la responsabilidad que conlleva la formación en Ingeniería Química.">
+
+  <link rel="canonical" href="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/gabinetes/solidario">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="../apple-touch-icon" href="../../../apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta name="theme-color" content="#1344A5">
+
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/fraunces-400-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+
+  <link rel="stylesheet" href="../../assets/css/main.bundle.css">
+
+  <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
+       config recién en DOMContentLoaded; precargarlos arranca esas descargas
+       junto con el HTML y el chrome aparece antes (crossorigin = mismo modo
+       de credenciales que fetch(..., credentials: 'same-origin')). Se suman
+       los JSON de datos que la página consume sobre el primer viewport. -->
+  <link rel="preload" href="../../partials/navbar.html" as="fetch" crossorigin>
+  <link rel="preload" href="../../data/navbar.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../data/gabinetes.json" as="fetch" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AChETIQ">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Gabinete Solidario - AChETIQ">
+  <meta property="og:description" content="El Gabinete Solidario tiene como finalidad canalizar el compromiso social de la asociación, promoviendo entre los estudiantes una reflexión sobre el privilegio y la responsabilidad que conlleva la formación en Ingeniería Química.">
+  <meta property="og:url" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/gabinetes/solidario">
+  <meta property="og:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gabinete Solidario - AChETIQ">
+  <meta name="twitter:description" content="El Gabinete Solidario tiene como finalidad canalizar el compromiso social de la asociación, promoviendo entre los estudiantes una reflexión sobre el privilegio y la responsabilidad que conlleva la formación en Ingeniería Química.">
+  <meta name="twitter:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+  <link rel="modulepreload" href="../../assets/js/loaders.js">
+  <link rel="modulepreload" href="../../assets/js/main.js">
+  <link rel="modulepreload" href="../../assets/js/gabinete-detalle.js">
+
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div data-loader="navbar">
+    <noscript>
+      <header class="navbar-fallback">
+        <div class="navbar-fallback__inner">
+          <a class="navbar-fallback__brand" href="../../">AChETIQ</a>
+        </div>
+      </header>
+    </noscript>
+  </div>
+
+  <main id="main-content" class="page gabinete-detalle" tabindex="-1">
+
+    <!-- ════════════════════════════════════════════════════════
+         [0] BREADCRUMBS — FASE_1 §7.1 (.breadcrumbs)
+         Inicio › Gabinetes › Solidario
+         ════════════════════════════════════════════════════════ -->
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol class="breadcrumbs__list">
+        <li><a href="../../">Inicio</a></li>
+        <li><a href="../gabinetes">Gabinetes</a></li>
+        <li aria-current="page">Solidario</li>
+      </ol>
+    </nav>
+
+    <!-- ════════════════════════════════════════════════════════
+         [1] PAGE-HEADER · nombre del gabinete
+         Fuente: data/gabinetes.json (id: "solidario").
+         ════════════════════════════════════════════════════════ -->
+    <header class="page-header">
+      <h1 class="page-header__title">Solidario</h1>
+      <p class="page-header__lead">
+        El Gabinete Solidario tiene como finalidad canalizar el compromiso social de la asociación, promoviendo entre los estudiantes una reflexión sobre el privilegio y la responsabilidad que conlleva la formación en Ingeniería Química.
+      </p>
+    </header>
+
+    <!-- ════════════════════════════════════════════════════════
+         [2] SOBRE EL GABINETE — campo `proposito`
+         Integra el dato histórico fundacional (la antigua sección
+         «Historia» se fundió aquí). Composición centrada de la página:
+         ver .gabinete-detalle en assets/css/gabinetes.css. Prosa vía
+         assets/js/gabinete-detalle.js sobre data/gabinetes.json.
+         ════════════════════════════════════════════════════════ -->
+    <section class="gabinete-section" aria-labelledby="descripcion-title">
+      <h2 class="gabinete-section__title" id="descripcion-title">Sobre el gabinete</h2>
+      <div class="gabinete-section__body" data-loader="gabinetes"
+           data-gabinete-id="solidario"
+           data-gabinete-field="proposito"></div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         [3] ACTIVIDADES REGULARES — campo `actividades`
+         ════════════════════════════════════════════════════════ -->
+    <section class="gabinete-section section-ruled" aria-labelledby="actividades-title">
+      <h2 class="gabinete-section__title" id="actividades-title">Actividades regulares</h2>
+      <div class="gabinete-section__body" data-loader="gabinetes"
+           data-gabinete-id="solidario"
+           data-gabinete-field="actividades"></div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         [5] CTA — SUMARSE AL GABINETE
+         Estructura .cta-final estándar (assets/css/cta.css). El
+         email es el canal directo del gabinete; se mantiene en
+         data/gabinetes.json (campo `email`) como fuente de verdad
+         editorial, y se replica aquí literal en el mailto: para
+         enlazado estático sin dependencia de JS.
+         ════════════════════════════════════════════════════════ -->
+    <section class="cta-final" aria-labelledby="cta-sumate-title">
+      <h2 class="cta-final__title" id="cta-sumate-title">¿Querés sumarte a este gabinete?</h2>
+      <p class="cta-final__lead">
+        La participación está abierta a todo socio activo de AChETIQ. Escribinos contándonos en qué te gustaría aportar.
+      </p>
+      <a class="cta-final__email" href="mailto:achetiq.resistencia+solidario@aneiqa.org">
+        <svg class="cta-final__email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m3.5 7.5 8.5 6 8.5-6"></path>
+        </svg>
+        <span class="cta-final__email-address">achetiq.resistencia+solidario@aneiqa.org</span>
+      </a>
+      <div class="cta-final__actions">
+        <a href="mailto:achetiq.resistencia+solidario@aneiqa.org" class="btn btn-primary">Escribinos</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-loader="footer">
+    <noscript>
+      <footer class="footer-fallback" role="contentinfo">
+        <div class="footer-fallback__inner">
+          <p>© 2026 Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química · UTN FRRe</p>
+        </div>
+      </footer>
+    </noscript>
+  </div>
+
+  <div class="loader loader--overlay loader--msg-bottom" id="global-loader"
+       role="status" aria-live="polite" hidden>
+    <div class="loader__dots">
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+    </div>
+    <p class="loader__message">Cargando…</p>
+  </div>
+
+  <script src="../../assets/js/loader.js" defer></script>
+  <script src="../../assets/js/navbar.js" defer></script>
+  <script src="../../assets/js/footer.js" defer></script>
+  <script type="module" src="../../assets/js/gabinete-detalle.js"></script>
+  <script type="module" src="../../assets/js/main.js"></script>
+
+  <!-- DEV:COMPARADOR — quitar con `npm run comparador:quitar` -->
+  <link rel="stylesheet" href="../../../assets/dev/comparador.css">
+  <script src="../../../assets/dev/comparador.js" defer></script>
+  <!-- /DEV:COMPARADOR -->
+</body>
+</html>
