@@ -98,6 +98,28 @@
   --rojo-700:  #9B171F;   /* oklch(0.445 0.165  25) */
   --ambar-600: #915900;   /* oklch(0.515 0.115  70) */
 
+  /* v4.0 «Cromatografía» (dic. 2026) — pigmentos que completan la
+     separación: viridian (verde de cromo hidratado) y ámbar (la línea
+     cálida del isotipo), más los escalones que le faltaban a mauveína.
+     Pares verificados AA en docs/REDISENO_CROMATOGRAFIA.md §Contraste. */
+  --mauveina-50: #FBF1FC;
+  --mauveina-300: #DDA3E6;
+  --mauveina-900: #4A1254;
+  --mauveina-950: #320A3A;
+  --viridian-50: #E9F7F1;
+  --viridian-100: #C8EDDD;
+  --viridian-300: #6FCBA8;
+  --viridian-600: #0C7A58;
+  --viridian-700: #0A6248;
+  --viridian-900: #073F2F;
+  --viridian-950: #052A20;
+  --ambar-50: #FEF5E4;
+  --ambar-100: #FCE5BC;
+  --ambar-300: #F6C25B;
+  --ambar-400: #F2AC2E;
+  --ambar-700: #7A4A00;
+  --ambar-900: #472A00;
+
 }
 
 /* Redeclaración autoritativa de primitivas en OKLCH.
@@ -132,6 +154,24 @@
     --verde-700: oklch(0.427 0.105 150);
     --rojo-700:  oklch(0.445 0.165 25);
     --ambar-600: oklch(0.515 0.115 70);
+
+    --mauveina-50: oklch(0.969 0.018 323);
+    --mauveina-300: oklch(0.792 0.112 322);
+    --mauveina-900: oklch(0.309 0.121 321);
+    --mauveina-950: oklch(0.241 0.094 320);
+    --viridian-50: oklch(0.964 0.017 169);
+    --viridian-100: oklch(0.915 0.044 167);
+    --viridian-300: oklch(0.775 0.103 167);
+    --viridian-600: oklch(0.515 0.105 165);
+    --viridian-700: oklch(0.442 0.088 166);
+    --viridian-900: oklch(0.329 0.062 168);
+    --viridian-950: oklch(0.256 0.045 171);
+    --ambar-50: oklch(0.973 0.024 83);
+    --ambar-100: oklch(0.930 0.059 82);
+    --ambar-300: oklch(0.841 0.133 82);
+    --ambar-400: oklch(0.792 0.153 77);
+    --ambar-700: oklch(0.454 0.100 68);
+    --ambar-900: oklch(0.314 0.068 70);
   }
 }
 
@@ -146,10 +186,10 @@
 
   /* ── Superficies ──────────────────────────────────────────── */
 
-  --color-surface:        var(--grafito-100);
+  --color-surface:        #FBFCFE;
   /* Fondo principal de página. Porcelana fría. */
 
-  --color-surface-raised: var(--grafito-50);
+  --color-surface-raised: #FFFFFF;
   /* Superficies elevadas: tarjetas, paneles, modales, dropdowns. */
 
   --color-surface-white:  #FFFFFF;
@@ -160,7 +200,7 @@
      --color-text-soft 9.0:1 — AAA · --color-text-faint 6.3:1 — AA con
      margen · --color-accent 8.7:1 — AAA. */
 
-  --color-surface-sunken: var(--grafito-150);
+  --color-surface-sunken: var(--cobalto-50);
   /* Papel frío HUNDIDO (E01): un peldaño por debajo de la porcelana
      base, para diferenciar zonas por tono —no por caja— en el ritmo
      editorial (planchas tonales a sangre dentro de la columna, sin
@@ -510,7 +550,7 @@
      font-display: swap — ver @font-face en main.css §1).
      ───────────────────────────────────────────────────────────── */
 
-  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+  --font-display: 'Archivo', 'Archivo Fallback', 'Arial Black', Arial, sans-serif;
   /* Voz editorial de la marca: H1, H2, valores KPI, wordmark.
      Serif Old Style de alto contraste y óptica de display
      (opsz fija a 72) — reemplaza a Instrument Serif (v2). Fuente
@@ -551,6 +591,7 @@
   --weight-regular:  400;
   --weight-medium:   500;
   --weight-semibold: 600;
+  --weight-display: 700;
 
 
   /* ─────────────────────────────────────────────────────────────
@@ -588,10 +629,10 @@
   --type-step-0h: clamp(1.0625rem, 1.038rem + 0.1087vw, 1.125rem);
   --type-step-1:  clamp(1.1875rem, 1.1386rem + 0.2174vw, 1.3125rem);
   --type-step-2:  clamp(1.375rem, 1.2772rem + 0.4348vw, 1.625rem);
-  --type-step-3:  clamp(1.75rem, 1.6277rem + 0.5435vw, 2.0625rem);
-  --type-step-4:  clamp(2.0625rem, 1.8668rem + 0.8696vw, 2.5625rem);
-  --type-step-5:  clamp(2.5rem, 2.2065rem + 1.3043vw, 3.25rem);
-  --type-step-6:  clamp(2.5rem, 1.8886rem + 2.7174vw, 4.0625rem);
+  --type-step-3: clamp(1.375rem, 1.2772rem + 0.4348vw, 1.6875rem);
+  --type-step-4: clamp(1.625rem, 1.4783rem + 0.6522vw, 2.125rem);
+  --type-step-5: clamp(1.9375rem, 1.5522rem + 1.7120vw, 3.125rem);
+  --type-step-6: clamp(1.75rem, 1.2609rem + 2.1739vw, 3.25rem);
   --type-step-7:  clamp(4.5rem, 3.3261rem + 5.2174vw, 7.5rem);
 
 
@@ -670,15 +711,15 @@
 
   /* ─── TIPOGRAFÍA — ESPACIADO DE LETRA ───────────────────── */
 
-  --tracking-tight:  -0.015em;
-  /* Titulares display — ajusta el set de Fraunces (opsz 72) en los
+  --tracking-tight: -0.012em;
+  /* Titulares display — ajusta el set de Archivo en los
      cuerpos grandes de la escala para un color tipográfico parejo. */
 
   --tracking-display: -0.021em;
   /* Cierre editorial para el display MÁS grande (titular del hero,
      pasos 5–6 de la escala): un punto más cerrado que --tracking-tight
      para un color denso de portada. Dentro del piso de -0.04em (las
-     letras no se tocan); reservado a cuerpos ≥ ~40px de Fraunces. */
+     letras no se tocan); reservado a cuerpos ≥ ~40px. */
 
   --tracking-normal:  0em;
   /* Cuerpo y UI. */
@@ -795,9 +836,9 @@
      ───────────────────────────────────────────────────────────── */
 
   --radius-sm:   4px;   /* Badges, chips, tags pequeños. */
-  --radius-md:   6px;   /* Botones, inputs, elementos UI. */
-  --radius-lg:  10px;   /* Tarjetas, paneles, modales. */
-  --radius-xl:  14px;   /* Contenedores grandes. */
+  --radius-md: 4px;   /* Botones, inputs, elementos UI. */
+  --radius-lg: 6px;   /* Tarjetas, paneles, modales. */
+  --radius-xl: 10px;   /* Contenedores grandes. */
   --radius-pill: 999px; /* Elementos tipo píldora. */
 
 
@@ -825,7 +866,7 @@
   /* Padding horizontal de página (fluido 20 → 64 px). */
   --page-padding-y: clamp(24px, 17.57px + 1.79vw, 44px);
   /* Padding vertical de página (fluido 24 → 44 px). */
-  --navbar-height:    56px;  /* Altura fija del navbar. */
+  --navbar-height: 56px;  /* Altura fija del navbar. */
   --grid-gap: clamp(12px, 9.43px + 0.71vw, 20px);
   /* Gap estándar de grids de tarjetas (fluido 12 → 20 px). */
   --section-gap: clamp(48px, 32.57px + 4.29vw, 96px);
@@ -1079,7 +1120,7 @@ body {
 h1 {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   color: var(--color-text);
@@ -1088,7 +1129,7 @@ h1 {
 h2 {
   font-family: var(--font-display);
   font-size: var(--text-h2);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: var(--leading-snug);
   color: var(--color-text);
 }
@@ -1183,31 +1224,36 @@ strong, b {
    ───────────────────────────────────────────────────────────── */
 
 .btn {
+  /* Cada variante sólo define estos cuatro colores. */
+  --btn-fondo: transparent;
+  --btn-frente: var(--cobalto-900);
+  --btn-tinta: var(--color-accent);
+  --btn-tinta-hover: #FFFFFF;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-body);
   font-size: var(--text-small);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.02em;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--btn-tinta);
+  background: linear-gradient(var(--btn-frente), var(--btn-frente)) left bottom / 100% 0 no-repeat var(--btn-fondo);
+  border: 1.5px solid transparent;
   border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-5);
+  padding: var(--space-3) var(--space-5);
   cursor: pointer;
-  transition: opacity var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-  border: none;
   text-decoration: none;
+  transition: background-size var(--dur-normal) var(--ease-out), color var(--transition-fast), transform var(--dur-instant) var(--ease-out);
 }
 
-/* Microinteracción del botón (P04). En reposo, plano. Hover:
-   elevación sutil de -1px (la mitad de --elevation-lift) para que
-   los botones queden subordinados a las tarjetas, que conservan el
-   lift completo. Active: COMPRESIÓN de pulsado de +1px (baja 1 px
-   bajo la línea base) — recorrido total hover→press de 2 px, dentro
-   del tope de diseño (≤2 px) y dirigido sólo por transform. El
-   bloque global de prefers-reduced-motion (main.css §2) ya
-   neutraliza el movimiento, así que no hace falta excepción aquí. */
-.btn:hover  { opacity: 0.92; transform: translateY(-1px); box-shadow: var(--shadow-xs); }
-.btn:active { opacity: 0.85; transform: translateY(1px); box-shadow: none; }
+/* Microinteracción del botón (rediseño dic. 2026): el tono hondo sube
+   desde la base como un frente de solvente en la placa. Al pulsar, el
+   botón se comprime apenas. prefers-reduced-motion: main.css §2 anula
+   la transición y queda sólo el cambio de color. */
+.btn:hover,
+.btn:focus-visible { background-size: 100% 100%; color: var(--btn-tinta-hover); }
+.btn:active { transform: scale(0.98); }
 
 /* Estado deshabilitado — misma convención que los controles de
    formulario (forms.css § Estados): --color-text-disabled semántico,
@@ -1219,9 +1265,7 @@ strong, b {
   color: var(--color-text-disabled);
   border-color: transparent;
   cursor: not-allowed;
-  opacity: 1;
   transform: none;
-  box-shadow: none;
 }
 
 /* Neutraliza hover/active: un botón deshabilitado nunca se eleva ni
@@ -1231,22 +1275,23 @@ strong, b {
 .btn:disabled:active,
 .btn[aria-disabled="true"]:hover,
 .btn[aria-disabled="true"]:active {
-  opacity: 1;
+  color: var(--color-text-disabled);
   transform: none;
-  box-shadow: none;
 }
 
 .btn-primary {
-  background: var(--color-cta);
-  color: var(--color-on-cta);
-  /* Contraste 6.0:1 — AA (la v1 operaba en ≈3.5:1). */
+  --btn-fondo: var(--color-cta);
+  --btn-frente: var(--mauveina-900);
+  --btn-tinta: #FFFFFF;
+  /* Contraste 6,7:1 en reposo y 13:1 al señalar. */
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--color-accent);
-  border: 1px solid var(--color-accent);
+  --btn-frente: var(--color-accent);
+  border-color: currentColor;
 }
+.btn-secondary:hover,
+.btn-secondary:focus-visible { border-color: var(--btn-frente); }
 
 
 /* ─────────────────────────────────────────────────────────────
@@ -1288,7 +1333,7 @@ strong, b {
 .kpi-value {
   font-family: var(--font-display);
   font-size: var(--text-kpi);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: 1;
 }
 

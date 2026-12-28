@@ -282,6 +282,35 @@
 
 
 /* ─────────────────────────────────────────────────────────────
+   HERO CONGELADO (dic. 2026)
+   ─────────────────────────────────────────────────────────────
+   Decisión de la asociación: el carrusel de la portada se conserva
+   tal como estaba. Las reglas .hero__* de arriba no se tocaron; este
+   bloque fija DENTRO del hero los valores que el rediseño cambió para
+   el resto del sitio (familia, peso, cuerpos, radio y botones), así
+   una modificación global futura tampoco lo altera.
+   ───────────────────────────────────────────────────────────── */
+.hero {
+  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+  --weight-display: 400;
+  --tracking-tight: -0.015em;
+  --type-step-3: clamp(1.75rem, 1.6277rem + 0.5435vw, 2.0625rem);
+  --text-display-xl: clamp(2.5rem, 1.8886rem + 2.7174vw, 4.0625rem);
+  --radius-md: 6px;
+}
+.hero__cta .btn {
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  line-height: inherit;
+  border: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.hero__cta .btn-primary { background: var(--color-cta); color: var(--color-on-cta); }
+.hero__cta .btn-secondary { background: transparent; color: var(--color-on-media); border: 1px solid var(--color-on-media); }
+.hero__cta .btn:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: var(--shadow-xs); }
+.hero__cta .btn:active { opacity: 0.85; transform: translateY(1px); box-shadow: none; }
+
+/* ─────────────────────────────────────────────────────────────
    2.2  PAGE HEADER — .page-header
    ─────────────────────────────────────────────────────────────
    Cabecera compacta de páginas interiores. 48 px arriba, 32 px
@@ -649,3 +678,13 @@
 .mission-vision > noscript {
   display: contents;
 }
+
+
+/* ═════════════════════════════════════════════════════════════
+   REDISEÑO «CROMATOGRAFÍA» (dic. 2026) — ritmo entre secciones
+   El blanco separa; el filete de borde a borde entre todas las
+   secciones se retira (era lo que daba aspecto de documento).
+   ═════════════════════════════════════════════════════════════ */
+.section-ruled { border-top: 0; padding-top: 0; }
+.section-title { margin-bottom: clamp(28px, 20px + 1.6vw, 48px); }
+.section-title__standfirst { line-height: 1.5; }

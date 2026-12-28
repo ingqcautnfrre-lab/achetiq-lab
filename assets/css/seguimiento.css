@@ -249,7 +249,7 @@
 .seg-kpi__value {
   font-family: var(--font-display);
   font-size: var(--text-kpi);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: 1;
   color: var(--color-text);
 }
