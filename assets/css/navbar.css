@@ -671,7 +671,7 @@
 .nav-link--ghost::after { height: 3px; border-radius: 0; bottom: 0; transform-origin: left; transition: transform var(--dur-normal) var(--ease-out); }
 .nav-link[aria-current]::after { transform: scaleX(1); }
 .nav-link[aria-current] { color: var(--color-accent); }
-.nav-link--primary { padding: var(--space-3) var(--space-5); background: linear-gradient(var(--cobalto-900), var(--cobalto-900)) left bottom / 100% 0 no-repeat var(--color-accent); transition: background-size var(--dur-normal) var(--ease-out), transform var(--dur-instant) var(--ease-out); }
+.nav-link--primary { padding: 10px var(--space-5); background: linear-gradient(var(--cobalto-900), var(--cobalto-900)) left bottom / 100% 0 no-repeat var(--color-accent); transition: background-size var(--dur-normal) var(--ease-out), transform var(--dur-instant) var(--ease-out); }
 .nav-link--primary:hover,
 .nav-link--primary:focus-visible { background-color: var(--color-accent); background-size: 100% 100%; border-color: transparent; }
 .navbar__submenu { min-width: 250px; border: 0; border-radius: var(--radius-lg); background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-border-soft), var(--shadow-lg); }
