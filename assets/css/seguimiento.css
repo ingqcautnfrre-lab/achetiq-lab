@@ -415,7 +415,7 @@
 /* ─── Controles dentro de la tabla ──────────────────────────── */
 
 .seg-table__select {
-  min-width: 12ch;
+  min-width: 14ch;
   padding: var(--space-1) var(--space-2);
   font-size: var(--text-small);
 }

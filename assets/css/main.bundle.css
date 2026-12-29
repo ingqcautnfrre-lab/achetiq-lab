@@ -3781,7 +3781,7 @@ padding-bottom: var(--space-3);
 .seg-table__group[data-nivel="V"]   .seg-table__row:nth-of-type(even) { background: var(--nivel-v-fondo-alt); }
 .seg-table__group[data-nivel="X"]   .seg-table__row:nth-of-type(even) { background: var(--nivel-x-fondo-alt); }
 .seg-table__select {
-min-width: 12ch;
+min-width: 14ch;
 padding: var(--space-1) var(--space-2);
 font-size: var(--text-small);
 }
