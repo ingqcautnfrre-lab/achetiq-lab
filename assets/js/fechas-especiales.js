@@ -244,6 +244,10 @@
     var anima = 'IntersectionObserver' in raiz && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (anima) s.classList.add('espera');
     ancla.insertAdjacentElement('afterend', s);
+    /* Recién elegida en el selector: se va directo a verla. */
+    try {
+      if (sessionStorage.getItem(CLAVE + '-ir')) { sessionStorage.removeItem(CLAVE + '-ir'); s.scrollIntoView({ block: 'center' }); }
+    } catch (_) { /* almacenamiento bloqueado */ }
     if (anima) {
       var m = document.createElement('script');
       m.src = BASE.resolve('assets/js/fechas-movimiento.js');
@@ -276,6 +280,7 @@
       var u = new URL(location.href);
       u.searchParams.set('fecha', lista.value);
       u.hash = '';
+      try { sessionStorage.setItem(CLAVE + '-ir', '1'); } catch (_) { /* sin almacenamiento, no se desplaza */ }
       location.assign(u.href);
     });
     caja.appendChild(rotulo);
