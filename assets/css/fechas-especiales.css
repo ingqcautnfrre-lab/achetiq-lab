@@ -71,6 +71,8 @@ body:has(> .hero) .fecha-cenefa {
     width: 44%;
     height: 96px;
     background: var(--f-cenefa) right top / 480px 96px repeat-x;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4rem);
+    mask-image: linear-gradient(90deg, transparent, #000 4rem);
   }
   body:not(:has(> .hero)):has(.portada) .fecha-cenefa::before {
     content: "";
