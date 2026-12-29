@@ -129,6 +129,10 @@ Publicación del 2026-12-28 (`--solo-diseno`): los mismos 27 ejercicios, con el 
 los valores comprobados uno por uno contra la publicación anterior; diseño nuevo, solo modo claro. **Pendiente** (decisión del usuario, 2026-12-28): los
 PDF conservan el diseño anterior y se rehacen (§2.1) cuando se retomen las guías de esta materia, en este sitio y en el oficial.
 
+Contenido publicado el 2026-12-29: la compilación del 2026-11-29, con correcciones en los 27 ejercicios (S05-E02, rehecho, cambia
+resultados; S06-E07 a S06-E09 suman la versión resumida). La guía y los archivos Markdown corresponden a ella; los PDF, todavía a la
+del 2026-11-15, y quedan pendientes como se indica arriba.
+
 Compilación publicada el 2026-11-15: los mismos 27 ejercicios, 37 035 790 bytes, motor KaTeX, con la plantilla
 del motor que agrega el menú «Descargar» de cada ejercicio con dos opciones —«Descargar PDF» (la versión a la
 vista, por la impresión del navegador) y «Óptimo para IA» (Markdown con LaTeX y las tablas de valores de cada
