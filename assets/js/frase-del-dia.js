@@ -37,7 +37,7 @@
     return n;
   }
 
-  /* Ícono propio: matraz con una flecha que gira. */
+  /* Ícono propio: flecha que gira. */
   function icono() {
     var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
     s.setAttribute('viewBox', '0 0 24 24');
@@ -110,7 +110,7 @@
     vistas[i] = 1;
     titulo.textContent = i === delDia ? 'Frase del ' + Number(hoy.slice(8)) + ' de ' + MESES[Number(hoy.slice(5, 7)) - 1] : 'Otra frase';
     texto.textContent = '«' + f.texto.replace(/\.$/, '') + '»';
-    texto.classList.toggle('es-larga', f.texto.length > 120);
+    texto.classList.toggle('es-larga', f.texto.length > 90);
     autor.textContent = a.nombre;
     rol.textContent = a.rol;
     fuente.textContent = (f.atribuida ? 'Atribuida. ' : '') + f.fuente;

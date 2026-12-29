@@ -1,16 +1,17 @@
 /* ============================================================
    AChETIQ — Frase del día (frase-del-dia.css)
    Hoja de página: sólo la enlaza Series Resueltas.
-   Retrato y frase pesan lo mismo; entre ambos, una bureta que
+   Retrato, frase y botón en una franja baja; una bureta
    marca el avance del año. El alto se reserva antes de cargar.
    ============================================================ */
-.frase { min-height: 24rem; margin-block-end: var(--space-10); }
+.frase { min-height: 18rem; margin-block-end: var(--space-8); }
 .frase__ficha {
   position: relative;
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  min-height: inherit;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
   align-content: start;
+  column-gap: var(--space-3);
+  min-height: inherit;
   overflow: hidden;
   background: var(--mauveina-50);
   border-radius: var(--radius-lg);
@@ -19,7 +20,6 @@
   position: relative;
   grid-area: 1 / 1;
   aspect-ratio: 4 / 5;
-  align-self: start;
   overflow: hidden;
   background: var(--mauveina-700);
   border-end-end-radius: var(--radius-md);
@@ -30,7 +30,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font: 800 3rem/1 var(--font-display);
+  font: 800 1.75rem/1 var(--font-display);
   letter-spacing: var(--tracking-display);
   color: var(--mauveina-100);
 }
@@ -39,33 +39,35 @@
 .frase__titulo {
   grid-area: 1 / 2;
   align-self: start;
-  padding: var(--space-3) var(--space-4) 0;
-  font: var(--weight-semibold) var(--text-body)/var(--leading-snug) var(--font-body);
+  padding-top: 1.375rem;
+  font: var(--weight-semibold) var(--text-small)/var(--leading-snug) var(--font-body);
   letter-spacing: 0;
   color: var(--mauveina-700);
 }
-.frase__cita, .frase__credito { grid-column: 1 / -1; padding-inline: var(--space-5); }
-.frase__cita { margin: 0; padding-block: var(--space-5) var(--space-4); border: 0; background: none; font-style: normal; }
+.frase__cita, .frase__credito { grid-column: 1 / -1; padding-inline: var(--space-4); }
+.frase__cita { margin: 0; padding-block: var(--space-3) 0; border: 0; background: none; font-style: normal; }
 .frase__texto {
-  max-width: 28ch;
-  font: 650 clamp(1.375rem, 0.95rem + 1.75vw, 2.5rem)/1.18 var(--font-display);
-  letter-spacing: -0.012em;
+  max-width: 44ch;
+  font: 650 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.24 var(--font-display);
+  letter-spacing: -0.01em;
   color: var(--mauveina-950);
   text-wrap: balance;
 }
-.frase__texto.es-larga { max-width: 40ch; font-size: clamp(1.1875rem, 0.95rem + 1.05vw, 1.75rem); line-height: 1.32; text-wrap: pretty; }
-.frase__pie { display: grid; gap: 2px; margin-top: var(--space-4); }
-.frase__autor { font: var(--weight-semibold) var(--text-body)/var(--leading-snug) var(--font-body); color: var(--color-text); }
-.frase__rol, .frase__fuente { font-size: var(--text-small); line-height: var(--leading-normal); color: var(--color-text-soft); }
-/* En el teléfono el botón va junto al retrato: no se corre cuando
-   la frase siguiente es más larga o más corta. */
-.frase__acciones { grid-area: 1 / 2; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); padding: 3.75rem var(--space-4) 0; }
+.frase__texto.es-larga { max-width: 62ch; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); line-height: 1.34; text-wrap: pretty; }
+/* Autor, cargo y obra en una misma línea, si entran. */
+.frase__pie { margin-top: var(--space-2); font-size: var(--text-small); line-height: var(--leading-normal); color: var(--color-text-soft); }
+.frase__autor { font-weight: var(--weight-semibold); font-style: normal; color: var(--color-text); }
+.frase__rol::before, .frase__fuente::before { content: " \00B7  "; }
+/* El botón va siempre arriba a la derecha: no se corre cuando la
+   frase siguiente es más larga o más corta. */
+.frase__acciones { grid-area: 1 / 3; align-self: start; display: grid; justify-items: end; padding: var(--space-3) var(--space-3) 0 0; }
 .frase__boton, .frase__volver { min-height: 44px; font: var(--weight-semibold) var(--text-small)/1 var(--font-body); color: var(--mauveina-700); background: none; cursor: pointer; }
 .frase__boton {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0 var(--space-4) 0 var(--space-3);
+  padding: 0 var(--space-3) 0 0.625rem;
+  white-space: nowrap;
   border: 1.5px solid var(--mauveina-700);
   border-radius: var(--radius-md);
   /* El frente de solvente de los botones del sitio, en mauveína. */
@@ -77,35 +79,44 @@
 .frase__volver[hidden] { display: none; }
 .frase__icono { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-slow) var(--ease-out); }
 .es-girado .frase__icono { transform: rotate(360deg); }
-.frase__credito { min-height: 1.5em; padding-block: var(--space-3) var(--space-4); font-size: var(--text-caption); color: var(--color-text-soft); }
+.frase__credito { padding-block: var(--space-2) var(--space-3); font-size: var(--text-caption); line-height: var(--leading-snug); color: var(--color-text-soft); }
+.frase__credito:empty { padding-bottom: var(--space-1); }
 
 @media (min-width: 768px) {
-  .frase { min-height: 23rem; margin-block-end: var(--space-12); }
-  .frase__ficha { grid-template-columns: minmax(15rem, 18.4rem) 44px minmax(0, 1fr); align-content: stretch; }
-  .frase__retrato { height: 100%; aspect-ratio: auto; border-radius: 0; }
-  .frase__retrato img { position: absolute; inset: 0; }
-  .frase__iniciales { font-size: 6rem; }
+  .frase { min-height: 12rem; margin-block-end: var(--space-10); }
+  .frase__ficha { grid-template-columns: 9.2rem 12px minmax(0, 1fr); column-gap: 0; align-content: stretch; }
+  .frase__retrato { aspect-ratio: auto; border-radius: 0; }
+  .frase__retrato img { position: absolute; inset: 0; object-position: 50% 22%; }
+  .frase__iniciales { font-size: 3.25rem; }
   .frase__bureta {
     --avance: 0;
     display: block;
     position: relative;
-    margin-block: var(--space-6);
-    margin-inline-start: 18px;
-    width: 14px;
+    margin-block: var(--space-4);
+    margin-inline-start: var(--space-3);
+    width: 10px;
     border: 1.5px solid var(--mauveina-300);
-    border-radius: 7px;
+    border-radius: 5px;
     overflow: hidden;
     background: #FFFFFF;
   }
   .frase__bureta::before { content: ""; position: absolute; inset: 0; background: var(--mauveina-500); transform: scaleY(var(--avance)); transform-origin: bottom; }
   /* Doce divisiones: los meses. */
-  .frase__bureta::after { content: ""; position: absolute; inset: 0 5px 0 0; background: repeating-linear-gradient(to top, transparent 0 calc(100% / 12 - 1.5px), var(--mauveina-950) calc(100% / 12 - 1.5px) calc(100% / 12)); opacity: 0.55; }
-  .frase__cuerpo { display: flex; flex-direction: column; padding: var(--space-8) var(--space-8) var(--space-5) var(--space-6); }
-  .frase__titulo, .frase__cita, .frase__acciones, .frase__credito { padding-inline: 0; }
-  .frase__titulo { padding-block: 0; }
-  .frase__cita { padding-block: var(--space-4) var(--space-6); }
-  .frase__acciones { align-self: stretch; margin-top: auto; padding-block: 0; }
-  .frase__credito { padding-block: var(--space-4) 0; }
+  .frase__bureta::after { content: ""; position: absolute; inset: 0 3px 0 0; background: repeating-linear-gradient(to top, transparent 0 calc(100% / 12 - 1.5px), var(--mauveina-950) calc(100% / 12 - 1.5px) calc(100% / 12)); opacity: 0.5; }
+  .frase__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
+    column-gap: var(--space-8);
+    padding: var(--space-4) var(--space-5) var(--space-3) var(--space-8);
+  }
+  .frase__titulo { grid-area: 1 / 1; padding: 0; }
+  .frase__cita { grid-area: 2 / 1; align-self: center; padding: var(--space-2) 0; }
+  .frase__credito, .frase__credito:empty { grid-area: 3 / 1; padding: 0; }
+  .frase__acciones { grid-area: 1 / 2 / 4 / 3; align-self: center; justify-items: center; padding: 0; }
+  .frase__boton { padding: 0 var(--space-4) 0 var(--space-3); }
+  /* Reserva el lugar de «Volver» para que el botón no se mueva. */
+  .frase__volver[hidden] { display: block; visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
