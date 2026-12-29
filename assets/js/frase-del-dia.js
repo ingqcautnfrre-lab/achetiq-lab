@@ -113,7 +113,8 @@
     texto.classList.toggle('es-larga', f.texto.length > 90);
     autor.textContent = a.nombre;
     rol.textContent = a.rol;
-    fuente.textContent = (f.atribuida ? 'Atribuida. ' : '') + f.fuente;
+    /* Las del libro de Fogler no muestran su procedencia: queda en los datos. */
+    fuente.textContent = [f.atribuida ? 'Atribuida' : '', f.fogler ? '' : f.fuente].filter(Boolean).join('. ');
     credito.textContent = img ? 'Retrato: ' + a.credito : '';
     retrato.textContent = '';
     retrato.appendChild(img || el('span', 'frase__iniciales', iniciales(a.nombre)));
