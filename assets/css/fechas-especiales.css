@@ -333,7 +333,7 @@ body:has(> .hero) .fecha-cenefa {
 @keyframes fecha-reestalla { 0% { transform: none; opacity: 1; } 22% { transform: scale(1.04); opacity: 0; } 23% { transform: scale(0.12); opacity: 0; } 36% { opacity: 1; } 100% { transform: none; opacity: 1; } }
 
 /* ── 6. SELECTOR PARA PROBAR FECHAS ────────────────────────────
-   Siempre a la vista en los sitios de prueba; en el oficial, sólo
+   Siempre a la vista en el repositorio de prueba; en el oficial, sólo
    con ?fecha=… Comparte la línea del botón redondo del logo, que
    está a la izquierda, y nunca llega a taparlo. */
 .fecha-vista {

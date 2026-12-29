@@ -36,10 +36,12 @@ Agregar a cualquier dirección del sitio:
 
 La vista previa se conserva al navegar, sólo en esa pestaña.
 
-En las direcciones de prueba (la lista `SITIOS_DE_PRUEBA` de `fechas-especiales.js`)
-hay un selector siempre a la vista, abajo a la derecha, con todas las fechas, «Hoy» y
-«Sin adornos». En el sitio oficial, o en cualquier dirección que no esté en esa lista,
-un visitante no lo ve.
+En el repositorio de prueba hay un selector siempre a la vista, abajo a la derecha, con
+todas las fechas, «Hoy» y «Sin adornos». Cambia el adorno en el lugar, sin recargar, y
+funciona también al abrir la página desde un archivo. Lo gobierna `SELECTOR_DE_PRUEBA`, en
+`fechas-especiales.js`: **en el repositorio oficial va en `false`**. Como segundo resguardo,
+en `achetiq.github.io`, y en toda página cuya dirección canónica sea ésa, un visitante no lo
+ve aunque quede en `true`.
 
 ## Agregar una celebración
 

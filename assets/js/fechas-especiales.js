@@ -20,8 +20,8 @@
      ?fecha=ninguna        el sitio sin adornos
      ?fecha=hoy            volver a la fecha real
    La vista previa se conserva al navegar, sólo en esa pestaña.
-   En las direcciones de prueba (SITIOS_DE_PRUEBA) hay además un
-   selector siempre a la vista; en el sitio oficial, nunca solo.
+   En el sitio de prueba hay además un selector siempre a la vista:
+   lo gobierna SELECTOR_DE_PRUEBA, unas líneas más abajo.
 
    La hora es siempre la de Argentina. Fuera de las fechas el
    script no descarga nada más. Sin dependencias.
@@ -68,13 +68,26 @@
      en la Guerra de Malvinas (2/4). */
   var SIN_ADORNOS = ['03-24', '04-02'];
 
-  /* Únicos lugares donde el selector de fechas aparece por su cuenta.
-     Cualquier otra dirección cuenta como sitio oficial. */
-  var SITIOS_DE_PRUEBA = [
-    'ingqcautnfrre-lab.github.io', 'raw.githack.com', 'rawcdn.githack.com', 'localhost', '127.0.0.1'
-  ];
+  /* ┌─ SELECTOR DE FECHAS SIEMPRE A LA VISTA ───────────────────┐
+     │ true   repositorio de prueba: se ve en cualquier dirección, │
+     │        también al abrir la página desde un archivo.         │
+     │ false  repositorio oficial.                                 │
+     │ Segundo resguardo: en el dominio oficial, y en toda página  │
+     │ cuya dirección canónica sea la oficial, no aparece solo     │
+     │ aunque quede en true.                                       │
+     └─────────────────────────────────────────────────────────────┘ */
+  var SELECTOR_DE_PRUEBA = true;
+  var DOMINIO_OFICIAL = 'achetiq.github.io';
 
-  function esDePrueba(sitio) { return SITIOS_DE_PRUEBA.indexOf(String(sitio || '').toLowerCase()) !== -1; }
+  function esOficial(sitio, canonica) {
+    var dominios = [String(sitio || '')];
+    var m = /^https?:\/\/([^\/:?#]+)/i.exec(canonica || '');
+    if (m) dominios.push(m[1]);
+    return dominios.some(function (d) {
+      d = d.toLowerCase().replace(/\.$/, '');
+      return d === DOMINIO_OFICIAL || d.slice(-DOMINIO_OFICIAL.length - 1) === '.' + DOMINIO_OFICIAL;
+    });
+  }
 
   var FUNDACION = 2009;
   var DIA = 86400000;
@@ -147,7 +160,7 @@
   var api = {
     FECHAS: FECHAS, SIN_ADORNOS: SIN_ADORNOS, hoyEnArgentina: hoyEnArgentina, pascua: pascua,
     limite: limite, celebracionDe: celebracionDe, proxima: proxima, completar: completar,
-    SITIOS_DE_PRUEBA: SITIOS_DE_PRUEBA, esDePrueba: esDePrueba
+    SELECTOR_DE_PRUEBA: SELECTOR_DE_PRUEBA, esOficial: esOficial
   };
   raiz.AChETIQFechas = api;
   if (typeof document === 'undefined') return;   /* pruebas en Node */
@@ -156,26 +169,39 @@
   /* ─── Qué día es, o cuál se está previsualizando ─────────── */
 
   var CLAVE = 'achetiq-vista-fecha';
-  var real = hoyEnArgentina(), fecha = real, enVista = false, ninguna = false;
-  var prueba = esDePrueba(location.hostname);
+  var canonica = document.querySelector('link[rel="canonical"]');
+  var prueba = SELECTOR_DE_PRUEBA && !esOficial(location.hostname, canonica && canonica.getAttribute('href'));
+  var real = hoyEnArgentina(), fecha, enVista, celebracion, anio;
+
+  /* `pedido`: el id de una celebración, un día, «ninguna», o nada
+     para la fecha real. */
+  function situar(pedido) {
+    var ninguna = pedido === 'ninguna';
+    fecha = real; enVista = ninguna;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(pedido || '') && !isNaN(Date.parse(pedido))) { fecha = pedido; enVista = true; }
+    FECHAS.forEach(function (c) { if (c.id === pedido) { fecha = proxima(c, real); enVista = true; } });
+    celebracion = ninguna ? null : celebracionDe(fecha);
+    anio = Number(fecha.slice(0, 4));
+    api.hoy = fecha;
+    api.enVista = enVista;
+  }
+
+  /* La vista previa vive en la pestaña; con el almacenamiento
+     bloqueado, vale sólo la dirección. */
+  function recordar(pedido) {
+    try {
+      if (pedido === 'hoy') sessionStorage.removeItem(CLAVE); else sessionStorage.setItem(CLAVE, pedido);
+    } catch (_) { /* almacenamiento bloqueado */ }
+  }
 
   (function leerVista() {
     var pedido = null;
-    try {
-      pedido = new URLSearchParams(location.search).get('fecha');
-      if (pedido === 'hoy') { sessionStorage.removeItem(CLAVE); return; }
-      if (pedido) sessionStorage.setItem(CLAVE, pedido); else pedido = sessionStorage.getItem(CLAVE);
-    } catch (_) { /* almacenamiento bloqueado: vale sólo la dirección */ }
-    if (!pedido) return;
-    if (pedido === 'ninguna') { ninguna = enVista = true; return; }
-    if (/^\d{4}-\d{2}-\d{2}$/.test(pedido) && !isNaN(Date.parse(pedido))) { fecha = pedido; enVista = true; return; }
-    FECHAS.forEach(function (c) { if (c.id === pedido) { fecha = proxima(c, real); enVista = true; } });
+    try { pedido = new URLSearchParams(location.search).get('fecha'); } catch (_) { /* sin parámetros */ }
+    if (pedido) recordar(pedido);
+    else { try { pedido = sessionStorage.getItem(CLAVE); } catch (_) { /* almacenamiento bloqueado */ } }
+    situar(pedido);
   })();
 
-  var celebracion = ninguna ? null : celebracionDe(fecha);
-  var anio = Number(fecha.slice(0, 4));
-  api.hoy = fecha;
-  api.enVista = enVista;
   if (!celebracion && !enVista && !prueba) return;
 
   var BASE = raiz.AChETIQBase || { resolve: function (p) { return '/' + p; } };
@@ -201,7 +227,8 @@
      hoja de estilos: la política de seguridad no admite estilos
      embebidos. Es un archivo propio del sitio. */
   function escena(marco) {
-    fetch(BASE.resolve('assets/img/fechas/' + celebracion.id + '-escena.svg'), { credentials: 'same-origin' })
+    var archivo = BASE.resolve('assets/img/fechas/' + celebracion.id + '-escena.svg');
+    Promise.resolve().then(function () { return fetch(archivo, { credentials: 'same-origin' }); })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function (t) {
         var s = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement;
@@ -209,7 +236,16 @@
         s.setAttribute('focusable', 'false');
         marco.appendChild(document.importNode(s, true));
       })
-      .catch(function (e) { console.warn('[AChETIQ fechas]', e.message); marco.remove(); });
+      .catch(function (e) {
+        /* Página abierta desde un archivo, o lectura bloqueada: el mismo
+           dibujo como imagen, quieto. */
+        console.warn('[AChETIQ fechas]', e.message);
+        var i = el('img', 'escena');
+        i.alt = '';
+        i.onerror = function () { marco.remove(); };
+        i.src = archivo;
+        marco.appendChild(i);
+      });
   }
 
   function saludo() {
@@ -244,10 +280,6 @@
     var anima = 'IntersectionObserver' in raiz && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (anima) s.classList.add('espera');
     ancla.insertAdjacentElement('afterend', s);
-    /* Recién elegida en el selector: se va directo a verla. */
-    try {
-      if (sessionStorage.getItem(CLAVE + '-ir')) { sessionStorage.removeItem(CLAVE + '-ir'); s.scrollIntoView({ block: 'center' }); }
-    } catch (_) { /* almacenamiento bloqueado */ }
     if (anima) {
       var m = document.createElement('script');
       m.src = BASE.resolve('assets/js/fechas-movimiento.js');
@@ -276,21 +308,37 @@
     FECHAS.forEach(function (c) { opcion(c.id, c.nombre); });
     opcion('ninguna', 'Sin adornos');
     lista.value = !enVista ? 'hoy' : celebracion ? celebracion.id : 'ninguna';
-    lista.addEventListener('change', function () {
-      var u = new URL(location.href);
-      u.searchParams.set('fecha', lista.value);
-      u.hash = '';
-      try { sessionStorage.setItem(CLAVE + '-ir', '1'); } catch (_) { /* sin almacenamiento, no se desplaza */ }
-      location.assign(u.href);
-    });
+    lista.addEventListener('change', function () { cambiar(lista.value); });
     caja.appendChild(rotulo);
     caja.appendChild(lista);
     document.body.appendChild(caja);
   }
 
+  function vestir() {
+    if (!celebracion) { html.removeAttribute('data-fecha'); return; }
+    html.setAttribute('data-fecha', celebracion.id);
+    guirnalda();
+    saludo();
+  }
+
+  /* Cambia en el lugar, sin recargar: así funciona también donde la
+     dirección no se puede tocar. */
+  function cambiar(pedido) {
+    [].forEach.call(document.querySelectorAll('.fecha-cenefa, .fecha-saludo'), function (n) { n.remove(); });
+    recordar(pedido);
+    situar(pedido === 'hoy' ? null : pedido);
+    vestir();
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('fecha', pedido);
+      history.replaceState(history.state, '', u.href);
+    } catch (_) { /* dirección bloqueada: el cambio ya está hecho */ }
+    var s = document.querySelector('.fecha-saludo');
+    if (s) s.scrollIntoView({ block: 'center' });
+  }
+
   function montar() {
-    if (celebracion) html.setAttribute('data-fecha', celebracion.id);
-    if (celebracion) { guirnalda(); saludo(); }
+    vestir();
     if (enVista || prueba) panel();
   }
 
@@ -299,5 +347,6 @@
   hoja.rel = 'stylesheet';
   hoja.href = BASE.resolve('assets/css/fechas-especiales.css');
   hoja.onload = montar;
+  hoja.onerror = function () { if (enVista || prueba) panel(); };
   document.head.appendChild(hoja);
 })(typeof window !== 'undefined' ? window : globalThis);
