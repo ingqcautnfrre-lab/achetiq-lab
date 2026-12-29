@@ -475,7 +475,7 @@ function pascuasEscena() {
   /* sol naciente */
   s += circ(322, 210, 470, "url(#ps-sol)", ' class="aura"');
   let rayos = ""; for (let i = 0; i < 24; i++) { const a = -Math.PI * (i + 0.5) / 24, A = 262 + (i % 2) * 14, B = A + 46 + (i % 3) * 30; rayos += `M${n(322 + A * Math.cos(a))} ${n(238 + A * Math.sin(a))}L${n(322 + B * Math.cos(a))} ${n(238 + B * Math.sin(a))}`; }
-  s += linea(rayos, "#FFE9BE", 3, ' stroke-opacity=".55"') + circ(322, 238, 236, "#FFE7B0") + circ(322, 238, 214, "#FFF3D2");
+  s += linea(rayos, "#FFE9BE", 3, ' stroke-opacity=".55" class="aura"') + circ(322, 238, 236, "#FFE7B0") + circ(322, 238, 214, "#FFF3D2");
   /* lomadas */
   s += forma("M-2000 330C-1500 300 -900 336 -640 322C-420 310 -250 282 -40 306C120 322 240 330 420 306C560 288 700 300 860 314C1400 340 2000 300 2640 320V470H-2000Z", "#B4577F");
   const q = azar(8), lej = ["", "", ""]; for (let x = -725; x < 720; x += 5 + q() * 9) { if (Math.sin(x / 47) + Math.sin(x / 19) < -0.5) continue; lej[Math.floor(q() * 3)] += punto(x, 326 + 9 * Math.sin(x / 130) - q() * 9); }

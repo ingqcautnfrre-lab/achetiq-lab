@@ -3,6 +3,19 @@
 Todo se decide en la tabla `FECHAS`, al comienzo de `assets/js/fechas-especiales.js`.
 Fuera de esas fechas, el sitio no descarga ni muestra nada adicional.
 
+## Fechas actuales
+
+| Celebración | `id` | Días | Escena del Inicio |
+| --- | --- | --- | --- |
+| Año Nuevo | `anio-nuevo` | 1 al 10 de enero | Fuegos sobre el puente General Belgrano |
+| Pascuas | `pascuas` | Domingo de Ramos al lunes de Pascua | Huevo con guardas, palos borrachos en flor y un tapetí |
+| 25 de Mayo | `mayo` | 19 al 25 de mayo | El Cabildo de Buenos Aires bajo la lluvia |
+| 9 de Julio | `julio` | 3 al 9 de julio | La Casa Histórica de Tucumán, cañaveral y cerros |
+| Halloween | `halloween` | 24 al 31 de octubre | Calabazas caladas, luna llena y un ñacurutú |
+| Navidad | `navidad` | 8 al 31 de diciembre | Noche de verano a la orilla del Paraná |
+
+En las fechas patrias, la bandera va siempre entera, con sus proporciones (5 × 8) y el Sol de Mayo de 32 rayos; no se le superpone texto ni se la usa de fondo.
+
 ## Cambiar una fecha o un saludo
 
 1. Abrir `assets/js/fechas-especiales.js` y buscar `var FECHAS`.
