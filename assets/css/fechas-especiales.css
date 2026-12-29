@@ -163,6 +163,8 @@ body:has(> .hero) .fecha-cenefa {
   .fecha-saludo__texto { padding-bottom: var(--space-12); }
   /* El puente cruza todo el ancho: el texto termina por encima del tablero. */
   [data-fecha="anio-nuevo"] .fecha-saludo__texto { padding-bottom: 19%; }
+  /* Y en Navidad, por encima del horizonte. */
+  [data-fecha="navidad"] .fecha-saludo__texto { padding-bottom: 24%; }
 }
 
 /* ── 5. MOVIMIENTO ─────────────────────────────────────────── */
