@@ -1,9 +1,0 @@
-<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Marco de prueba</title>
-<style>body{margin:0;background:#777;display:flex;gap:10px;align-items:flex-start}div{flex:none;overflow:hidden;position:relative}iframe{border:0;background:#fff;transform-origin:0 0;position:absolute;left:0;top:0}</style>
-<body><script>
-const q=new URLSearchParams(location.search),w=+q.get('w')||412,h=+q.get('h')||900,z=+q.get('z')||1;
-setTimeout(()=>q.getAll('p').forEach(s=>{const[u,y,sel]=s.split('@');const f=document.createElement('iframe'),c=document.createElement('div');c.style.width=w*z+'px';c.style.height=h*z+'px';f.style.transform=`scale(${z})`;f.width=w;f.height=h;f.src=u;
-f.onload=()=>{const d=f.contentWindow;const st=f.contentDocument.createElement('link');
-const go=()=>{if(sel)f.contentDocument.querySelector(sel)?.click();const t=+y||0;let k=0;const it=setInterval(()=>{k+=h*.7;d.scrollTo({top:Math.min(k,t),behavior:'instant'});if(k>=t)clearInterval(it)},120)};setTimeout(go,900)};
-c.append(f);document.body.append(c)}),8000);
-</script>

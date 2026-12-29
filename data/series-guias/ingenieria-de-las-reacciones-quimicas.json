@@ -1,0 +1,250 @@
+{
+  "id": "ingenieria-de-las-reacciones-quimicas",
+  "nombre": "Ingeniería de las Reacciones Químicas",
+  "nivel": "IV",
+  "numero": 30,
+  "simbolo": "IRQ",
+  "pigmento": "mauveina",
+  "color": "#7c228a",
+  "fecha": "2026-11-29",
+  "bytes": 4076633,
+  "temas": true,
+  "nomenclatura": true,
+  "formulario": true,
+  "series": [
+    {
+      "numero": 4,
+      "titulo": "Reactores no isotérmicos",
+      "ejercicios": [
+        {
+          "id": "S04-E01",
+          "archivo": "S04-E01",
+          "numero": "1",
+          "titulo": "Conversión de equilibrio en función de la temperatura y temperatura adiabática de equilibrio de una reacción reversible exotérmica A ⇌ B en fase líquida",
+          "dificultad": "intermedia",
+          "huella": "5c3cf50fcdef8882"
+        },
+        {
+          "id": "S04-E02",
+          "archivo": "S04-E02",
+          "numero": "2",
+          "titulo": "Conversión de equilibrio de una reacción reversible exotérmica en fase acuosa en función de la temperatura y temperatura máxima de un reactor isotérmico",
+          "dificultad": "intermedia",
+          "huella": "cf8990d078a0ac83"
+        },
+        {
+          "id": "S04-E03",
+          "archivo": "S04-E03",
+          "numero": "3",
+          "titulo": "Expresión cinética de una reacción reversible de primer orden a partir de ensayos en reactor discontinuo a dos temperaturas y diagrama conversión–temperatura con curvas isocinéticas",
+          "dificultad": "avanzada",
+          "huella": "a39893898176e6d0"
+        },
+        {
+          "id": "S04-E04",
+          "archivo": "S04-E04",
+          "numero": "4",
+          "titulo": "Reactor de flujo pistón con progresión óptima de temperatura para una reacción reversible exotérmica con temperatura máxima, y calores intercambiados en la alimentación, el reactor y la corriente de salida",
+          "dificultad": "avanzada",
+          "huella": "ec92a3ba5980fb45"
+        },
+        {
+          "id": "S04-E05",
+          "archivo": "S04-E05",
+          "numero": "5",
+          "titulo": "Tanque agitado continuo no isotérmico para una reacción reversible exotérmica: volumen mínimo en el lugar de los máximos, temperatura de ingreso por la recta adiabática y calores de las corrientes de entrada y salida",
+          "dificultad": "avanzada",
+          "huella": "cd68aa8db9f89fd6"
+        },
+        {
+          "id": "S04-E06",
+          "archivo": "S04-E06",
+          "numero": "6",
+          "titulo": "Tres reactores adiabáticos en serie con dos enfriadores intermedios para una reacción reversible exotérmica: conversión alcanzable, caudal de refrigerante y área de los intercambiadores",
+          "dificultad": "avanzada",
+          "huella": "2a440754d5a61bd3"
+        },
+        {
+          "id": "S04-E07",
+          "archivo": "S04-E07",
+          "numero": "7",
+          "titulo": "Redimensionamiento de un CSTR isotérmico para una reacción reversible exotérmica de primer orden en fase gaseosa al aumentar la temperatura de operación",
+          "dificultad": "intermedia",
+          "huella": "9de33274c01abada"
+        },
+        {
+          "id": "S04-E08",
+          "archivo": "S04-E08",
+          "numero": "8",
+          "titulo": "CSTR adiabático en fase líquida para una reacción exotérmica de segundo orden con solvente: volumen para una conversión dada y estado estacionario para un volumen dado",
+          "dificultad": "intermedia",
+          "huella": "08643ac21d99a262"
+        },
+        {
+          "id": "S04-E09",
+          "archivo": "S04-E09",
+          "numero": "9",
+          "titulo": "Estado estacionario de un CSTR no isotérmico de volumen dado: hidrólisis de óxido de propileno en operación adiabática y con serpentín de enfriamiento frente a una temperatura máxima",
+          "dificultad": "avanzada",
+          "huella": "8c88231e6b2ab3a0"
+        },
+        {
+          "id": "S04-E10",
+          "archivo": "S04-E10",
+          "numero": "10",
+          "titulo": "Tiempo de reacción en un reactor discontinuo no isotérmico: hidrólisis de anhídrido acético en operación isotérmica, adiabática y con calefacción eléctrica por tramos",
+          "dificultad": "avanzada",
+          "huella": "b6a68864af1eaefa"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo": "Reactores reales",
+      "ejercicios": [
+        {
+          "id": "S05-E01",
+          "archivo": "S05-E01",
+          "numero": "1",
+          "titulo": "Distribución de tiempos de residencia a partir de una respuesta a pulso: función E(t), fracciones de edades, momentos y conversión de primer orden con fluido totalmente segregado",
+          "dificultad": "intermedia",
+          "huella": "d362f469b26ef1be"
+        },
+        {
+          "id": "S05-E02",
+          "archivo": "S05-E02",
+          "numero": "2",
+          "titulo": "Distribución de edades a partir de la respuesta a un impulso y conversión de primer orden en un reactor real, comparada con un PFR del mismo tamaño",
+          "dificultad": "intermedia",
+          "huella": "18a91ec5dbe40162"
+        },
+        {
+          "id": "S05-E03",
+          "archivo": "S05-E03",
+          "numero": "3",
+          "titulo": "Reactor real con DTR medida por pulso: cotas de conversión por segregación completa y mezclado máximo para una reacción de segundo orden y comparación con PFR y CSTR ideales",
+          "dificultad": "avanzada",
+          "huella": "833828b07c01ef0c"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo": "Cinética de las reacciones catalíticas heterogéneas. Reactores catalíticos",
+      "ejercicios": [
+        {
+          "id": "S06-E01-2024",
+          "archivo": "S06-E01",
+          "numero": "1",
+          "titulo": "Deducción de la ley de velocidad del cracking catalítico del cumeno a partir de velocidades iniciales: mecanismo, paso limitante y estimación de la constante cinética aparente k' y de la constante de adsorción del cumeno",
+          "dificultad": "intermedia",
+          "huella": "bd7fe65757bb53e0"
+        },
+        {
+          "id": "S06-E02-2024",
+          "archivo": "S06-E02",
+          "numero": "2",
+          "titulo": "Leyes de velocidad de la hidratación catalítica de isobuteno a alcohol terbutílico según el mecanismo y el paso limitante",
+          "dificultad": "avanzada",
+          "huella": "72745694cad86504"
+        },
+        {
+          "id": "S06-E03-2024",
+          "archivo": "S06-E03",
+          "numero": "3",
+          "titulo": "Mecanismo de Eley–Rideal y paso limitante congruentes con la ley de velocidad de la hidrogenación catalítica de etileno",
+          "dificultad": "intermedia",
+          "huella": "4c2e5378515e847a"
+        },
+        {
+          "id": "S06-E04-2024",
+          "archivo": "S06-E04",
+          "numero": "4",
+          "titulo": "Deducción de una ley de Eley–Rideal con inhibición por el producto a partir de datos de un reactor diferencial y relación de sitios ocupados en un PBR",
+          "dificultad": "avanzada",
+          "huella": "7109489f0b2a96ac"
+        },
+        {
+          "id": "S06-E05-2024",
+          "archivo": "S06-E05",
+          "numero": "5",
+          "titulo": "Isoterma de adsorción de N₂ y área superficial específica de un sólido por el método BET",
+          "dificultad": "intermedia",
+          "huella": "51a80ecb416b6ed9"
+        },
+        {
+          "id": "S06-E06-2024",
+          "archivo": "S06-E06",
+          "numero": "6",
+          "titulo": "Masa de catalizador de un reactor de lecho fijo isotérmico para la oxidación de NO con una ley de velocidad racional en presiones parciales",
+          "dificultad": "intermedia",
+          "huella": "c1e105ee0e183ae9"
+        },
+        {
+          "id": "S06-E07-2024",
+          "archivo": "S06-E07",
+          "numero": "7",
+          "titulo": "Dos reactores de lecho fijo iguales para una isomerización reversible de primer orden: conexión directa en serie frente a separación intermedia del producto",
+          "dificultad": "intermedia",
+          "huella": "a899e799c61ddad6"
+        },
+        {
+          "id": "S06-E08-2024",
+          "archivo": "S06-E08",
+          "numero": "8",
+          "titulo": "Caída de presión de un gas en un reactor de lecho fijo: ecuación de Ergun con densidad variable",
+          "dificultad": "intermedia",
+          "huella": "16723eb928967217"
+        },
+        {
+          "id": "S06-E09",
+          "archivo": "S06-E09",
+          "numero": "9",
+          "titulo": "Diseño de un reactor catalítico de lecho fijo isotérmico para la hidrodemetilación de tolueno con una ley de velocidad de adsorción–reacción inhibida por el producto",
+          "dificultad": "intermedia",
+          "huella": "a178bc452f394474"
+        },
+        {
+          "id": "S06-E10",
+          "archivo": "S06-E10",
+          "numero": "10",
+          "titulo": "Diseño de un reactor catalítico de lecho fluidizado, modelado como mezcla completa, para la hidrodemetilación de tolueno y comparación con el lecho fijo",
+          "dificultad": "intermedia",
+          "huella": "8a27bbc54ade59a9"
+        },
+        {
+          "id": "S06-E11",
+          "archivo": "S06-E11",
+          "numero": "11",
+          "titulo": "Transferencia de masa externa a un gránulo de catalizador aislado con reacción superficial instantánea (correlación de Frössling)",
+          "dificultad": "basica",
+          "huella": "646961ab4a0895c7"
+        },
+        {
+          "id": "S06-E12",
+          "archivo": "S06-E12",
+          "numero": "12",
+          "titulo": "Masa de catalizador de un lecho relleno con transferencia de masa externa y reacción superficial de primer orden, en operación isotérmica y adiabática",
+          "dificultad": "avanzada",
+          "huella": "afc6e75da4e4c11c"
+        },
+        {
+          "id": "S06-E13",
+          "archivo": "S06-E13",
+          "numero": "13",
+          "titulo": "Conversión en un reactor de lecho empacado con la reacción limitada por la transferencia de masa externa (descomposición de hidracina, correlación de Thoenes–Kramers)",
+          "dificultad": "avanzada",
+          "huella": "eba8b00e5eed111f"
+        },
+        {
+          "id": "S06-E14",
+          "archivo": "S06-E14",
+          "numero": "14",
+          "titulo": "Módulo de Thiele y factor de efectividad de gránulos esféricos a partir de velocidades medidas con dos tamaños, y radio máximo para eliminar la resistencia a la difusión interna",
+          "dificultad": "intermedia",
+          "huella": "80812c3f958ef0e8"
+        }
+      ]
+    }
+  ]
+}

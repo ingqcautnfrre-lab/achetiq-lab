@@ -6,15 +6,16 @@
 
    RESPONSABILIDADES
      - Precargar el plan académico desde data/plan_academico.json
-       (catálogo de 54 materias: niveles, cargas horarias y
-       correlatividades). Es dato de la herramienta, no del
+       (catálogo de 54 materias y una acreditación de horas
+       electivas: niveles, cargas horarias y correlatividades). Es dato de la herramienta, no del
        estudiante (spec §4).
      - Renderizar las tres pestañas (Seguimiento, Registro de
        Exámenes Finales, Nota al Estudiante) sin recargar la
        página ni perder estado (spec §3.1).
      - Permitir marcar estado y nota final por materia, registrar
-       intentos de examen, y calcular en tiempo real los nueve
-       KPIs (spec §6) y la disponibilidad por correlatividades
+       intentos de examen, y calcular en tiempo real los
+       indicadores (spec §6), la excepción al régimen de
+       correlativas (spec §6.12) y la disponibilidad por correlatividades
        (spec §7).
      - Persistir el estado del estudiante en localStorage bajo la
        clave achetiq:seguimiento:estado:v1 (spec §5.2), con
@@ -68,6 +69,19 @@ const DISP_PRESENTACION = {
   'No Disponible': { clase: 'no-disponible', icono: '✕', texto: 'No disponible' }
 };
 
+/* Acreditación de horas electivas (materia con `acreditacion` en el
+   plan). No se cursa ni se rinde: sólo admite dos situaciones, que se
+   guardan con los mismos valores canónicos de ESTADOS para no alterar
+   el esquema del respaldo (spec §4.3). */
+const ESTADOS_ACREDITACION = [
+  { valor: 'No Cursada', texto: 'Sin acreditar' },
+  { valor: 'Aprobada',   texto: 'Acreditada' }
+];
+const DISP_ACREDITACION = {
+  'Aprobada':   { clase: 'aprobada',   icono: '✓', texto: 'Acreditada' },
+  'Disponible': { clase: 'disponible', icono: '✓', texto: 'Por trámite' }
+};
+
 const MAX_INTENTOS = 6;
 const NOTA_APROBACION = 6;
 
@@ -107,6 +121,15 @@ function getRecord(numero) {
 
 function getEstado(numero) {
   return getRecord(numero).estado;
+}
+
+/* Horas que aporta una materia. En la acreditación el estudiante elige
+   cuántas le reconocieron, hasta el tope del plan; el resto de las
+   materias aporta siempre su carga horaria. */
+function horasDe(m) {
+  if (!m.acreditacion) return m.carga_horaria || 0;
+  const h = getRecord(m.numero).horas;
+  return isInt(h) && h >= 1 && h <= m.carga_horaria ? h : m.carga_horaria;
 }
 
 /* Aplica una mutación al registro de una materia y agenda guardado. */
@@ -187,18 +210,28 @@ function sanitizeEstado(obj) {
 
   const src = (obj.materias && typeof obj.materias === 'object') ? obj.materias : {};
   for (const key of Object.keys(src)) {
-    const rec = sanitizeRecord(src[key]);
+    const rec = sanitizeRecord(src[key], materiaByNumero.get(Number(key)));
     if (rec) out.materias[key] = rec;
   }
   return out;
 }
 
-function sanitizeRecord(r) {
+function sanitizeRecord(r, materia) {
   if (!r || typeof r !== 'object') return null;
   const rec = defaultRecord();
 
   rec.estado = ESTADOS.indexOf(r.estado) >= 0 ? r.estado : ESTADO_DEFAULT;
   rec.nota_final = isNotaValida(r.nota_final) ? r.nota_final : null;
+
+  /* Acreditación: sin nota ni finales; conserva las horas elegidas. */
+  if (materia && materia.acreditacion) {
+    if (rec.estado !== 'Aprobada') rec.estado = ESTADO_DEFAULT;
+    rec.nota_final = null;
+    if (isInt(r.horas) && r.horas >= 1 && r.horas <= materia.carga_horaria) {
+      rec.horas = r.horas;
+    }
+    return rec;
+  }
 
   if (Array.isArray(r.intentos)) {
     for (const it of r.intentos) {
@@ -227,6 +260,7 @@ function serializeEstado() {
       nota_final: rec.nota_final,
       intentos: rec.intentos.map((it) => ({ fecha: it.fecha, nota: it.nota }))
     };
+    if (isInt(rec.horas)) materias[key].horas = rec.horas;
   }
   return {
     schema_version: SCHEMA_VERSION,
@@ -239,6 +273,7 @@ function serializeEstado() {
 function isDefaultRecord(rec) {
   return rec.estado === ESTADO_DEFAULT &&
          rec.nota_final == null &&
+         rec.horas == null &&
          (!rec.intentos || rec.intentos.length === 0);
 }
 
@@ -287,9 +322,11 @@ function disponibilidad(numero) {
 function faltantesTexto(numero) {
   const disp = disponibilidad(numero);
   if (disp === 'Aprobada' || disp === 'Regular' || disp === 'Cursando') return '—';
-  if (disp === 'Disponible') return 'Sin faltantes';
 
   const m = materiaByNumero.get(Number(numero));
+  if (m.acreditacion) return m.acreditacion.tramite;
+  if (disp === 'Disponible') return 'Sin faltantes';
+
   const faltan = [];
   for (const c of m.cursadas_requeridas) {
     const ec = getEstado(c);
@@ -341,6 +378,45 @@ function notaEfectiva(numero) {
 
 function materiasDelTipo(tipo) {
   return plan.materias.filter((m) => m.tipo === tipo);
+}
+
+/* Suma de horas de las materias cuyo estado está en la lista. */
+function sumaHoras(materias, estados) {
+  return materias
+    .filter((m) => estados.indexOf(getEstado(m.numero)) >= 0)
+    .reduce((acc, m) => acc + horasDe(m), 0);
+}
+
+/* 6.12 Excepción al régimen de correlativas (Ord. C. S. N.° 1549,
+   punto 5.3.1, texto de la Ord. N.° 1872). Procede si la carga horaria
+   que resta CURSAR no supera la del último nivel del plan.
+
+   Unidades: el plan expresa el último nivel en horas cátedra semanales
+   de dictado ANUAL (33 = 21 de obligatorias + 12 de electivas). Las
+   electivas del catálogo están en horas CUATRIMESTRALES (24 requeridas,
+   que equivalen a esas 12), así que se convierten con esa razón antes
+   de sumarlas.
+
+   Una materia regular ya no resta cursarla: cuenta igual que una
+   aprobada. «Cursando» todavía resta, porque no está regularizada.
+   El faltante se redondea hacia arriba: las obligatorias suman horas
+   enteras y las electivas pueden dejar media hora. */
+function computeExcepcion(obl, ele) {
+  const yaCursada = ['Regular', 'Aprobada'];
+  const tope = plan.horas_ultimo_nivel || 33;
+  const electPlan = plan.horas_electivas_ultimo_nivel || 12;
+  const razon = electPlan / (plan.horas_electivas_requeridas || 24);
+
+  const totalObl = obl.reduce((acc, m) => acc + m.carga_horaria, 0);
+  const restaObl = totalObl - sumaHoras(obl, yaCursada);
+  const restaElect = Math.max(0, electPlan - sumaHoras(ele, yaCursada) * razon);
+  const resta = restaObl + restaElect;
+
+  return {
+    tope, restaObl, restaElect, resta,
+    aplicable: resta <= tope,
+    faltan: Math.max(0, Math.ceil(resta - tope))
+  };
 }
 
 function computeKPIs() {
@@ -398,14 +474,14 @@ function computeKPIs() {
     ? valoresConAplazos.reduce((a, b) => a + b, 0) / valoresConAplazos.length : null;
 
   /* 6.8 bis Horas de obligatorias aprobadas (sin electivas) */
-  const hsObl = obl
-    .filter((m) => getEstado(m.numero) === 'Aprobada')
-    .reduce((acc, m) => acc + (m.carga_horaria || 0), 0);
+  const hsObl = sumaHoras(obl, ['Aprobada']);
+
+  /* 6.11 Horas de obligatorias regulares (con el final pendiente) */
+  const hsOblReg = sumaHoras(obl, ['Regular']);
+  const hsOblTotal = obl.reduce((acc, m) => acc + m.carga_horaria, 0);
 
   /* 6.8 Horas electivas aprobadas */
-  const hsElect = ele
-    .filter((m) => getEstado(m.numero) === 'Aprobada')
-    .reduce((acc, m) => acc + (m.carga_horaria || 0), 0);
+  const hsElect = sumaHoras(ele, ['Aprobada']);
 
   /* 6.9 % electivas completadas */
   const hReq = plan.horas_electivas_requeridas || 24;
@@ -413,7 +489,8 @@ function computeKPIs() {
 
   return {
     aprobadas, avance, noCursCurs, disponibles, regulares,
-    promSin, promCon, hsObl, hsElect, porcElect
+    promSin, promCon, hsObl, hsOblReg, hsOblTotal, hsElect, porcElect,
+    excepcion: computeExcepcion(obl, ele)
   };
 }
 
@@ -422,6 +499,11 @@ function computeKPIs() {
 
 function fmtPct(frac) {
   return (frac * 100).toFixed(1).replace('.', ',') + ' %';
+}
+
+/* Horas con coma decimal sólo cuando hay media hora. */
+function fmtHs(value) {
+  return String(value).replace('.', ',');
 }
 
 function fmtProm(value) {
@@ -436,52 +518,106 @@ function fmtProm(value) {
 
 /* ─── 7.1 Dashboard de KPIs (spec §6, §8.1) ──────────────────── */
 
-const KPI_DEFS = [
-  { id: 'aprobadas',   label: 'Aprobadas',              hint: 'obligatorias + electivas', unit: null },
-  { id: 'avance',      label: 'Avance',                 hint: 'sobre 41 obligatorias',    unit: null },
-  { id: 'noCursCurs',  label: 'No cursadas / cursando', hint: 'sólo obligatorias',        unit: null },
-  { id: 'disponibles', label: 'Disponibles',            hint: 'sólo obligatorias',        unit: null },
-  { id: 'regulares',   label: 'Regulares',              hint: 'obligatorias + electivas', unit: null },
-  { id: 'promSin',     label: 'Prom. sin aplazos',      hint: 'notas finales ≥ 6',        unit: null },
-  { id: 'promCon',     label: 'Prom. con aplazos',      hint: 'intentos y promoción directa', unit: null },
-  { id: 'hsObl',       label: 'Hs. obligatorias aprob.', hint: 'sin electivas',          unit: 'hs' },
-  { id: 'hsElect',     label: 'Hs. electivas aprob.',   hint: 'sólo electivas',           unit: 'hs' },
-  { id: 'porcElect',   label: '% electivas completadas', hint: 'sobre 24 hs requeridas',  unit: null }
+/* Bloques en orden de lectura: cuánto se avanzó, con cuántas horas, qué
+   habilitan esas horas (excepción) y con qué promedio. */
+const KPI_GRUPOS = [
+  {
+    id: 'avance', titulo: 'Avance de la carrera',
+    kpis: [
+      { id: 'avance',      label: 'Avance',                 hint: 'sobre 41 obligatorias' },
+      { id: 'aprobadas',   label: 'Aprobadas',              hint: 'obligatorias + electivas' },
+      { id: 'regulares',   label: 'Regulares',              hint: 'obligatorias + electivas' },
+      { id: 'disponibles', label: 'Disponibles',            hint: 'sólo obligatorias' },
+      { id: 'noCursCurs',  label: 'No cursadas / cursando', hint: 'sólo obligatorias' }
+    ]
+  },
+  {
+    id: 'horas', titulo: 'Carga horaria',
+    kpis: [
+      { id: 'hsObl',     label: 'Hs. obligatorias aprobadas', hint: 'con el final aprobado', unit: 'hs' },
+      { id: 'hsOblReg',  label: 'Hs. obligatorias regulares', hint: 'con el final pendiente', unit: 'hs' },
+      { id: 'hsElect',   label: 'Hs. electivas aprobadas',    hint: 'cuatrimestrales', unit: 'hs' },
+      { id: 'porcElect', label: 'Electivas completadas',      hint: 'sobre 24 hs requeridas' }
+    ]
+  },
+  { id: 'excepcion', titulo: 'Excepción al régimen de correlativas' },
+  {
+    id: 'promedios', titulo: 'Promedios',
+    kpis: [
+      { id: 'promSin', label: 'Sin aplazos', hint: 'notas finales ≥ 6' },
+      { id: 'promCon', label: 'Con aplazos', hint: 'intentos y promoción directa' }
+    ]
+  }
 ];
 
 const kpiValueNodes = new Map();
+const kpiHintNodes = new Map();
+let excepcionRefs = null;
+
+function buildKpi(def) {
+  const card = createElement('div', { class: 'seg-kpi' });
+  card.appendChild(createElement('p', {
+    class: 'seg-kpi__label', text: def.label
+  }));
+
+  const valWrap = createElement('p', { class: 'seg-kpi__value-wrap' });
+  const valNode = createElement('span', { class: 'seg-kpi__value', text: '—' });
+  valWrap.appendChild(valNode);
+  if (def.unit) {
+    valWrap.appendChild(createElement('span', {
+      class: 'seg-kpi__unit', text: ' ' + def.unit
+    }));
+  }
+  card.appendChild(valWrap);
+
+  const hint = createElement('p', { class: 'seg-kpi__hint caption', text: def.hint });
+  card.appendChild(hint);
+
+  kpiValueNodes.set(def.id, valNode);
+  kpiHintNodes.set(def.id, hint);
+  return card;
+}
+
+/* Casillero de la excepción: situación, horas que faltan y de dónde sale
+   la cuenta. La segunda condición del reglamento depende de la oferta y
+   los horarios del año, que la herramienta no conoce: se recuerda. */
+function buildExcepcion() {
+  const card = createElement('div', { class: 'seg-kpi seg-excepcion' });
+  const estadoNode = createElement('p', { class: 'seg-excepcion__estado' });
+  const mensaje = createElement('p', { class: 'seg-excepcion__mensaje' });
+  const cuenta = createElement('p', { class: 'seg-kpi__hint caption' });
+  card.appendChild(estadoNode);
+  card.appendChild(mensaje);
+  card.appendChild(cuenta);
+  excepcionRefs = { card, estadoNode, mensaje, cuenta };
+  return card;
+}
 
 function buildDashboard(mount) {
   mount.replaceChildren();
-  const grid = createElement('div', { class: 'seg-dashboard__grid' });
+  const tablero = createElement('div', { class: 'seg-dashboard' });
 
-  KPI_DEFS.forEach((def) => {
-    const card = createElement('div', { class: 'seg-kpi' });
-    card.appendChild(createElement('p', {
-      class: 'seg-kpi__label', text: def.label
-    }));
-
-    const valWrap = createElement('p', { class: 'seg-kpi__value-wrap' });
-    const valNode = createElement('span', {
-      class: 'seg-kpi__value', text: '—'
+  KPI_GRUPOS.forEach((grupo) => {
+    const tituloId = 'seg-grupo-' + grupo.id;
+    const seccion = createElement('section', {
+      class: 'seg-grupo seg-grupo--' + grupo.id,
+      attrs: { 'aria-labelledby': tituloId }
     });
-    valWrap.appendChild(valNode);
-    if (def.unit) {
-      valWrap.appendChild(createElement('span', {
-        class: 'seg-kpi__unit', text: ' ' + def.unit
-      }));
-    }
-    card.appendChild(valWrap);
-
-    card.appendChild(createElement('p', {
-      class: 'seg-kpi__hint caption', text: def.hint
+    seccion.appendChild(createElement('h3', {
+      class: 'seg-grupo__titulo', text: grupo.titulo, attrs: { id: tituloId }
     }));
 
-    grid.appendChild(card);
-    kpiValueNodes.set(def.id, valNode);
+    if (grupo.kpis) {
+      const grid = createElement('div', { class: 'seg-grupo__grid' });
+      grupo.kpis.forEach((def) => grid.appendChild(buildKpi(def)));
+      seccion.appendChild(grid);
+    } else {
+      seccion.appendChild(buildExcepcion());
+    }
+    tablero.appendChild(seccion);
   });
 
-  mount.appendChild(grid);
+  mount.appendChild(tablero);
 }
 
 function refreshDashboard() {
@@ -494,8 +630,40 @@ function refreshDashboard() {
   setKpi('promSin', fmtProm(k.promSin));
   setKpi('promCon', fmtProm(k.promCon));
   setKpi('hsObl', String(k.hsObl));
+  setKpi('hsOblReg', String(k.hsOblReg));
   setKpi('hsElect', String(k.hsElect));
   setKpi('porcElect', fmtPct(k.porcElect));
+
+  const hintReg = kpiHintNodes.get('hsOblReg');
+  if (hintReg) {
+    hintReg.textContent = 'con las aprobadas, ' + (k.hsObl + k.hsOblReg) +
+                          ' de ' + k.hsOblTotal + ' hs';
+  }
+  refreshExcepcion(k.excepcion);
+}
+
+function refreshExcepcion(e) {
+  if (!excepcionRefs) return;
+  const r = excepcionRefs;
+  const terminada = e.resta === 0;
+
+  r.card.classList.toggle('seg-excepcion--aplicable', e.aplicable && !terminada);
+  if (terminada) {
+    r.estadoNode.textContent = 'No hace falta';
+    r.mensaje.textContent = 'Ya no te restan materias por cursar.';
+  } else if (e.aplicable) {
+    r.estadoNode.textContent = 'Aplicable';
+    r.mensaje.textContent = 'Cumplís la condición de horas. Falta que puedas ' +
+      'inscribirte este ciclo lectivo en todas las materias que te restan.';
+  } else {
+    r.estadoNode.textContent = 'No aplicable';
+    r.mensaje.textContent = (e.faltan === 1 ? 'Te falta ' : 'Te faltan ') + e.faltan +
+      ' hs de materias obligatorias por regularizar.';
+  }
+  r.cuenta.textContent = 'Te restan cursar ' + fmtHs(e.resta) + ' hs: ' +
+    fmtHs(e.restaObl) + ' de obligatorias y ' + fmtHs(e.restaElect) +
+    ' de electivas (la mitad de las cuatrimestrales). El tope es ' + e.tope +
+    ' hs, la carga del quinto nivel.';
 }
 
 function setKpi(id, text) {
@@ -518,7 +686,7 @@ function buildSeguimientoTable(mount) {
   const scroll = createElement('div', { class: 'seg-table-scroll' });
   const table = createElement('table', {
     class: 'seg-table seg-table--seguimiento',
-    attrs: { 'aria-label': 'Estado de las 54 materias del Plan 2023' }
+    attrs: { 'aria-label': 'Estado de las materias del Plan 2023' }
   });
 
   const thead = createElement('thead');
@@ -568,7 +736,13 @@ function buildSegRow(m) {
 
   tr.appendChild(cellTh(String(m.numero), 'num'));
   tr.appendChild(cellTd(m.nivel, 'nivel'));
-  tr.appendChild(cellTd(m.nombre, 'nombre', 'seg-table__nombre'));
+  const tdNombre = cellTd(m.nombre, 'nombre', 'seg-table__nombre');
+  if (m.acreditacion) {
+    tdNombre.appendChild(createElement('span', {
+      class: 'seg-table__detalle', text: m.acreditacion.detalle
+    }));
+  }
+  tr.appendChild(tdNombre);
   tr.appendChild(cellTd(reqText(m.cursadas_requeridas), 'curs'));
   tr.appendChild(cellTd(reqText(m.aprobadas_requeridas), 'aprob'));
 
@@ -582,9 +756,12 @@ function buildSegRow(m) {
       'aria-label': 'Estado de ' + m.numero + '-' + m.nombre
     }
   });
-  ESTADOS.forEach((opt) => {
+  const opciones = m.acreditacion
+    ? ESTADOS_ACREDITACION
+    : ESTADOS.map((e) => ({ valor: e, texto: e }));
+  opciones.forEach((opt) => {
     select.appendChild(createElement('option', {
-      text: opt, attrs: { value: opt }
+      text: opt.texto, attrs: { value: opt.valor }
     }));
   });
   select.value = getEstado(m.numero);
@@ -595,6 +772,8 @@ function buildSegRow(m) {
   /* Nota final manual + advertencia (spec §8.1). */
   const tdNota = createElement('td', { attrs: { 'data-col': 'nota' } });
   const notaWrap = createElement('div', { class: 'seg-table__nota' });
+  /* La acreditación no lleva nota: en su lugar se eligen las horas. */
+  const horasSelect = m.acreditacion ? buildHorasSelect(m) : null;
   const notaId = 'seg-nota-' + m.numero;
   const notaInput = createElement('input', {
     class: 'form__input seg-table__nota-input',
@@ -606,7 +785,7 @@ function buildSegRow(m) {
   const rec = getRecord(m.numero);
   if (isNotaValida(rec.nota_final)) notaInput.value = String(rec.nota_final);
   notaInput.addEventListener('change', () => onNotaChange(m.numero, notaInput));
-  notaWrap.appendChild(notaInput);
+  notaWrap.appendChild(horasSelect || notaInput);
 
   const warn = buildWarnIcon();
   notaWrap.appendChild(warn);
@@ -646,14 +825,35 @@ function buildSegRow(m) {
   tr.appendChild(tdFalt);
 
   /* Carga horaria. */
-  tr.appendChild(cellTd(String(m.carga_horaria), 'hs'));
+  const hsCell = cellTd(String(horasDe(m)), 'hs');
+  tr.appendChild(hsCell);
 
   segRefs.set(m.numero, {
     select, notaInput, warn, badge, badgeIcon, badgeText, popover,
-    faltCell: tdFalt
+    faltCell: tdFalt, horasSelect, hsCell
   });
 
   return tr;
+}
+
+/* Selector de horas acreditadas: de 1 al tope del plan. */
+function buildHorasSelect(m) {
+  const select = createElement('select', {
+    class: 'form__input seg-table__horas',
+    attrs: { 'aria-label': 'Horas acreditadas en ' + m.numero + '-' + m.nombre }
+  });
+  for (let h = m.carga_horaria; h >= 1; h--) {
+    select.appendChild(createElement('option', {
+      text: h + ' hs', attrs: { value: String(h) }
+    }));
+  }
+  select.value = String(horasDe(m));
+  select.addEventListener('change', () => {
+    mutate(m.numero, (rec) => { rec.horas = Number(select.value); });
+    announce('Horas acreditadas en ' + m.nombre + ': ' + select.value + '.');
+    refreshAll();
+  });
+  return select;
 }
 
 function cellTd(text, col, extraClass) {
@@ -739,7 +939,9 @@ function buildFinalesTable(mount) {
   table.appendChild(thead);
 
   const tbody = createElement('tbody');
-  plan.materias.forEach((m) => tbody.appendChild(buildFinRow(m)));
+  /* La acreditación de horas no se rinde: no lleva fila de finales. */
+  plan.materias.filter((m) => !m.acreditacion)
+    .forEach((m) => tbody.appendChild(buildFinRow(m)));
   table.appendChild(tbody);
 
   scroll.appendChild(table);
@@ -812,6 +1014,9 @@ function syncSegControls(numero) {
   refs.select.value = rec.estado;
   refs.notaInput.value = isNotaValida(rec.nota_final) ? String(rec.nota_final) : '';
   refs.notaInput.removeAttribute('aria-invalid');
+  if (refs.horasSelect) {
+    refs.horasSelect.value = String(horasDe(materiaByNumero.get(Number(numero))));
+  }
 }
 
 function onEstadoChange(numero, value) {
@@ -907,13 +1112,15 @@ function refreshAll() {
   /* Disponibilidad, faltantes y advertencia por fila. */
   segRefs.forEach((refs, numero) => {
     const disp = disponibilidad(numero);
-    const pres = DISP_PRESENTACION[disp];
+    const m = materiaByNumero.get(Number(numero));
+    const pres = (m.acreditacion && DISP_ACREDITACION[disp]) || DISP_PRESENTACION[disp];
     refs.badge.className = 'seg-badge seg-badge--' + pres.clase;
     refs.badgeIcon.textContent = pres.icono;
     refs.badgeText.textContent = pres.texto;
 
     const falt = faltantesTexto(numero);
     refs.faltCell.textContent = falt;
+    refs.hsCell.textContent = String(horasDe(m));
     buildPopoverContent(numero, refs.popover, falt);
 
     /* Advertencia de discrepancia nota manual ↔ intentos (regla #2).
@@ -964,6 +1171,12 @@ function buildPopoverContent(numero, popover, faltText) {
   popover.appendChild(createElement('p', {
     class: 'seg-popover__title', text: m.numero + ' · ' + m.nombre
   }));
+  if (m.acreditacion) {
+    popover.appendChild(popoverLine('Trámite', m.acreditacion.tramite));
+    popover.appendChild(popoverLine('Norma', m.acreditacion.norma));
+    popover.appendChild(popoverLine('Horas', 'hasta ' + m.carga_horaria + ' cuatrimestrales'));
+    return;
+  }
   popover.appendChild(popoverLine('Faltantes', faltText));
   popover.appendChild(popoverLine('Cursadas req.', reqText(m.cursadas_requeridas)));
   popover.appendChild(popoverLine('Aprobadas req.', reqText(m.aprobadas_requeridas)));
@@ -1220,14 +1433,14 @@ const XLSX_FILA_INICIAL = 12; /* La primera materia ocupa la fila 12. */
    la plantilla (sin buscar filas en tiempo de ejecución). La planilla
    NO ordena las filas por N°: intercala N° 40 (fila 27) y N° 41 (fila
    37) fuera de secuencia, por lo que `numero + 11` sería incorrecto
-   para 26 de las 54 materias. Este arreglo lista los N° en el orden en
+   para 26 de las materias. Este arreglo lista los N° en el orden en
    que aparecen las filas a partir de XLSX_FILA_INICIAL. */
 const SEG_ORDEN_FILAS = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
   14, 15, 40, 16, 17, 18, 19, 20, 21, 22, 23, 24, 41,
   25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
   38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
-  53, 54
+  53, 54, 55
 ];
 
 const filaDeMateria = new Map(
@@ -1326,6 +1539,9 @@ function poblarSeguimiento(workbook) {
     sheet.cell('G' + rowIndex).value(
       isNotaValida(rec.nota_final) ? Number(rec.nota_final) : undefined
     );
+
+    /* Horas (J): sólo la acreditación tiene una carga elegible. */
+    if (m.acreditacion) sheet.cell('J' + rowIndex).value(horasDe(m));
   });
 }
 

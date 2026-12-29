@@ -25,7 +25,8 @@ SUPUESTO DE DESPLIEGUE — RUTAS RELATIVAS
   Todas las rutas son relativas a la página actual (./ para páginas
   en la raíz, ../ para páginas en pages/gabinetes/ o pages/recursos/).
   Esta convención hace al sitio independiente del host: funciona
-  igual servido desde la raíz de un dominio (achetiq.org.ar),
+  igual servido desde la raíz de un dominio (sitio oficial,
+  https://achetiq.github.io),
   desde un subpath de GitHub Pages (usuario.github.io/repo/) o
   abierto localmente (file://).
   Al copiar este boilerplate para una página dentro de una
@@ -45,7 +46,7 @@ CONVENCIÓN DE NOMBRE
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- SEC:CSP — generado por scripts/build-csp.mjs · no editar a mano -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://raw.githubusercontent.com; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://raw.githubusercontent.com; font-src 'self' https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests">
   <!-- /SEC:CSP -->
 
   <!--
@@ -155,7 +156,7 @@ CONVENCIÓN DE NOMBRE
   <meta property="og:title" content="REEMPLAZAR título para redes - AChETIQ">
   <meta property="og:description" content="REEMPLAZAR descripción para redes.">
   <meta property="og:url" content="REEMPLAZAR ruta de la página; build:urls aplica el dominio de site.config.mjs">
-  <meta property="og:image" content="https://achetiq.github.io/assets/img/og-image-achetiq.png">
+  <meta property="og:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -164,7 +165,7 @@ CONVENCIÓN DE NOMBRE
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="REEMPLAZAR título para redes - AChETIQ">
   <meta name="twitter:description" content="REEMPLAZAR descripción para redes.">
-  <meta name="twitter:image" content="https://achetiq.github.io/assets/img/og-image-achetiq.png">
+  <meta name="twitter:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
   <meta name="twitter:image:alt" content="Logo oficial de la Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química">
 
   <!-- SEO:JSON-LD — generado por scripts/build-jsonld.mjs · no editar a mano -->
@@ -172,12 +173,12 @@ CONVENCIÓN DE NOMBRE
   {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "@id": "https://achetiq.github.io/#organization",
+    "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#organization",
     "name": "Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química",
     "alternateName": "AChETIQ",
-    "url": "https://achetiq.github.io/",
-    "logo": "https://achetiq.github.io/icon-512.png",
-    "image": "https://achetiq.github.io/assets/img/og-image-achetiq.png",
+    "url": "https://ingqcautnfrre-lab.github.io/achetiq-lab/",
+    "logo": "https://ingqcautnfrre-lab.github.io/achetiq-lab/icon-512.png",
+    "image": "https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png",
     "description": "Asociación civil sin fines de lucro que nuclea a los estudiantes de la carrera de Ingeniería Química de la Universidad Tecnológica Nacional, Facultad Regional Resistencia (UTN FRRe).",
     "foundingDate": "2009-04-30",
     "email": "achetiq.resistencia@aneiqa.org",
@@ -204,12 +205,12 @@ CONVENCIÓN DE NOMBRE
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://achetiq.github.io/#website",
+    "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#website",
     "name": "AChETIQ",
     "alternateName": "Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química",
-    "url": "https://achetiq.github.io/",
+    "url": "https://ingqcautnfrre-lab.github.io/achetiq-lab/",
     "publisher": {
-      "@id": "https://achetiq.github.io/#organization"
+      "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#organization"
     }
   }
   </script>
@@ -310,6 +311,7 @@ CONVENCIÓN DE NOMBRE
     No reemplazar: idéntico en todas las páginas.
   -->
   <script src="./assets/js/loader.js" defer></script>
+  <script src="./assets/js/fechas-especiales.js" defer></script>
   <script src="./assets/js/navbar.js" defer></script>
   <script src="./assets/js/footer.js" defer></script>
   <script type="module" src="./assets/js/main.js"></script>

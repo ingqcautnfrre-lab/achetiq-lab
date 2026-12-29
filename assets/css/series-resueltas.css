@@ -15,6 +15,7 @@
         filetes, como el índice editorial de Recursos
         3b. Descarga por ejercicio: menú PDF / IA (.serie-ejercicios__descarga)
      4. Material de consulta de la guía (.series-consulta)
+        4b. Ficha de la materia (.elemento-materia)
      5. Movimiento reducido
 
    Mobile-first (contrato S3: solo @media min-width). Cero hex y
@@ -417,6 +418,77 @@
   font-size: var(--text-small);
   color: var(--color-text-soft);
   text-wrap: pretty;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   4b. FICHA DE LA MATERIA
+   Casilla de tabla periódica con el número de la materia en el plan
+   y su símbolo, en el color de la materia (pigmentos-materias.css).
+   Es la misma ficha de la portada de la guía: identifica la materia
+   sin depender solo del color.
+   ───────────────────────────────────────────────────────────── */
+
+.elemento-materia {
+  position: relative;
+  display: grid;
+  align-items: end;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2);
+  background: var(--p-claro);
+  color: var(--p-hondo);
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.elemento-materia__num {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+}
+
+.elemento-materia__sim {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: var(--weight-display);
+}
+
+/* Sigla de tres letras (IRQ): entra entera en la casilla. */
+.elemento-materia--sigla .elemento-materia__sim {
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+}
+
+/* En la tarjeta del índice, apoyada sobre el borde de la imagen. */
+.card-materia__cover .elemento-materia {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 1;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: 0;
+}
+
+.card-materia__cover .elemento-materia__sim {
+  font-size: 1.5rem;
+}
+
+.card-materia__cover .elemento-materia--sigla .elemento-materia__sim {
+  font-size: 1.25rem;
+}
+
+.series-resueltas__grid .card-materia {
+  --franja: var(--p-pleno);
+}
+
+/* Ejercicio sin descargas todavía: el enlace ocupa toda la fila. */
+.serie-ejercicios__item--solo {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 

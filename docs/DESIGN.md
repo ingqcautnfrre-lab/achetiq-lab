@@ -97,6 +97,9 @@ components:
     padding: "20px"
 ---
 
+> **Actualización, diciembre de 2026.** El rediseño «Cromatografía» amplía la paleta (viridian y ámbar junto a cobalto y mauveína), aclara el fondo y cambia la familia de títulos a Archivo. Fraunces queda sólo en el hero del Inicio, que no se modificó. Donde este documento y `REDISENO_CROMATOGRAFIA.md` difieran, vale el segundo.
+
+
 # Design System: AChETIQ
 
 ## 1. Overview
@@ -342,6 +345,18 @@ Simulaciones usan un fondo papel neutro (`--papel-50` #F8F7F4, C ≈ 0,004; `bod
 blancos, en lugar de la porcelana fría: el gris lavanda competía con los colores de los diagramas. Es
 casi acromático —no crema— y se limita a esa sección; el resto del sitio conserva la Regla de la
 Porcelana Fría.
+
+### Signature — Series Resueltas (`series-resueltas.css`)
+Las series de Recursos › Series Resueltas reutilizan la gramática de Simulaciones: hub con la
+`.card-materia` (CTA «Acceder a las series resueltas») y, en la página de cada materia, un desplegable
+nativo por serie (`<details class="serie">`: triángulo cobalto, título Fraunces semibold, cuenta de
+ejercicios en Geist Mono y filete hairline). Los ejercicios se listan como un **sumario de filas-enlace**
+(número en mono, título en Hanken, flecha cobalto, lavado `--color-surface-accent` al hover/foco), no
+como tarjetas; al comienzo de cada fila, un botón secundario compacto «Descargar» (filete neutro y
+tinta cobalto; borde cobalto y lavado frío al hover/foco; solo ícono en móvil) entrega el HTML parcial
+del ejercicio. Los accesos a la guía usan la tarjeta de recurso de la cabecera dividida
+(`.header-resources`, headers.css §2.2b). Sin tema propio: rige la Porcelana Fría. Detalle técnico en
+`docs/SERIES_RESUELTAS.md`.
 
 ### Cierre de página (`.cta-final`)
 El módulo de cierre abre **directo con el titular display** (Fraunces, con su itálica cobalto de

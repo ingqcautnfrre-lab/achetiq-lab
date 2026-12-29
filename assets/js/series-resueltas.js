@@ -10,8 +10,8 @@
    desplegables y enlaza la guía de ejercicios resueltos.
 
    ESQUEMA de data/series-resueltas.json
-     [{ id, nombre, anio, imagen, href,
-        series:[{ numero, titulo, ejercicios }] }]
+     [{ id, nombre, anio, imagen, href, numero, simbolo, pigmento, sigla,
+        series:[{ numero, titulo, ejercicios, resumen, intro }] }]
    Para sumar una materia o una serie: ver docs/SERIES_RESUELTAS.md.
    ============================================================ */
 
@@ -28,6 +28,15 @@ function rotuloSeries(series) {
   if (!nums.length) return '';
   if (nums.length === 1) return 'Serie ' + nums[0];
   return 'Series ' + nums.slice(0, -1).join(', ') + ' y ' + nums[nums.length - 1];
+}
+
+/* Ficha de la materia: número en el plan y símbolo, como en la portada
+   de su guía (decorativa: el nombre va en el <h3>). */
+function ficha(m) {
+  var el = createElement('span', { class: 'elemento-materia' + (m.simbolo.length > 2 ? ' elemento-materia--sigla' : '') });
+  el.appendChild(createElement('span', { class: 'elemento-materia__num', text: String(m.numero || '') }));
+  el.appendChild(createElement('span', { class: 'elemento-materia__sim', text: m.simbolo }));
+  return el;
 }
 
 registerLoader('series-resueltas', function (container, data) {
@@ -57,10 +66,13 @@ registerLoader('series-resueltas', function (container, data) {
     if (anio) attrs['data-anio'] = anio;
 
     var card = createElement('a', {
-      class: 'card card-materia card-materia--enlace',
+      class: 'card card-materia card-materia--enlace' +
+        (/^[a-z]+$/.test(m.pigmento || '') ? ' pigmento-materia--' + m.pigmento : ''),
       attrs: attrs
     });
-    card.appendChild(buildCover(m));
+    var cover = buildCover(m);
+    if (m.simbolo) cover.appendChild(ficha(m));
+    card.appendChild(cover);
     card.appendChild(buildBody(anio, m.nombre || '', buildLinkedStatus('Acceder a las series resueltas', false),
       (m.series || []).map(function (s) { return 'Serie ' + s.numero + '. ' + s.titulo; })));
     grid.appendChild(card);

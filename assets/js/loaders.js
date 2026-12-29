@@ -447,7 +447,7 @@ function buildGabineteCard(g) {
   }
 
   const href = g.id
-    ? safeHref(window.AChETIQBase.resolve('pages/gabinetes/' + String(g.id) + '.html'))
+    ? safeHref(window.AChETIQBase.resolve('pages/gabinetes/' + String(g.id)))
     : null;
   if (href) {
     const footer = createElement('footer', { class: 'card-footer' });
