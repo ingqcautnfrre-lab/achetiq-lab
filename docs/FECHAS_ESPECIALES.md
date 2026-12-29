@@ -31,9 +31,15 @@ Agregar a cualquier dirección del sitio:
 
 - `?fecha=navidad`, `?fecha=anio-nuevo`, etc. (el `id` de la tabla);
 - `?fecha=2027-12-25`, un día cualquiera;
+- `?fecha=ninguna`, el sitio sin adornos;
 - `?fecha=hoy`, para volver a la fecha real.
 
-La vista previa se conserva al navegar, sólo en esa pestaña. Un visitante no la ve.
+La vista previa se conserva al navegar, sólo en esa pestaña.
+
+En las direcciones de prueba (la lista `SITIOS_DE_PRUEBA` de `fechas-especiales.js`)
+hay un selector siempre a la vista, abajo a la derecha, con todas las fechas, «Hoy» y
+«Sin adornos». En el sitio oficial, o en cualquier dirección que no esté en esa lista,
+un visitante no lo ve.
 
 ## Agregar una celebración
 
