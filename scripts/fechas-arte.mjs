@@ -473,7 +473,7 @@ function pascuasEscena() {
   let s = PASCUA_DEFS;
   for (let i = 0; i < 26; i++) s += circ(-700 + r() * 1400, -108 + r() * 110, 0.8 + r(), "#FBE4F4", ` class="chispa chispa--${i % 4}" fill-opacity=".6"`);
   /* sol naciente */
-  s += circ(322, 210, 470, "url(#ps-sol)");
+  s += circ(322, 210, 470, "url(#ps-sol)", ' class="aura"');
   let rayos = ""; for (let i = 0; i < 24; i++) { const a = -Math.PI * (i + 0.5) / 24, A = 262 + (i % 2) * 14, B = A + 46 + (i % 3) * 30; rayos += `M${n(322 + A * Math.cos(a))} ${n(238 + A * Math.sin(a))}L${n(322 + B * Math.cos(a))} ${n(238 + B * Math.sin(a))}`; }
   s += linea(rayos, "#FFE9BE", 3, ' stroke-opacity=".55"') + circ(322, 238, 236, "#FFE7B0") + circ(322, 238, 214, "#FFF3D2");
   /* lomadas */
@@ -562,7 +562,7 @@ function halloweenEscena() {
   let s = HALL_DEFS;
   for (let i = 0; i < 46; i++) s += circ(-710 + r() * 1410, -110 + r() * 300, 0.7 + r() * 1.2, "#F3DBF6", ` class="chispa chispa--${i % 4}" fill-opacity=".55"`);
   /* luna llena */
-  s += circ(338, 92, 330, "url(#hw-aura)") + circ(338, 92, 152, "url(#hw-luna)");
+  s += circ(338, 92, 330, "url(#hw-aura)", ' class="aura"') + circ(338, 92, 152, "url(#hw-luna)");
   [[290, 40, 22], [384, 128, 30], [308, 134, 14], [396, 40, 12], [342, 74, 9], [268, 100, 10]].forEach(([x, y, q]) => { s += circ(x, y, q, "#E9B24E", ' fill-opacity=".38"') + circ(x + q * 0.14, y + q * 0.16, q * 0.8, "#FFE9B8", ' fill-opacity=".35"'); });
   /* monte lejano */
   const q = azar(5), m = ["", "", ""];
@@ -677,7 +677,7 @@ function mayoEscena() {
   /* nubes de tormenta y el sol que se abre paso */
   const banco = (y, amp, q, w, c) => { let d = ""; for (let i = 0; i < q; i++) d += punto(-760 + (1520 * i) / q + (r() - 0.5) * 60, y + (r() - 0.5) * amp); return linea(d, c, w); };
   s += banco(-84, 46, 26, 120, "#1D3246");
-  s += circ(206, 40, 300, "url(#my-sol)");
+  s += circ(206, 40, 300, "url(#my-sol)", ' class="aura"');
   for (const [a, b] of [[-0.98, 0.1], [-0.62, 0.075], [-0.3, 0.11], [0.06, 0.08], [0.42, 0.12], [0.8, 0.09]]) s += forma(`M206 40L${n(206 + 520 * Math.sin(a - b))} ${n(40 + 520 * Math.cos(a - b))}L${n(206 + 520 * Math.sin(a + b))} ${n(40 + 520 * Math.cos(a + b))}Z`, "url(#my-rayo)", ' class="chispa"');
   s += circ(206, 40, 50, "#FFE7A6") + circ(206, 40, 43, "#FFF6DC");
   const nube = (x, y, e, c, l) => { const q = [[-96, 6, 44], [-58, -12, 62], [-10, -22, 78], [44, -10, 66], [90, 6, 46], [20, 10, 58], [-34, 10, 56]]; return linea(q.map(([a, b]) => punto(x + a * e, y + (b - 7) * e)).join(""), l, n(56 * e)) + linea(q.map(([a, b]) => punto(x + a * e, y + b * e)).join(""), c, n(56 * e)) + linea(`M${n(x - 100 * e)} ${n(y + 22 * e)}H${n(x + 94 * e)}`, c, n(30 * e)); };

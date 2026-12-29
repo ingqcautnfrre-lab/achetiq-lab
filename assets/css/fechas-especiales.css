@@ -199,7 +199,9 @@ body:has(> .hero) .fecha-cenefa {
 @media (max-width: 899px) {
   [data-fecha="mayo"] .fecha-saludo__escena,
   [data-fecha="julio"] .fecha-saludo__escena,
-  [data-fecha="halloween"] .fecha-saludo__escena { margin-top: 8%; }
+  [data-fecha="halloween"] .fecha-saludo__escena { margin-top: 11%; }
+  /* El resplandor no llega al texto: se conserva el contraste. */
+  .escena .aura { transform-box: fill-box; transform-origin: center; transform: scale(0.58); }
 }
 @media (min-width: 900px) {
   .fecha-saludo__caja {
@@ -216,6 +218,9 @@ body:has(> .hero) .fecha-cenefa {
   [data-fecha="halloween"] .fecha-saludo__texto { padding-bottom: 25%; }
   [data-fecha="mayo"] .fecha-saludo__texto,
   [data-fecha="julio"] .fecha-saludo__texto { padding-bottom: 32%; }
+  [data-fecha="mayo"] .fecha-saludo__escena,
+  [data-fecha="julio"] .fecha-saludo__escena,
+  [data-fecha="halloween"] .fecha-saludo__escena { margin-top: 2.5rem; }
 }
 
 /* ── 5. MOVIMIENTO ─────────────────────────────────────────── */
