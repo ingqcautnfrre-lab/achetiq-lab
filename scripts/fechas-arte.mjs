@@ -278,74 +278,136 @@ function navidadEscena() {
 /* ── AÑO NUEVO ──────────────────────────────────────────────── */
 /* Tres coronas de estelas que nacen en el centro; con `caida` las puntas
    se vencen hacia abajo, como en los fuegos de «sauce». */
-function fuego(x, y, R, color, claro, rayos, sim, k, letra = 26, caida = 0) {
-  const capas = [["", 1, color, R > 60 ? 3.4 : 2.8], ["", 0.8, claro, R > 60 ? 2 : 1.7], ["", 0.6, color, R > 60 ? 2.4 : 2]], r = azar(Math.round(x * 7 + y));
-  let p = "";
-  for (let i = 0; i < rayos * 3; i++) {
-    const c = i % 3, t = (i / (rayos * 3)) * 2 * Math.PI - Math.PI / 2, largo = capas[c][1] * (0.93 + r() * 0.12), r0 = R * (sim ? 0.34 + c * 0.04 : 0.14 + c * 0.05);
-    const cx = Math.cos(t), sy = Math.sin(t), fx = x + R * largo * cx, fy = y + R * largo * sy + caida * R * (0.18 + 0.3 * Math.abs(cx));
-    capas[c][0] += `M${n(x + r0 * cx)} ${n(y + r0 * sy)}Q${n(x + R * largo * 0.72 * cx)} ${n(y + R * largo * 0.72 * sy)} ${n(fx)} ${n(fy)}`;
-    if (c < 2) p += circ(fx, fy, (c ? 1.7 : 2.9) * (R > 60 ? 1 : 0.8), c ? C.blanco : claro);
-    else if (i % 2) p += circ(x + R * 1.16 * cx, y + R * 1.16 * sy + caida * R * 0.3, 1.3, claro, ' fill-opacity="0.75"');
+/* Cielo de Corrientes y Resistencia, mirando al sur, el 1 de enero a las 0:00:
+   posiciones calculadas a partir de las coordenadas de cada estrella (x, y,
+   magnitud). Es el mismo todos los años. La Luna nunca cruza ese sector. */
+const CIELO = [[43.4,187.5,0.8],[19.4,213.6,1.25],[-5.8,200.0,1.6],[5.7,180.2,2.8],[20.3,185.3,3.6],[80.9,309.9,-0.1],[56.0,283.7,0.6],[486.5,67.1,0.45],[136.4,55.1,1.7],[115.4,-38.7,1.9],[69.1,-0.7,2.2],[69.0,-56.4,1.95],[36.9,-20.6,2.5],[-28.9,-109.2,2.2],[204.9,314.1,1.9],[149.1,337.8,2.85],[148.2,287.4,2.9],[62.8,94.5,2.75],[89.9,52.7,3.0],[45.2,76.8,3.3],[114.5,91.2,3.3],[48.5,61.8,3.4],[93.4,188.4,2.7],[86.6,196.5,3.05],[-73.5,227.7,2.2],[-65.1,177.5,2.6],[-8.1,289.5,2.3],[41.5,139.8,3.1],[-63.1,57.9,2.7],[349.0,153.3,2.8],[446.4,61.2,2.85],[321.8,63.1,3.25],[355.5,-26.0,3.35],[213.2,-56.0,3.3],[365.6,-90.3,3.3],[285.3,-51.2,3.75],[454.1,262.4,2.85],[624.3,136.3,2.4],[599.8,41.8,3.4],[554.7,-101.0,2.9],[71.7,-7.5,3.4],[144.5,9.1,3.8],[211.7,16.2,3.8],[197.2,78.2,4.05],[384.0,59.7,4.1],[-78.8,-96.6,3.6],[7.8,13.3,3.5],[43.8,-0.8,3.1]];
+const CRUZ = [[43.4,187.5,0.8],[19.4,213.6,1.25],[-5.8,200.0,1.6],[5.7,180.2,2.8],[20.3,185.3,3.6]];
+const VIA = [[47,164],[40,188],[-85,47],[24,201],[99,289],[13,242],[18,157],[4,35],[38,285],[-4,-49],[41,66],[18,151],[0,154],[46,129],[55,274],[-19,147],[-1,186],[1,86],[77,197],[63,177],[70,277],[-54,98],[-1,117],[32,143],[85,179],[-6,-97],[66,264],[37,241],[19,16],[48,152],[27,-80],[21,-71],[67,293],[-39,4],[29,216],[6,95],[-1,215],[-19,-23],[67,-27],[-57,2],[56,307],[59,76],[48,148],[78,300],[-17,95],[-31,-25],[111,327],[-9,-98],[2,94],[61,-24],[30,63],[26,213],[47,146],[23,-67],[15,172],[122,323],[10,193],[35,-12],[41,267],[21,-23],[30,98],[21,-18],[-43,-10],[56,-75],[37,22],[70,119],[124,307],[69,306],[21,128],[41,-54],[28,-82],[-8,-23],[9,-30],[55,309],[45,322],[87,225],[52,203],[68,306],[72,275],[17,152],[37,146],[30,39],[-9,-88],[44,37],[80,274],[12,28],[49,280],[5,249],[47,267],[27,-94],[36,142],[32,-7],[34,148],[-39,-70],[84,326],[79,229],[44,216],[98,302],[47,52],[23,247],[15,132],[9,201],[50,283],[75,151],[28,16],[59,275],[120,295],[18,-91],[20,67],[-52,-92],[-5,-97],[41,293],[50,307],[-6,-45],[-1,138],[54,-66],[63,109],[76,241],[-39,54],[39,163],[86,323],[86,213],[12,21],[21,62],[82,198],[7,194],[4,106],[26,263],[-3,173],[55,-109],[36,-7],[92,307],[3,61],[90,249],[57,208],[-4,-42],[35,-83],[47,-79],[7,21],[4,-40],[51,3],[13,-41],[52,182],[78,282],[-38,33],[23,251],[35,170],[42,243],[34,302],[28,-87],[2,-28],[-35,50],[1,177],[89,261],[36,277],[76,314],[41,241],[8,213],[54,5],[33,-79],[23,133],[43,211],[44,206],[15,152],[98,330],[31,168],[71,170],[32,-106],[71,94],[16,-105],[28,115],[107,280],[21,172],[-8,-9],[10,181],[25,-25],[58,40],[159,301],[78,276],[16,208],[35,-12],[6,-107],[19,106],[-12,-89],[34,21],[24,93],[21,99],[154,299],[16,-10],[20,110],[10,-25],[1,-11],[72,182],[3,74],[41,78],[50,106],[-2,17],[64,131],[55,270],[61,226],[71,-79],[28,209],[-7,-62],[16,-53],[27,88],[97,180],[8,112],[65,231],[73,316],[4,101],[-19,-62],[-7,-97],[-32,-93],[73,258],[74,304],[114,325],[40,98],[67,-4],[-13,168],[-20,-31],[26,87],[55,329],[-9,3],[36,66],[18,-75],[15,168],[23,62],[74,200],[23,38],[-35,105],[83,82],[20,0],[18,-17],[-24,-60],[6,116],[81,264],[2,70],[39,-48],[23,149],[-13,-76],[35,178],[30,96],[-10,172],[-17,-55],[58,68],[37,224],[-60,4],[18,262],[7,-20],[34,-26],[21,148],[21,-54],[35,84],[-8,33],[34,92],[72,175],[18,-9],[-5,-55],[41,258],[-2,3],[30,128],[68,227],[88,302],[47,-53],[54,187],[-39,8],[39,49],[51,247],[-34,-103],[91,267],[-4,154],[27,38],[6,106],[43,51],[27,147],[102,308],[78,303],[54,239],[91,285],[6,135],[44,-63],[78,279],[-5,-34],[26,140],[11,44],[-26,110],[49,74],[-16,-45],[-33,45],[17,-8],[51,130],[-13,21],[85,315],[41,68],[-31,-72],[55,61],[103,234],[51,102],[94,308],[-34,76],[86,279],[-34,-72],[67,304],[117,281],[46,103],[-21,-52],[-28,21],[42,265],[63,257],[-28,-54],[-14,-105],[69,128],[37,131],[-8,174],[56,221],[47,-19],[0,65],[60,181],[-74,9],[-12,-81],[20,61],[16,41],[-63,-21],[65,266],[61,233],[120,286],[31,69],[10,201],[0,78],[56,235],[9,127],[48,-57],[39,31],[46,309],[4,181],[22,63],[-28,140],[69,290],[106,297],[22,172],[50,202],[95,316],[42,36],[-14,-6],[44,279],[52,274],[88,329],[62,-11],[-48,-14],[15,-61],[54,100],[32,68],[130,291],[8,125],[65,222],[23,-107],[68,210],[-24,150],[-7,-107],[48,102],[12,49],[111,312],[4,46],[43,37],[25,-73],[60,102],[8,12],[20,33],[-37,-64],[-19,15],[48,308],[150,211],[35,227],[64,274],[66,262],[119,308],[45,261],[24,99],[44,232],[39,-6]];
+const NOCHE = { alto: "#091C41", medio: "#0D2656", bajo: "#143571", orilla: "#06142F", acero: "#A9BFE8", aceroS: "#4F6FAF", aceroN: "#22417F", sombra: "#0A1F4A" };
+/* Un estallido es una esfera de estelas. Cada una nace fina, engorda hacia
+   afuera y se apaga en punta; las que vienen hacia quien mira se ven cortas y
+   claras. `peso` la hace caer: con mucho, queda un sauce. */
+function estallido(x, y, R, c, k, { sim = "", letra = 26, N = 110, peso = 0.12, hueco = 0.25, grosor = 1, corazon = 0, baja = 0, semilla = 1 } = {}) {
+  const r = azar(semilla), G = Math.PI * (3 - Math.sqrt(5)); let cola = "", cuerpo = "", brillo = "", punta = "", brasa = "";
+  const huso = (P, a, b, ancho, w) => {   /* huso que sigue la curva de caída */
+    const T = [a, a + (b - a) * 0.4, a + (b - a) * ancho, b].map(P), g = [0, 0.5, 1, 0], A = [], B = [];
+    T.forEach(([px, py], i) => { const [q0, q1] = [T[Math.max(0, i - 1)], T[Math.min(3, i + 1)]], dx = q1[0] - q0[0], dy = q1[1] - q0[1], d = Math.hypot(dx, dy) || 1; A.push([px - (dy / d) * w * g[i], py + (dx / d) * w * g[i]]); B.unshift([px + (dy / d) * w * g[i], py - (dx / d) * w * g[i]]); });
+    return "M" + [...A, ...B.slice(1, 3)].map((q) => `${n(q[0])} ${n(q[1])}`).join("L") + "Z";
+  };
+  for (let i = 0; i < N; i++) {
+    const z = 1 - (2 * (i + 0.5)) / N, ro = Math.sqrt(1 - z * z), t = i * G + (r() - 0.5) * 0.22, L = R * (0.84 + r() * 0.2), ux = Math.cos(t) * ro, uy = Math.sin(t) * ro;
+    const P = (q) => [x + ux * L * q, y + uy * L * q + peso * R * q * q * (0.55 + 0.45 * ro)], q0 = hueco / Math.max(ro, 0.01);
+    if (q0 > 0.72) continue;
+    if (baja && Math.abs(P(0.6)[0] - x) < letra * 0.75 && Math.abs(P(0.6)[1] - y - baja) < letra * 0.85) continue;   /* que nada cruce el símbolo */
+    const w = (R > 70 ? 2.1 : 1.25) * grosor * (0.72 + 0.5 * (z + 1) / 2), frente = z > 0.05;
+    if (frente) cuerpo += huso(P, q0, 1, 0.74, w); else cola += huso(P, q0, 0.98, 0.7, w);
+    if (z > 0.35) brillo += huso(P, q0 + (1 - q0) * 0.45, 0.97, 0.7, w * 0.42);
+    if (i % 2 === 0) { const [bx, by] = P(1.045); punta += `M${n(bx)} ${n(by)}h.1`; }
+    if (i % 3 === 0) { const [ex, ey] = P(1.1 + r() * 0.06), [fx, fy] = P(1.18 + r() * 0.1); brasa += `M${n(ex)} ${n(ey)}h.1M${n(fx)} ${n(fy + 2)}h.1`; }
   }
-  return `<g class="fuego fuego--${k}">` + circ(x, y, R * 1.05, color, ' fill-opacity="0.1"') + circ(x, y, R * 0.6, claro, ' fill-opacity="0.09"') + capas.map(([d, , c, w]) => linea(d, c, w)).join("") + p +
-    (sim ? `<text x="${n(x)}" y="${n(y + letra * 0.34)}" text-anchor="middle" font-size="${letra}" fill="${C.blanco}" class="simbolo">${sim}</text>` : "") + "</g>";
+  let nucleo = ""; for (let i = 0; i < corazon; i++) { const t = (i / corazon) * 2 * Math.PI, q = R * hueco * 0.93; nucleo += `M${n(x + Math.cos(t) * q)} ${n(y + Math.sin(t) * q)}h.1`; }
+  return `<g class="fuego fuego--${k}">` + forma(cola, c[0]) + forma(cuerpo, c[1]) + forma(brillo, c[2]) + linea(brasa, c[1], R > 70 ? 1.5 : 1.1) + linea(punta, c[2], R > 70 ? 2.6 : 1.8) + (nucleo ? linea(nucleo, c[1], 2.2) : "") +
+    (sim ? `<text x="${n(x)}" y="${n(y + baja + letra * 0.35)}" text-anchor="middle" font-size="${letra}" fill="${C.blanco}" class="simbolo">${sim}</text>` : "") + "</g>";
 }
-function copa(x, y, giro, k) {
-  /* Copa flauta con escala graduada, como una probeta. */
-  let s = `<g transform="rotate(${giro} ${x} ${y})">`;
-  s += forma(`M${x - 25} ${y - 176}q-6 92 25 112q31 -20 25 -112z`, C.blanco, ' fill-opacity="0.13"');
-  s += forma(`M${x - 25.6} ${y - 146}q0 66 25.6 80q25.6 -14 25.6 -80q-13 6 -25.6 0t-25.6 0z`, C.amb300);
-  for (let i = 0; i < 4; i++) s += linea(`M${x + 23 - i * 1.6} ${y - 138 + i * 14}h${i % 2 ? -6 : -10}`, C.amb900, 1.6, ' stroke-opacity="0.55"');
-  [[-9, -84, 2.4], [5, -96, 3], [-3, -112, 2.2], [9, -120, 2.6], [-11, -126, 2]].forEach(([a, b, r], i) => { s += circ(x + a, y + b, r, C.amb50, ` class="burbuja burbuja--${(i + k) % 3}"`); });
-  s += linea(`M${x - 25} ${y - 176}q-6 92 25 112q31 -20 25 -112`, C.cob100, 3) + linea(`M${x} ${y - 64}V${y - 6}`, C.cob100, 4) + forma(`M${x - 30} ${y}q2 -9 30 -9q28 0 30 9z`, C.cob100);
-  s += linea(`M${x - 17} ${y - 164}q-2 34 4 56`, C.blanco, 3, ' stroke-opacity="0.6"');
-  return s + "</g>";
+/* la estela del cohete, desde la costa hasta el estallido */
+const cohete = (x0, y0, x1, y1, c) => { const mx = x0 + (x1 - x0) * 0.2, my = (y0 + y1) / 2; return forma(`M${x0 - 0.4} ${y0}Q${n(mx - 0.4)} ${n(my)} ${x1 - 1.2} ${y1}h2.4Q${n(mx + 0.4)} ${n(my)} ${x0 + 0.4} ${y0}Z`, c, ' fill-opacity=".5"'); };
+/* reflejo en el río: láminas horizontales que se abren hacia la orilla */
+function reflejo(x, w, agua, c, k, semilla) {
+  const r = azar(semilla); let a = "", b = "";
+  for (let y = agua + 4, i = 0; y < 446; i++) { const u = (y - agua) / 60, L = w * (0.34 + u * 0.8) * (0.45 + r() * 0.75), h = 0.7 + u * 1.5, m = x + (r() - 0.5) * w * (0.25 + u * 0.7); const d = `M${n(m - L)} ${n(y)}Q${n(m)} ${n(y - h)} ${n(m + L)} ${n(y)}Q${n(m)} ${n(y + h)} ${n(m - L)} ${n(y)}Z`; if (i % 3 === 1) b += d; else a += d; y += 2.7 + u * 2.6; }
+  return `<g class="fuego-luz fuego-luz--${k}">` + forma(a, c[1], ' fill-opacity=".8"') + forma(b, c[0], ' fill-opacity=".9"') + "</g>";
 }
-/* Puente General Manuel Belgrano (Chaco – Corrientes), visto desde la costa:
-   dos torres en A achatada, dos tirantes paralelos por lado, viaducto de acceso
-   y el Paraná con el reflejo de los fuegos. Dibujo propio, simplificado. */
-function puente(agua, x1, x2, esc, color, reflejos, semilla) {
-  const r = azar(semilla), tab = agua - 36 * esc, cima = agua - 92 * esc, medio = (tab + cima) / 2 + 3 * esc;
-  let s = "", v = "";
-  for (let x = x1 - 132 * esc; x > x1 - 900; x -= 30 * esc) v += `M${n(x)} ${n(tab)}V${n(agua)}`;
-  for (let x = x2 + 132 * esc; x < x2 + 900; x += 30 * esc) v += `M${n(x)} ${n(tab)}V${n(agua)}`;
-  s += linea(v, color, n(2.6 * esc));
-  [x1, x2].forEach((x) => {
-    let t = "";
-    [[cima, 112], [medio, 58]].forEach(([y, a]) => { t += `M${n(x - 4 * esc)} ${n(y)}L${n(x - a * esc)} ${n(tab)}M${n(x + 4 * esc)} ${n(y)}L${n(x + a * esc)} ${n(tab)}`; });
-    s += linea(t, color, n(1.5 * esc));
-    s += linea(`M${n(x - 13 * esc)} ${n(tab)}L${n(x - 5 * esc)} ${n(cima)}H${n(x + 5 * esc)}L${n(x + 13 * esc)} ${n(tab)}M${n(x - 9.6 * esc)} ${n(medio)}H${n(x + 9.6 * esc)}`, color, n(4 * esc));
-    s += linea(`M${n(x - 24 * esc)} ${n(tab)}L${n(x - 8 * esc)} ${n(agua - 6 * esc)}M${n(x + 24 * esc)} ${n(tab)}L${n(x + 8 * esc)} ${n(agua - 6 * esc)}`, color, n(4 * esc)) + forma(`M${n(x - 19 * esc)} ${n(agua - 7 * esc)}h${n(38 * esc)}v${n(7 * esc)}h${n(-38 * esc)}z`, color);
-  });
-  s += linea(`M-2000 ${n(tab)}H${n(x1 - 60)}Q${n((x1 + x2) / 2)} ${n(tab - 5 * esc)} ${n(x2 + 60)} ${n(tab)}H2640`, color, n(4.6 * esc));
-  s += forma(`M-2000 ${n(agua)}H2640V464H-2000Z`, C.cob950, ' fill-opacity="0.55"') + linea(`M-2000 ${n(agua)}H2640`, color, 1.2, ' stroke-opacity="0.6"');
-  reflejos.forEach(([x, c, w], i) => {
-    for (let k = 0; k < 5; k++) { const a = w * (1 - k * 0.13) * (0.55 + r() * 0.5); s += linea(`M${n(x - a / 2 + (r() - 0.5) * 12)} ${n(agua + 5 + k * 5.2)}h${n(a)}`, c, 2.2, ` stroke-opacity="${n(0.75 - k * 0.09)}" class="chispa chispa--${(i + k) % 4}"`); }
-  });
+/* Puente General Manuel Belgrano: torres de dos patas que cierran en un
+   travesaño, dos tirantes por lado, tablero apenas arqueado con sus faroles y
+   accesos de columnas dobles. Dibujo propio a partir de fotografías. */
+function puente(agua, x1, x2) {
+  const tab = (x) => { const m = (x1 + x2) / 2, d = Math.abs(x - m); return 350 + (d < 250 ? 5 * (d / 250) ** 2 : 5 + (d - 250) * 0.012); }, cima = 262, A = NOCHE;
+  let s = "", col = "", colS = "", bases = "";
+  const pares = (x) => { col += `M${n(x)} ${n(tab(x) + 6)}h2.6V${agua}h-2.6zM${n(x + 8)} ${n(tab(x) + 6)}h2.6V${agua}h-2.6z`; colS += `M${n(x + 2.6)} ${n(tab(x) + 6)}h1.8V${agua}h-1.8zM${n(x + 10.6)} ${n(tab(x) + 6)}h1.8V${agua}h-1.8z`; };
+  for (let x = x1 - 150; x > -1150; x -= 34) pares(x);
+  for (let x = x2 + 140; x < 1250; x += 34) pares(x);
+  s += forma(colS, A.sombra) + forma(col, A.aceroN);
+  /* tirantes: van detrás de las patas */
+  let ti = ""; for (const x of [x1, x2]) for (const [y, a] of [[cima + 7, 122], [cima + 30, 66]]) for (const k of [-1, 1]) for (const o of [0, 5]) ti += `M${n(x + k * 6 + o)} ${y}L${n(x + k * a + o)} ${n(tab(x + k * a))}`;
+  s += linea(ti, A.aceroS, 1.15);
+  for (const x of [x1, x2]) {
+    /* pata lejana, en sombra; pata cercana, con canto iluminado */
+    s += forma(`M${x + 5} ${cima}h7L${x + 21} 350H${x + 13}Z`, A.aceroN) + forma(`M${x - 11} ${cima}h9L${x - 9} 350H${x - 20}Z`, A.aceroS) + forma(`M${x - 11} ${cima}h3.4L${x - 16} 350H${x - 20}Z`, A.acero);
+    s += forma(`M${x - 13} ${cima - 3}H${x + 14}V${cima + 6}H${x - 13}Z`, A.aceroS) + forma(`M${x - 13} ${cima - 3}H${x + 14}V${cima - 0.4}H${x - 13}Z`, A.acero) + forma(`M${x - 15.6} 306H${x + 16.6}V312H${x - 16.2}Z`, A.aceroN);
+    /* bajo el tablero las patas se inclinan hacia la base */
+    s += forma(`M${x - 34} 356h9L${x - 4} ${agua - 5}h-9ZM${x + 26} 356h9L${x + 14} ${agua - 5}h-9Z`, A.aceroN) + forma(`M${x - 20} 356h10L${x - 6} ${agua - 5}h-10ZM${x + 12} 356h8L${x + 11} ${agua - 5}h-8Z`, A.aceroS);
+    s += forma(`M${x - 26} ${agua - 6}H${x + 27}V${agua + 3}H${x - 26}Z`, A.aceroN) + forma(`M${x - 26} ${agua - 6}H${x + 27}V${agua - 4}H${x - 26}Z`, A.aceroS);
+    bases += `M${x - 30} ${agua + 3}H${x + 31}V${agua + 5}H${x - 30}Z`;
+  }
+  s += forma(bases, A.orilla);
+  /* tablero: canto iluminado, viga y sombra */
+  const ar = (dy) => { let d = ""; for (let x = -2000; x <= 2640; x += x > -200 && x < 860 ? 20 : 120) d += `${d ? "L" : "M"}${x} ${n(tab(x) + dy)}`; return d; }, cinta = (a, b, c) => { const v = ar(b).replace("M", "L").split("L").filter(Boolean).reverse().map((q) => "L" + q).join(""); return forma(ar(a) + v + "Z", c); };
+  s += cinta(0, 7.4, A.aceroN) + cinta(0, 2.4, A.acero) + cinta(7.4, 9, A.sombra);
+  /* faroles */
+  let po = "", lu = ""; for (let x = -1150; x < 1250; x += 42) { if (Math.abs(x - x1) < 14 || Math.abs(x - x2) < 14) continue; po += `M${x} ${n(tab(x))}v-10`; lu += `M${x} ${n(tab(x) - 10.6)}h.1`; }
+  for (const x of [x1, x2]) lu += `M${x - 6} ${cima + 11}h.1M${x + 7} ${cima + 11}h.1`;
+  s += linea(po, A.aceroS, 0.9) + linea(lu, "#FFE1A3", 3);
   return s;
 }
+/* la luz de cada estallido sobre el puente */
+function tinte(x, a, c, k, torre) {
+  let d = ""; for (let i = -10; i <= 10; i++) { const u = i / 10, m = (176 + 470) / 2, q = Math.abs(x + u * a - m), y = 350 + (q < 250 ? 5 * (q / 250) ** 2 : 5); d += `${d ? "L" : "M"}${n(x + u * a)} ${n(y - 0.2)}`; }
+  return `<g class="fuego-luz fuego-luz--${k}">` + linea(d, c, 2) + (torre ? forma(`M${torre - 13} 259H${torre + 14}V261H${torre - 13}ZM${torre - 11} 268h2.6L${torre - 17} 349H${torre - 20}Z`, c) : "") + "</g>";
+}
+/* Copa flauta en primer plano, cortada por el borde: vidrio, vino graduado
+   como una probeta y las luces de los fuegos en el borde. */
+function copa(x, y, giro, k, luz) {
+  const V = (dx, y0, y1) => `M${x - 31 + dx} ${y - y0}`;
+  let s = `<g class="copa copa--${k}"><g transform="rotate(${giro} ${x} ${y})">`;
+  const vaso = `M${x - 30} ${y - 216}C${x - 37} ${y - 150} ${x - 36} ${y - 96} ${x - 4} ${y - 72}H${x + 4}C${x + 36} ${y - 96} ${x + 37} ${y - 150} ${x + 30} ${y - 216}Z`;
+  const vino = `M${x - 33.4} ${y - 176}C${x - 35} ${y - 132} ${x - 32} ${y - 96} ${x - 3} ${y - 77}H${x + 3}C${x + 32} ${y - 96} ${x + 35} ${y - 132} ${x + 33.4} ${y - 176}Z`;
+  s += forma(vaso, "#BFD2F6", ' fill-opacity=".2"') + forma(vino, "#F2AC2E");
+  s += forma(`M${x + 8} ${y - 176}C${x + 14} ${y - 130} ${x + 12} ${y - 96} ${x - 3} ${y - 77}H${x + 3}C${x + 32} ${y - 96} ${x + 35} ${y - 132} ${x + 33.4} ${y - 176}Z`, "#C97F14");
+  s += forma(`M${x - 33.4} ${y - 176}C${x - 35} ${y - 132} ${x - 32} ${y - 100} ${x - 14} ${y - 84}C${x - 24} ${y - 108} ${x - 25} ${y - 140} ${x - 22} ${y - 176}Z`, "#FFD777");
+  s += `<ellipse cx="${x}" cy="${y - 176}" rx="33.4" ry="5" fill="#FFE9B5"/><ellipse cx="${x}" cy="${y - 175}" rx="28" ry="3.4" fill="#F6C25B"/>`;
+  for (let i = 0; i < 5; i++) s += linea(`M${n(x + 31 - i * 1.3)} ${y - 164 + i * 14}h${i % 2 ? -7 : -12}`, "#6B3F00", 1.5, ' stroke-opacity=".7"');
+  [[-6, -100, 2.2], [3, -114, 2.8], [-4, -128, 2], [6, -140, 2.6], [-9, -150, 2], [0, -161, 2.4]].forEach(([a, b, r], i) => { s += circ(x + a, y + b, r, "#FFF3D6", ` class="burbuja burbuja--${(i + k) % 3}"`); });
+  s += forma(`M${x - 4} ${y - 74}H${x + 4}L${x + 2.6} ${y - 50}V${y + 40}H${x - 2.6}V${y - 50}Z`, "#8AABE7") + forma(`M${x - 4} ${y - 74}h3L${x - 1} ${y + 40}H${x - 2.6}V${y - 50}Z`, "#EAF1FF");
+  s += linea(`M${x - 30} ${y - 216}C${x - 37} ${y - 150} ${x - 36} ${y - 96} ${x - 4} ${y - 72}M${x + 4} ${y - 72}C${x + 36} ${y - 96} ${x + 37} ${y - 150} ${x + 30} ${y - 216}`, "#D8E5FD", 2) + `<ellipse cx="${x}" cy="${y - 216}" rx="30" ry="4.6" fill="none" stroke="#D8E5FD" stroke-width="2"/>`;
+  s += forma(`M${x - 25} ${y - 204}C${x - 30} ${y - 160} ${x - 29} ${y - 126} ${x - 20} ${y - 106}C${x - 24} ${y - 136} ${x - 24} ${y - 164} ${x - 20} ${y - 203}Z`, "#fff", ' fill-opacity=".75"') + `<g class="fuego-luz fuego-luz--${luz[1]}">` + linea(`M${x + 25} ${y - 206}C${n(x + 30)} ${y - 160} ${x + 30} ${y - 130} ${x + 24} ${y - 112}`, luz[0], 3.2) + "</g>";
+  return s + "</g></g>";
+}
 function anioNuevoEscena() {
+  const agua = 384, A = NOCHE, r = azar(5);
+  const SR = ["#A3202B", "#F0616B", "#FFE3E0"], NA = ["#C97F14", "#FFC74F", "#FFF6DC"], BA = ["#0C7A58", "#5FD3A4", "#EAFFF5"], CU = ["#2A5BC0", "#7FB0FF", "#EAF3FF"], KA = ["#7C3A97", "#D88BEA", "#FCEBFF"];
+  const F = [[170, 74, 118], [338, 4, 92], [520, 78, 128], [48, -46, 40], [626, 262, 40]];
+  const libre = (x, y) => F.every(([a, b, R]) => Math.hypot(x - a, y - b) > R * 1.02);
   let s = "";
-  const r = azar(5);
-  for (let i = 0; i < 34; i++) s += circ(10 + r() * 620, 10 + r() * 380, 0.9 + r() * 1.2, C.cob100, ` class="chispa chispa--${i % 4}" fill-opacity="0.6"`);
-  /* estelas */
-  s += linea("M144 356Q138 290 132 214", C.rojoClaro, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M508 356Q514 300 516 232", C.vir300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M322 230Q320 200 318 176", C.amb300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"');
-  s += fuego(126, 122, 98, C.rojo, C.rojoClaro, 14, "Sr", 0, 27);
-  s += fuego(318, 96, 84, C.amb400, C.amb100, 13, "Na", 1, 25, 0.35);
-  s += fuego(520, 134, 100, C.vir300, C.vir100, 14, "Ba", 2, 27);
-  s += fuego(58, 288, 50, C.cob300, C.cob100, 10, "Cu", 3, 16);
-  s += fuego(590, 292, 48, C.mau300, C.mau100, 10, "K", 1, 16);
-  s += puente(398, 176, 470, 1.06, C.cob300, [[70, C.cob300, 40], [140, C.rojoClaro, 74], [323, C.amb300, 60], [516, C.vir300, 78], [590, C.mau300, 38]], 21);
-  s += copa(268, 424, 9, 0) + copa(378, 424, -9, 1);
-  /* choque */
-  s += estrella(323, 226, 15, 4.5, 4, C.amb50, ' class="halo"');
-  const col = [C.amb300, C.mau300, C.vir300, C.rojoClaro, C.cob300];
-  for (let i = 0; i < 26; i++) {
-    const x = 170 + r() * 310, y = 250 + r() * 130, g = Math.round(r() * 90);
-    if (Math.abs(x - 268) < 40 || Math.abs(x - 378) < 40) continue;
-    s += i % 2 ? `<rect x="${n(x)}" y="${n(y)}" width="9" height="4.5" rx="1" fill="${col[i % 5]}" transform="rotate(${g} ${n(x)} ${n(y)})"/>` : circ(x, y, 2.6, col[i % 5]);
-  }
+  /* cielo en tres tintas, con el límite grabado a líneas */
+  s += `<rect x="-2000" y="250" width="4640" height="140" fill="${A.medio}"/><rect x="-2000" y="322" width="4640" height="70" fill="${A.bajo}"/>`;
+  let g1 = "", g2 = ""; for (let i = 0; i < 9; i++) { g1 += `M-2000 ${n(247 - i * 5.4)}h4640v${n(3.4 - i * 0.36)}h-4640z`; g2 += `M-2000 ${n(319 - i * 4.6)}h4640v${n(2.9 - i * 0.3)}h-4640z`; }
+  s += forma(g1, A.medio) + forma(g2, A.bajo);
+  /* estrellas: Vía Láctea, relleno tenue y las que tienen nombre */
+  let v = "", v2 = "", f = "", f2 = ""; VIA.forEach(([x, y], i) => { if (libre(x, y)) { if (i % 4) v += `M${x} ${y}h.1`; else v2 += `M${x} ${y}h.1`; } });
+  const cruz = ([x, y]) => x > -40 && x < 75 && y > 165 && y < 262, texto = ([x, y]) => x > -670 && x < -190 && y > 0 && y < 262;
+  for (let i = 0; i < 320; i++) { const q = [-1100 + r() * 2300, -98 + r() ** 1.25 * 400], fuerte = r() < 0.28; if (!libre(...q) || cruz(q) || (texto(q) && (fuerte || r() < 0.65))) continue; const d = `M${n(q[0])} ${n(q[1])}h.1`; if (fuerte) f2 += d; else f += d; }
+  s += linea(v, "#7F9FDC", 1.2) + linea(v2, "#B9CFF8", 1.7) + linea(f, "#7E9FDD", 1.4) + linea(f2, "#C4D6FA", 2.1);
+  const Z = new Set(CRUZ.map((q) => q.join()));
+  CIELO.forEach(([x, y, m]) => { if (y > (m < 1 ? 344 : 312) || !libre(x, y) || Z.has([x, y, m].join())) return; const q = Math.max(1, 2.9 - m * 0.45); s += (m < 1 ? estrella(x, y, q * 2.6, q * 0.5, 4, "#FFF6DC") : "") + circ(x, y, q, m < 1 ? "#FFF6DC" : "#D8E5FD"); });
+  /* la Cruz del Sur: más grande, para que se reconozca */
+  s += '<g class="cruz">' + CRUZ.map(([x, y, m], i) => { const q = 4.4 - m * 0.72; return m < 2 ? estrella(x, y, q * 2.5, q * 0.6, 4, i === 2 ? "#FFD9B0" : "#FFFFFF") + circ(x, y, q * 0.8, i === 2 ? "#FFD9B0" : "#FFFFFF") : circ(x, y, q, "#FFFFFF"); }).join("") + "</g>";
+  /* costa lejana, con sus luces */
+  s += forma("M-2000 384V372L-1500 366L-1210 372L-980 364L-700 371L-520 365L-330 372L-150 367L60 373L230 368L420 373L560 366L640 371L700 360H716V352H730V364H752V346H766V362H790V355H806V366L960 362L1200 370L2640 364V384Z", A.orilla);
+  let lc = ""; for (let x = -1100; x < 1200; x += 9 + r() * 46) lc += `M${n(x)} ${n(376 + r() * 4)}h.1`; s += linea(lc, "#F6C25B", 1.7);
+  /* río */
+  s += `<rect x="-2000" y="${agua}" width="4640" height="90" fill="${A.medio}"/>`;
+  let on = "", os = ""; for (let y = agua + 3, i = 0; y < 450; i++, y += 3 + i * 0.32) for (let x = -1150 + r() * 60; x < 1200; x += 60 + r() * 150) { const L = 14 + r() * 44 + i * 2, h = 0.6 + i * 0.09, d = `M${n(x - L)} ${n(y)}Q${n(x)} ${n(y - h)} ${n(x + L)} ${n(y)}Q${n(x)} ${n(y + h)} ${n(x - L)} ${n(y)}Z`; if (r() < 0.6) os += d; else on += d; }
+  s += forma(os, A.orilla) + forma(on, "#2A5196");
+  s += reflejo(170, 60, agua, SR, 0, 11) + reflejo(338, 44, agua, NA, 1, 12) + reflejo(520, 64, agua, BA, 2, 13) + reflejo(48, 16, agua, CU, 3, 14) + reflejo(626, 20, agua, KA, 1, 15);
+  /* cohetes y estallidos: peonía, sauce y crisantemo, y dos lejanos */
+  s += cohete(150, 372, 170, 206, SR[1]) + cohete(548, 372, 520, 222, BA[1]) + cohete(632, 372, 626, 306, KA[1]);
+  s += estallido(48, -46, 38, CU, 3, { sim: "Cu", letra: 15, N: 64, hueco: 0.34, semilla: 9 }) + estallido(626, 262, 38, KA, 1, { sim: "K", letra: 15, N: 64, hueco: 0.32, semilla: 12 });
+  s += estallido(338, 4, 92, NA, 1, { sim: "Na", letra: 25, N: 104, peso: 0.62, hueco: 0.27, baja: 10, grosor: 0.86, semilla: 5 }) + estallido(170, 74, 112, SR, 0, { sim: "Sr", letra: 30, N: 132, hueco: 0.24, semilla: 3 }) + estallido(520, 78, 122, BA, 2, { sim: "Ba", letra: 31, N: 150, peso: 0.18, hueco: 0.23, semilla: 8 });
+  s += puente(agua, 176, 470);
+  s += tinte(150, 150, SR[1], 0, 176) + tinte(333, 40, NA[1], 1) + tinte(520, 140, BA[1], 2, 470);
+  s += copa(271, 486, 8, 0, [SR[1], 0]) + copa(389, 486, -8, 1, [BA[1], 2]);
+  s += `<g class="brindis">` + estrella(330, 273, 17, 3, 4, "#FFF6DC") + linea("M330 250v-8M314 257l-6 -6M346 257l6 -6", "#FFD777", 2.2) + "</g>";
   guardar("anio-nuevo-escena", svg(640, 440, s, ' class="escena"'));
 }
 function anioNuevoCenefa() {
@@ -368,7 +430,7 @@ function anioNuevoCenefa() {
 function anioNuevoTrazo(sufijo, col, claro) {
   let s = "";
   PICOS.forEach(([c, a, b, h], i) => { s += area(c, a * 0.3, b * 0.34, h * 0.82, col[i], 0.6); });
-  PICOS.forEach(([c, , , h], i) => { s += fuego(c, 320 - h * 0.82 - 4, [40, 56, 48, 36][i], col[i], claro[i], [14, 18, 16, 14][i], "", i).replace(/<g[^>]*>|<\/g>/g, ""); });
+  PICOS.forEach(([c, , , h], i) => { s += estallido(c, 320 - h * 0.82 - 4, [40, 56, 48, 36][i], [col[i], col[i], claro[i]], i, { N: [44, 60, 52, 40][i], hueco: 0.16, peso: 0.1, grosor: 1.15, semilla: i + 2 }).replace(/<g[^>]*>|<\/g>/g, ""); });
   s += linea("M0 318.5H1000", claro[0], 3, ' stroke-opacity="0.75"');
   guardar("anio-nuevo-trazo" + sufijo, svg(1000, 320, s));
 }
