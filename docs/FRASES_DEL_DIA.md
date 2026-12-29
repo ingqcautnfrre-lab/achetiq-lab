@@ -13,7 +13,7 @@ Agregar frases cambia cuál corresponde a cada día futuro; no afecta nada más.
 ## Criterio
 
 - Sólo frases con obra, carta, discurso o recopilación identificable. Las que no pudieron rastrearse se descartaron.
-- Las 15 del libro de Fogler conservan la redacción de esa edición.
+- Las 15 del libro de Fogler conservan la redacción de esa edición. Su procedencia queda sólo en los datos (`fogler`); la página no la muestra.
 - Las traducciones de las demás son propias.
 - 4 llevan `atribuida`, y la página lo indica, porque no se halló la fuente original: Marie Curie, Galileo Galilei, Sócrates, Samuel Johnson.
 
