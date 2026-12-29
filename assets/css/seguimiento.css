@@ -288,9 +288,21 @@
   color: var(--color-text-faint);
 }
 
-/* Dentro de una fila, valor y aclaración alinean por abajo aunque la
-   etiqueta de un vecino ocupe dos renglones. */
-.seg-grupo__grid .seg-kpi__value-wrap { margin-top: auto; }
+/* Etiqueta, valor y aclaración comparten renglón con las tarjetas
+   vecinas aunque a una le ocupen dos líneas (subgrid). Sin soporte, la
+   tarjeta conserva su apilado normal. */
+@supports (grid-template-rows: subgrid) {
+  .seg-grupo__grid > .seg-kpi {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-1);
+  }
+
+  /* Los promedios comparten fila con la excepción, que es más alta: el
+     espacio sobrante queda debajo de la aclaración. */
+  .seg-grupo--promedios .seg-grupo__grid { grid-template-rows: auto auto 1fr; }
+}
 
 /* Casillero de la excepción al régimen de correlativas (spec §6.12).
    La situación se dice con palabras; el color sólo la refuerza. */
