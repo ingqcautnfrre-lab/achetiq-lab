@@ -8,7 +8,8 @@
      9 de Julio   la puerta se abre y entra la luz
      Halloween    la sombra crece, abre los ojos y mira al puntero
      Pascuas      el huevo gira y se frena; el puntero lo hace girar
-     Año Nuevo    los fuegos estallan escalonados
+     Año Nuevo    los fuegos estallan escalonados, su luz llega al
+                  puente y al río, y las copas chocan
      Navidad      los adornos se mecen y se aquietan
    Tocar o hacer clic en el dibujo repite un gesto breve.
    Los tiempos están en fechas-especiales.css.
