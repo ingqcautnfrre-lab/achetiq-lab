@@ -36,7 +36,7 @@
   {"numero": 18, "nombre": "Matemática Superior Aplicada", "nivel": "III", "simbolo": "Ms", "pigmento": "indigo"},
   {"numero": 19, "nombre": "Ciencia de los Materiales", "nivel": "III", "simbolo": "Cm", "pigmento": "sepia"},
   {"numero": 20, "nombre": "Fisicoquímica", "nivel": "III", "simbolo": "Fq", "pigmento": "purpura"},
-  {"numero": 21, "nombre": "Fenómenos de Transporte", "nivel": "III", "simbolo": "Ft", "pigmento": "viridian"},
+  {"numero": 21, "nombre": "Fenómenos de Transporte", "nivel": "III", "simbolo": "FdT", "pigmento": "viridian"},
   {"numero": 22, "nombre": "Química Analítica", "nivel": "III", "simbolo": "Qa", "pigmento": "cardenillo"},
   {"numero": 23, "nombre": "Microbiología y Química Biológica", "nivel": "III", "simbolo": "Mb", "pigmento": "oliva"},
   {"numero": 24, "nombre": "Química Aplicada", "nivel": "III", "simbolo": "Qp", "pigmento": "ambar"},

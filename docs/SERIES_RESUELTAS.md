@@ -126,8 +126,8 @@ colores, genera la página de la materia y ejecuta `npm run build`. `--series 4,
 `--solo-diseno` renueva el diseño de lo publicado sin traer contenido nuevo.
 
 Publicación del 2026-12-28 (`--solo-diseno`): los mismos 27 ejercicios, con el texto, las fórmulas, las figuras y
-los valores comprobados uno por uno contra la publicación anterior; diseño nuevo, solo modo claro. Los PDF conservan
-el diseño anterior hasta que se regeneren (§2.1).
+los valores comprobados uno por uno contra la publicación anterior; diseño nuevo, solo modo claro. **Pendiente** (decisión del usuario, 2026-12-28): los
+PDF conservan el diseño anterior y se rehacen (§2.1) cuando se retomen las guías de esta materia, en este sitio y en el oficial.
 
 Compilación publicada el 2026-11-15: los mismos 27 ejercicios, 37 035 790 bytes, motor KaTeX, con la plantilla
 del motor que agrega el menú «Descargar» de cada ejercicio con dos opciones —«Descargar PDF» (la versión a la
