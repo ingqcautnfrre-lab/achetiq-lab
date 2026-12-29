@@ -223,24 +223,47 @@ function copa(x, y, giro, k) {
   s += linea(`M${x - 17} ${y - 164}q-2 34 4 56`, C.blanco, 3, ' stroke-opacity="0.6"');
   return s + "</g>";
 }
+/* Puente General Manuel Belgrano (Chaco – Corrientes), visto desde la costa:
+   dos torres en A achatada, dos tirantes paralelos por lado, viaducto de acceso
+   y el Paraná con el reflejo de los fuegos. Dibujo propio, simplificado. */
+function puente(agua, x1, x2, esc, color, reflejos, semilla) {
+  const r = azar(semilla), tab = agua - 36 * esc, cima = agua - 92 * esc, medio = (tab + cima) / 2 + 3 * esc;
+  let s = "", v = "";
+  for (let x = x1 - 132 * esc; x > x1 - 900; x -= 30 * esc) v += `M${n(x)} ${n(tab)}V${n(agua)}`;
+  for (let x = x2 + 132 * esc; x < x2 + 900; x += 30 * esc) v += `M${n(x)} ${n(tab)}V${n(agua)}`;
+  s += linea(v, color, n(2.6 * esc));
+  [x1, x2].forEach((x) => {
+    let t = "";
+    [[cima, 112], [medio, 58]].forEach(([y, a]) => { t += `M${n(x - 4 * esc)} ${n(y)}L${n(x - a * esc)} ${n(tab)}M${n(x + 4 * esc)} ${n(y)}L${n(x + a * esc)} ${n(tab)}`; });
+    s += linea(t, color, n(1.5 * esc));
+    s += linea(`M${n(x - 13 * esc)} ${n(tab)}L${n(x - 5 * esc)} ${n(cima)}H${n(x + 5 * esc)}L${n(x + 13 * esc)} ${n(tab)}M${n(x - 9.6 * esc)} ${n(medio)}H${n(x + 9.6 * esc)}`, color, n(4 * esc));
+    s += linea(`M${n(x - 24 * esc)} ${n(tab)}L${n(x - 8 * esc)} ${n(agua - 6 * esc)}M${n(x + 24 * esc)} ${n(tab)}L${n(x + 8 * esc)} ${n(agua - 6 * esc)}`, color, n(4 * esc)) + forma(`M${n(x - 19 * esc)} ${n(agua - 7 * esc)}h${n(38 * esc)}v${n(7 * esc)}h${n(-38 * esc)}z`, color);
+  });
+  s += linea(`M-2000 ${n(tab)}H${n(x1 - 60)}Q${n((x1 + x2) / 2)} ${n(tab - 5 * esc)} ${n(x2 + 60)} ${n(tab)}H2640`, color, n(4.6 * esc));
+  s += forma(`M-2000 ${n(agua)}H2640V464H-2000Z`, C.cob950, ' fill-opacity="0.55"') + linea(`M-2000 ${n(agua)}H2640`, color, 1.2, ' stroke-opacity="0.6"');
+  reflejos.forEach(([x, c, w], i) => {
+    for (let k = 0; k < 5; k++) { const a = w * (1 - k * 0.13) * (0.55 + r() * 0.5); s += linea(`M${n(x - a / 2 + (r() - 0.5) * 12)} ${n(agua + 5 + k * 5.2)}h${n(a)}`, c, 2.2, ` stroke-opacity="${n(0.75 - k * 0.09)}" class="chispa chispa--${(i + k) % 4}"`); }
+  });
+  return s;
+}
 function anioNuevoEscena() {
   let s = "";
   const r = azar(5);
   for (let i = 0; i < 34; i++) s += circ(10 + r() * 620, 10 + r() * 380, 0.9 + r() * 1.2, C.cob100, ` class="chispa chispa--${i % 4}" fill-opacity="0.6"`);
   /* estelas */
-  s += linea("M150 430Q138 330 132 214", C.rojoClaro, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M500 430Q512 330 516 232", C.vir300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M322 230Q320 200 318 176", C.amb300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"');
+  s += linea("M144 356Q138 290 132 214", C.rojoClaro, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M508 356Q514 300 516 232", C.vir300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M322 230Q320 200 318 176", C.amb300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"');
   s += fuego(132, 128, 78, C.rojo, C.rojoClaro, 20, "Sr", 0, 28);
   s += fuego(318, 92, 66, C.amb400, C.amb100, 18, "Na", 1, 25);
   s += fuego(516, 144, 80, C.vir300, C.vir100, 20, "Ba", 2, 28);
   s += fuego(70, 296, 42, C.cob300, C.cob100, 14, "Cu", 3, 17);
   s += fuego(584, 306, 38, C.mau300, C.mau100, 14, "K", 1, 17);
-  s += forma("M-2000 424h4640v40H-2000z", C.tinta, ' fill-opacity="0.35"');
+  s += puente(398, 176, 470, 1.06, C.cob300, [[70, C.cob300, 40], [140, C.rojoClaro, 74], [323, C.amb300, 60], [516, C.vir300, 78], [590, C.mau300, 38]], 21);
   s += copa(268, 424, 9, 0) + copa(378, 424, -9, 1);
   /* choque */
   s += estrella(323, 226, 15, 4.5, 4, C.amb50, ' class="halo"');
   const col = [C.amb300, C.mau300, C.vir300, C.rojoClaro, C.cob300];
   for (let i = 0; i < 26; i++) {
-    const x = 170 + r() * 310, y = 262 + r() * 150, g = Math.round(r() * 90);
+    const x = 170 + r() * 310, y = 250 + r() * 130, g = Math.round(r() * 90);
     if (Math.abs(x - 268) < 40 || Math.abs(x - 378) < 40) continue;
     s += i % 2 ? `<rect x="${n(x)}" y="${n(y)}" width="9" height="4.5" rx="1" fill="${col[i % 5]}" transform="rotate(${g} ${n(x)} ${n(y)})"/>` : circ(x, y, 2.6, col[i % 5]);
   }
