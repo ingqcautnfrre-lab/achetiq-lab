@@ -71,7 +71,7 @@
   --f-trazo-tinta: url('../img/fechas/halloween-trazo-tinta.svg');
   --f-fondo: #381426;
   --f-titulo: #FBE7C3;
-  --f-texto: #FBE7C3;
+  --f-texto: #FFF4E0;
   --f-croma: linear-gradient(90deg, #381426 0 20%, #8A2C22 20% 40%, #BC4A1C 40% 60%, #E2701F 60% 80%, #FFC765 80%);
 }
 
@@ -184,6 +184,8 @@ body:has(> .hero) .fecha-cenefa {
   line-height: var(--leading-snug);
   text-wrap: pretty;
 }
+/* En dos renglones queda sobre los anillos oscuros de la luz. */
+[data-fecha="halloween"] .fecha-saludo__bajada { max-width: 21ch; }
 /* El alto se reserva antes de que llegue el dibujo. */
 .fecha-saludo__escena {
   align-self: end;
@@ -198,12 +200,14 @@ body:has(> .hero) .fecha-cenefa {
    la torre, los cuellos del balón y la punta del huevo sobresalen. */
 .escena .solo-telefono { display: none; }
 @media (max-width: 899px) {
-  [data-fecha="mayo"] .fecha-saludo__escena { margin-top: 14%; }
-  [data-fecha="mayo"] .fecha-saludo__escena svg { transform: translateX(13%); }
+  [data-fecha="mayo"] .fecha-saludo__escena { margin-top: 21%; }
+  [data-fecha="mayo"] .fecha-saludo__escena svg { transform: translateX(18%); }
   [data-fecha="halloween"] .fecha-saludo__escena { margin-top: 13%; }
   [data-fecha="pascuas"] .fecha-saludo__escena { margin-top: 27%; }
   /* El portal termina en su cornisa: las columnas no llegan al texto. */
+  [data-fecha="julio"] .fecha-saludo__escena { margin-top: 8%; }
   .escena .solo-telefono { display: inline; }
+  .escena .m-rama { display: none; }
 }
 @media (min-width: 900px) {
   .fecha-saludo__caja {
