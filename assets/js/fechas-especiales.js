@@ -9,7 +9,7 @@
 
      desde / hasta  «MM-DD», ambos días incluidos; o relativo al
                     domingo de Pascua: «pascua-7», «pascua+1».
-     titulo, texto, nota   Saludo del Inicio. {anio} se reemplaza
+     titulo, texto         Saludo del Inicio. {anio} se reemplaza
                     por el año en curso y {edad} por los años que
                     cumple la asociación.
      pigmento       Fondo del saludo (clase en fechas-especiales.css).
@@ -31,14 +31,12 @@
     {
       id: 'anio-nuevo', nombre: 'Año Nuevo', desde: '01-01', hasta: '01-10',
       titulo: 'Feliz {anio}',
-      texto: 'AChETIQ te desea un año con buenos finales y mejores comienzos.',
-      nota: 'El color de cada fuego artificial sale de un metal: estroncio, sodio, bario, cobre y potasio.'
+      texto: 'AChETIQ te desea un año con buenos finales y mejores comienzos.'
     },
     {
       id: 'navidad', nombre: 'Navidad', desde: '12-08', hasta: '12-31',
       titulo: 'Felices fiestas',
-      texto: 'AChETIQ te desea una feliz Navidad y un buen cierre de año.',
-      nota: 'Nuestro arbolito está armado con cuatro Erlenmeyers.'
+      texto: 'AChETIQ te desea una feliz Navidad y un buen cierre de año.'
     }
   ];
 
@@ -202,7 +200,6 @@
     });
     texto.appendChild(h);
     texto.appendChild(el('p', 'fecha-saludo__bajada', completar(celebracion.texto, anio)));
-    if (celebracion.nota) texto.appendChild(el('p', 'fecha-saludo__nota', completar(celebracion.nota, anio)));
     var marco = el('div', 'fecha-saludo__escena');
     marco.setAttribute('aria-hidden', 'true');
     caja.appendChild(texto);

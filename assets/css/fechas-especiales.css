@@ -22,7 +22,6 @@
   --f-fondo: var(--viridian-900);
   --f-titulo: #FFFFFF;
   --f-texto: var(--viridian-100);
-  --f-nota: var(--ambar-300);
   --f-croma: repeating-linear-gradient(115deg, #D8434E 0 14px, #FFFFFF 14px 28px);
 }
 [data-fecha="anio-nuevo"] {
@@ -33,7 +32,6 @@
   --f-fondo: var(--cobalto-950);
   --f-titulo: #FFFFFF;
   --f-texto: var(--cobalto-100);
-  --f-nota: var(--ambar-300);
   --f-croma: linear-gradient(90deg, #D8434E 0 20%, var(--ambar-400) 20% 40%, var(--viridian-600) 40% 60%, var(--cobalto-500) 60% 80%, var(--mauveina-500) 80% 100%);
 }
 
@@ -113,7 +111,7 @@ body:has(> .hero) .fecha-cenefa {
 /* El año es un dibujo más: cada cifra, con sus franjas de pigmento. */
 .fecha-saludo__anio {
   display: block;
-  font-size: clamp(7.5rem, 4.4rem + 9.6vw, 14rem);
+  font-size: clamp(6rem, min(32vw, 4.4rem + 9.6vw), 14rem);
   line-height: 0.96;
   letter-spacing: -0.045em;
   margin-left: -0.04em;
@@ -144,14 +142,6 @@ body:has(> .hero) .fecha-cenefa {
   line-height: var(--leading-snug);
   text-wrap: pretty;
 }
-.fecha-saludo__nota {
-  margin-top: var(--space-4);
-  max-width: 44ch;
-  font-size: var(--text-small);
-  line-height: var(--leading-normal);
-  color: var(--f-nota);
-  text-wrap: pretty;
-}
 /* El alto se reserva antes de que llegue el dibujo. */
 .fecha-saludo__escena {
   align-self: end;
@@ -169,6 +159,8 @@ body:has(> .hero) .fecha-cenefa {
     gap: var(--space-12);
   }
   .fecha-saludo__texto { padding-bottom: var(--space-12); }
+  /* El puente cruza todo el ancho: el texto termina por encima del tablero. */
+  [data-fecha="anio-nuevo"] .fecha-saludo__texto { padding-bottom: 19%; }
 }
 
 /* ── 5. MOVIMIENTO ─────────────────────────────────────────── */
