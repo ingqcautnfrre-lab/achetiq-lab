@@ -200,7 +200,19 @@ Las electivas se enumeran con `numero` 42–54 en el orden provisto. Las correla
 | 53 | Procedimientos y Normativas en Alimentos | Ⓔ | 6 | 25 | 24 |
 | 54 | Estudios y Análisis de Procesos de Trabajo | Ⓔ | 6 | 32 | 15, 28 |
 
-Suma total de carga horaria semanal de electivas ofrecidas: 77 hs. Requisito de aprobación: ≥ 24 hs de electivas aprobadas (umbral del Plan 2023 que el KPI `% electivas completadas` toma como denominador).
+| 55 | Competencias Ingenieriles (acreditación, §4.3) | Ⓔ | 1 a 3 | — | — |
+
+Suma total de carga horaria semanal de electivas ofrecidas, sin la acreditación: 77 hs. Requisito de aprobación: ≥ 24 hs de electivas aprobadas (umbral del Plan 2023 que el KPI `% electivas completadas` toma como denominador).
+
+### 4.3 Acreditación de horas electivas (N° 55)
+
+La Resolución C. S. N.° 388/2013 permite otorgar «un crédito de hasta 3 horas en el espacio electivo de la carrera» por actividades académicas o profesionales, entre ellas los proyectos de investigación. El estudiante presenta un informe preliminar ante el Departamento y, al terminar, un informe académico con certificación de la institución; el Consejo Departamental lo evalúa y el Consejo Directivo lo otorga.
+
+- **Nombre.** Se carga como `Competencias Ingenieriles`, la asignatura electiva en la que la UTN registra esas horas según el acta de la 2.ª reunión de 2016 del Consejo Directivo de la FRBB. No se encontró publicada una resolución de la FRRe que fije el nombre local: si difiere, se cambia sólo en `data/plan_academico.json`.
+- **Unidad.** La misma acta las otorga en horas cuatrimestrales, la unidad del resto de las electivas del catálogo (24 requeridas).
+- **Modelo.** Es una entrada `tipo: "electiva"` con un objeto `acreditacion` (`detalle`, `tramite`, `norma`). No tiene correlativas, nota ni fila en finales; suma en §6.1, §6.8 y §6.9.
+- **Estado.** Admite `"No Cursada"` (se muestra «Sin acreditar») y `"Aprobada"` («Acreditada»). Guarda en `horas` (entero de 1 a 3) las horas reconocidas; si falta, se toman 3. Es un campo opcional: los respaldos anteriores siguen siendo válidos y `schema_version` no cambia.
+- **Excel.** Ocupa la fila 66 de la hoja `Seguimiento` de la plantilla.
 
 ---
 
@@ -383,8 +395,29 @@ Equivalente Excel: `IFERROR(SUMPRODUCT((F53:F65="Aprobada") * J53:J65) / 24, 0)`
 | Regulares | conteo | obligatorias + electivas | entero |
 | Prom. sin aplazos | promedio | notas finales ≥ 6 (obl. + elect.) | x,xx o "—" |
 | Prom. con aplazos | promedio | todos los intentos (obl. + elect.) | x,xx o "—" |
+| Hs. obligatorias aprobadas | suma | sólo obligatorias Aprobadas | entero (hs) |
+| Hs. obligatorias regulares | suma | sólo obligatorias Regulares | entero (hs) |
+| Excepción a correlativas | condición | obligatorias + electivas por cursar | situación y horas faltantes |
 | Hs. electivas aprobadas | suma | sólo electivas Aprobadas | entero (hs) |
 | % electivas completadas | porcentaje | electivas aprobadas / 24 hs | xx,x % |
+
+### 6.11 Horas de obligatorias regulares
+
+Definición: suma de la carga horaria de las obligatorias con estado `"Regular"`. La aclaración del casillero agrega el acumulado con las aprobadas sobre el total de obligatorias (144 hs).
+
+### 6.12 Excepción al régimen de correlativas
+
+Fuente: Ordenanza C. S. N.° 1549 (Reglamento de Estudio), punto 5.3.1, con el texto de la Ordenanza N.° 1872. No se exigen los prerrequisitos para cursar cuando las asignaturas que faltan para terminar la carrera no superan la carga horaria del último nivel; para rendir siguen rigiendo las correlatividades.
+
+- **Tope.** 33 hs cátedra semanales de dictado anual, el total del quinto nivel en la Ordenanza N.° 1875 (21 de obligatorias y 12 de electivas): `horas_ultimo_nivel`.
+- **Horas que restan.** `Resta = Σ ch(m) de obligatorias sin regularizar ni aprobar + máx(0; 12 − HsElectCursadas × 12/24)`. La razón 12/24 pasa las electivas del catálogo, en horas cuatrimestrales, a la unidad anual del plan.
+- **Regularidad.** Una materia regular ya no resta cursarla y cuenta como una aprobada. `"Cursando"` todavía resta.
+- **Resultado.** `Resta ≤ 33` → «Aplicable». En caso contrario, «No aplicable» y las horas de obligatorias por regularizar: `⌈Resta − 33⌉`. Con `Resta = 0`, «No hace falta».
+- **Segunda condición.** Poder inscribirse en todas las materias restantes en ese ciclo lectivo depende de la oferta y los horarios, que la herramienta no conoce: se recuerda en el casillero cuando la condición de horas se cumple.
+
+### 6.13 Orden de los bloques
+
+El panel se lee en cuatro bloques: **Avance de la carrera** (Avance, Aprobadas, Regulares, Disponibles, No cursadas / cursando), **Carga horaria** (obligatorias aprobadas, obligatorias regulares, electivas aprobadas, electivas completadas), **Excepción al régimen de correlativas** y **Promedios** (sin y con aplazos). Reemplaza a la grilla única de §8.1.
 
 ---
 

@@ -3608,30 +3608,51 @@ font-size: var(--text-small);
 color: var(--color-text-soft);
 max-width: var(--measure-prose);
 }
-.seg-dashboard__grid {
+.seg-dashboard {
 display: grid;
-grid-template-columns: 1fr;
-gap: var(--grid-gap);
+grid-template-columns: minmax(0, 1fr);
+gap: var(--space-6) var(--grid-gap);
 }
+.seg-grupo {
+display: flex;
+flex-direction: column;
+gap: var(--space-3);
+}
+.seg-grupo__titulo {
+font-family: var(--font-body);
+font-size: var(--text-h4);
+font-weight: var(--weight-medium);
+line-height: var(--leading-snug);
+color: var(--color-text);
+}
+.seg-grupo__grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: var(--grid-gap);
+flex: 1;
+}
+.seg-grupo__grid > .seg-kpi:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 @supports (container-type: inline-size) and (selector(:has(*))) {
-:where(:has(> .seg-dashboard__grid)) {
+:where(:has(> .seg-dashboard)) {
 container-type: inline-size;
 }
-@container (min-width: 560px) {
-.seg-dashboard__grid { grid-template-columns: repeat(2, 1fr); }
-}
 @container (min-width: 860px) {
-.seg-dashboard__grid { grid-template-columns: repeat(3, 1fr); }
-.seg-kpi:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+.seg-dashboard { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.seg-grupo--avance,
+.seg-grupo--horas { grid-column: 1 / -1; }
+.seg-grupo--avance .seg-grupo__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.seg-grupo--horas .seg-grupo__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seg-grupo__grid > .seg-kpi:first-child:nth-last-child(odd) { grid-column: auto; }
 }
 }
 @supports not ((container-type: inline-size) and (selector(:has(*)))) {
-@media (min-width: 640px) {
-.seg-dashboard__grid { grid-template-columns: repeat(2, 1fr); }
-}
 @media (min-width: 1024px) {
-.seg-dashboard__grid { grid-template-columns: repeat(3, 1fr); }
-.seg-kpi:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+.seg-dashboard { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.seg-grupo--avance,
+.seg-grupo--horas { grid-column: 1 / -1; }
+.seg-grupo--avance .seg-grupo__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.seg-grupo--horas .seg-grupo__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seg-grupo__grid > .seg-kpi:first-child:nth-last-child(odd) { grid-column: auto; }
 }
 }
 .seg-kpi {
@@ -3670,6 +3691,29 @@ color: var(--color-text-soft);
 .seg-kpi__hint {
 color: var(--color-text-faint);
 }
+@supports (grid-template-rows: subgrid) {
+.seg-grupo__grid > .seg-kpi {
+display: grid;
+grid-row: span 3;
+grid-template-rows: subgrid;
+row-gap: var(--space-1);
+}
+.seg-grupo--promedios .seg-grupo__grid { grid-template-rows: auto auto 1fr; }
+}
+.seg-excepcion { flex: 1; gap: var(--space-2); }
+.seg-excepcion__estado {
+font-family: var(--font-display);
+font-size: var(--text-h3);
+font-weight: var(--weight-display);
+line-height: 1.1;
+color: var(--color-text);
+}
+.seg-excepcion__mensaje { color: var(--color-text); }
+.seg-excepcion--aplicable {
+background: color-mix(in oklab, var(--color-positive) 6%, var(--color-surface-raised));
+border-color: color-mix(in oklab, var(--color-positive) 35%, var(--color-border));
+}
+.seg-excepcion--aplicable .seg-excepcion__estado { color: var(--color-positive); }
 .seg-table-scroll {
 overflow-x: auto;
 border: var(--elevation-border);
@@ -3705,6 +3749,11 @@ border-bottom: 1px solid var(--color-border);
 min-width: 22ch;
 color: var(--color-text);
 }
+.seg-table__detalle {
+display: block;
+color: var(--color-text-soft);
+font-size: var(--text-caption);
+}
 .seg-table__faltantes {
 min-width: 26ch;
 color: var(--color-text-soft);
@@ -3732,7 +3781,7 @@ padding-bottom: var(--space-3);
 .seg-table__group[data-nivel="V"]   .seg-table__row:nth-of-type(even) { background: var(--nivel-v-fondo-alt); }
 .seg-table__group[data-nivel="X"]   .seg-table__row:nth-of-type(even) { background: var(--nivel-x-fondo-alt); }
 .seg-table__select {
-min-width: 12ch;
+min-width: 14ch;
 padding: var(--space-1) var(--space-2);
 font-size: var(--text-small);
 }
@@ -3745,6 +3794,11 @@ gap: var(--space-1);
 width: 7ch;
 padding: var(--space-1) var(--space-2);
 text-align: center;
+}
+.seg-table__horas {
+width: auto;
+padding: var(--space-1) var(--space-2);
+font-size: var(--text-small);
 }
 .seg-table__warn {
 flex: 0 0 auto;

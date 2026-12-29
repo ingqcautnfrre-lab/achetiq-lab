@@ -3,7 +3,10 @@
   "plan": "Plan 2023 — Ingeniería Química — UTN FRRe",
   "total_obligatorias": 41,
   "total_electivas": 13,
+  "total_acreditaciones": 1,
   "horas_electivas_requeridas": 24,
+  "horas_ultimo_nivel": 33,
+  "horas_electivas_ultimo_nivel": 12,
   "materias": [
     { "numero": 1, "nombre": "Introducción a la Ingeniería Química", "nivel": "I", "tipo": "obligatoria", "carga_horaria": 3, "cursadas_requeridas": [], "aprobadas_requeridas": [] },
     { "numero": 2, "nombre": "Ingeniería y Sociedad", "nivel": "I", "tipo": "obligatoria", "carga_horaria": 2, "cursadas_requeridas": [], "aprobadas_requeridas": [] },
@@ -63,6 +66,20 @@
     { "numero": 51, "nombre": "Tecnología de los Alimentos", "nivel": "X", "tipo": "electiva", "carga_horaria": 6, "cursadas_requeridas": [], "aprobadas_requeridas": [27] },
     { "numero": 52, "nombre": "Métodos Emergentes de Preservación de Alimentos", "nivel": "X", "tipo": "electiva", "carga_horaria": 6, "cursadas_requeridas": [27], "aprobadas_requeridas": [20, 29] },
     { "numero": 53, "nombre": "Procedimientos y Normativas en Alimentos", "nivel": "X", "tipo": "electiva", "carga_horaria": 6, "cursadas_requeridas": [25], "aprobadas_requeridas": [24] },
-    { "numero": 54, "nombre": "Estudios y Análisis de Procesos de Trabajo", "nivel": "X", "tipo": "electiva", "carga_horaria": 6, "cursadas_requeridas": [32], "aprobadas_requeridas": [15, 28] }
+    { "numero": 54, "nombre": "Estudios y Análisis de Procesos de Trabajo", "nivel": "X", "tipo": "electiva", "carga_horaria": 6, "cursadas_requeridas": [32], "aprobadas_requeridas": [15, 28] },
+    {
+      "numero": 55,
+      "nombre": "Competencias Ingenieriles",
+      "nivel": "X",
+      "tipo": "electiva",
+      "carga_horaria": 3,
+      "cursadas_requeridas": [],
+      "aprobadas_requeridas": [],
+      "acreditacion": {
+        "detalle": "Acreditación por investigación y otras actividades",
+        "tramite": "Informe ante el Departamento de la carrera",
+        "norma": "Res. C. S. N.° 388/2013"
+      }
+    }
   ]
 }
