@@ -60,6 +60,27 @@ body:has(> .hero) .fecha-cenefa {
   }
 }
 
+/* Encabezados de sección: la guirnalda larga ocupa la mitad derecha,
+   que en el escritorio siempre queda libre de texto. */
+@media (min-width: 1100px) {
+  body:not(:has(> .hero)):has(.portada) .fecha-cenefa::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44%;
+    height: 96px;
+    background: var(--f-cenefa) right top / 480px 96px repeat-x;
+  }
+  body:not(:has(> .hero)):has(.portada) .fecha-cenefa::before {
+    content: "";
+    position: absolute;
+    inset: 0 44% 0 0;
+    background: var(--f-corta) right top / 480px 30px repeat-x;
+  }
+  body:not(:has(> .hero)):has(.portada) .fecha-cenefa { background-image: none; }
+}
+
 /* ── 3. BANDA CROMATOGRÁFICA Y CROMATOGRAMA ────────────────── */
 [data-fecha] .croma { background: var(--f-croma); }
 [data-fecha] .portada--trazo::after { background-image: var(--f-trazo); }
