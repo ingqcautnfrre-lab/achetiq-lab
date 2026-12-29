@@ -473,7 +473,7 @@ function pascuasEscena() {
   let s = PASCUA_DEFS;
   for (let i = 0; i < 26; i++) s += circ(-700 + r() * 1400, -108 + r() * 110, 0.8 + r(), "#FBE4F4", ` class="chispa chispa--${i % 4}" fill-opacity=".6"`);
   /* sol naciente */
-  s += circ(322, 210, 470, "url(#ps-sol)");
+  s += circ(322, 210, 470, "url(#ps-sol)", ' class="aura"');
   let rayos = ""; for (let i = 0; i < 24; i++) { const a = -Math.PI * (i + 0.5) / 24, A = 262 + (i % 2) * 14, B = A + 46 + (i % 3) * 30; rayos += `M${n(322 + A * Math.cos(a))} ${n(238 + A * Math.sin(a))}L${n(322 + B * Math.cos(a))} ${n(238 + B * Math.sin(a))}`; }
   s += linea(rayos, "#FFE9BE", 3, ' stroke-opacity=".55"') + circ(322, 238, 236, "#FFE7B0") + circ(322, 238, 214, "#FFF3D2");
   /* lomadas */
@@ -518,7 +518,7 @@ function calabaza(x, y, R, tallado, giro = 0) {
   s += gajo(0, 0.4, 1, "url(#hw-g)", ` stroke="#8E3106" stroke-width="${n(R * 0.022)}"`);
   s += [[-0.98, 0.5, -0.5], [-0.66, 0.6, -0.68], [-0.3, 0.6, -0.8]].map(([d, h, t]) => linea(`M${n(x + d * R)} ${n(y + t * R)}q${n(-0.13 * R)} ${n(h * 0.35 * R)} ${n(-0.12 * R)} ${n(h * 0.8 * R)}`, "#FFD08A", n(R * 0.035), ' stroke-opacity=".6"')).join("");
   s += forma(`M${n(x - 0.17 * R)} ${n(y - 0.9 * R)}C${n(x - 0.07 * R)} ${n(y - 1.05 * R)} ${n(x - 0.1 * R)} ${n(y - 1.2 * R)} ${n(x - 0.22 * R)} ${n(y - 1.34 * R)}L${n(x - 0.02 * R)} ${n(y - 1.4 * R)}C${n(x + 0.08 * R)} ${n(y - 1.22 * R)} ${n(x + 0.08 * R)} ${n(y - 1.05 * R)} ${n(x + 0.2 * R)} ${n(y - 0.9 * R)}Q${n(x)} ${n(y - 0.82 * R)} ${n(x - 0.17 * R)} ${n(y - 0.9 * R)}Z`, "#4E6B2A") + linea(`M${n(x - 0.1 * R)} ${n(y - 1.34 * R)}Q${n(x + 0.02 * R)} ${n(y - 1.12 * R)} ${n(x - 0.02 * R)} ${n(y - 0.92 * R)}`, "#A9C46A", n(R * 0.035), ' stroke-opacity=".7"');
-  s += `<g transform="translate(${n(x)} ${n(y)}) scale(${n(R)})"><path d="${tallado}" fill="#6E2204" stroke="#6E2204" stroke-width=".075" stroke-linejoin="round" fill-rule="evenodd"/><path class="chispa" d="${tallado}" fill="url(#hw-fuego)" fill-rule="evenodd" transform="translate(-.018 .02)"/></g>`;
+  s += `<g transform="translate(${n(x)} ${n(y)}) scale(${n(R)})"><path d="${tallado}" fill="#6E2204" stroke="#6E2204" stroke-width=".075" stroke-linejoin="round" fill-rule="evenodd"/><path class="vela" d="${tallado}" fill="url(#hw-fuego)" fill-rule="evenodd" transform="translate(-.018 .02)"/></g>`;
   return giro ? `<g transform="rotate(${giro} ${n(x)} ${n(y + R)})">${s}</g>` : s;
 }
 const CARA = "M-.72 -.16C-.62 -.44 -.44 -.58 -.3 -.62C-.2 -.4 -.16 -.22 -.17 -.08C-.36 -.02 -.58 -.05 -.72 -.16ZM.72 -.16C.62 -.44 .44 -.58 .3 -.62C.2 -.4 .16 -.22 .17 -.08C.36 -.02 .58 -.05 .72 -.16ZM0 -.02L.1 .15L-.1 .15Z" +
@@ -562,7 +562,7 @@ function halloweenEscena() {
   let s = HALL_DEFS;
   for (let i = 0; i < 46; i++) s += circ(-710 + r() * 1410, -110 + r() * 300, 0.7 + r() * 1.2, "#F3DBF6", ` class="chispa chispa--${i % 4}" fill-opacity=".55"`);
   /* luna llena */
-  s += circ(338, 92, 330, "url(#hw-aura)") + circ(338, 92, 152, "url(#hw-luna)");
+  s += circ(338, 92, 330, "url(#hw-aura)", ' class="aura"') + circ(338, 92, 152, "url(#hw-luna)");
   [[290, 40, 22], [384, 128, 30], [308, 134, 14], [396, 40, 12], [342, 74, 9], [268, 100, 10]].forEach(([x, y, q]) => { s += circ(x, y, q, "#E9B24E", ' fill-opacity=".38"') + circ(x + q * 0.14, y + q * 0.16, q * 0.8, "#FFE9B8", ' fill-opacity=".35"'); });
   /* monte lejano */
   const q = azar(5), m = ["", "", ""];
@@ -677,7 +677,7 @@ function mayoEscena() {
   /* nubes de tormenta y el sol que se abre paso */
   const banco = (y, amp, q, w, c) => { let d = ""; for (let i = 0; i < q; i++) d += punto(-760 + (1520 * i) / q + (r() - 0.5) * 60, y + (r() - 0.5) * amp); return linea(d, c, w); };
   s += banco(-84, 46, 26, 120, "#1D3246");
-  s += circ(206, 40, 300, "url(#my-sol)");
+  s += circ(206, 40, 300, "url(#my-sol)", ' class="aura"');
   for (const [a, b] of [[-0.98, 0.1], [-0.62, 0.075], [-0.3, 0.11], [0.06, 0.08], [0.42, 0.12], [0.8, 0.09]]) s += forma(`M206 40L${n(206 + 520 * Math.sin(a - b))} ${n(40 + 520 * Math.cos(a - b))}L${n(206 + 520 * Math.sin(a + b))} ${n(40 + 520 * Math.cos(a + b))}Z`, "url(#my-rayo)", ' class="chispa"');
   s += circ(206, 40, 50, "#FFE7A6") + circ(206, 40, 43, "#FFF6DC");
   const nube = (x, y, e, c, l) => { const q = [[-96, 6, 44], [-58, -12, 62], [-10, -22, 78], [44, -10, 66], [90, 6, 46], [20, 10, 58], [-34, 10, 56]]; return linea(q.map(([a, b]) => punto(x + a * e, y + (b - 7) * e)).join(""), l, n(56 * e)) + linea(q.map(([a, b]) => punto(x + a * e, y + b * e)).join(""), c, n(56 * e)) + linea(`M${n(x - 100 * e)} ${n(y + 22 * e)}H${n(x + 94 * e)}`, c, n(30 * e)); };
@@ -801,9 +801,9 @@ function julioEscena() {
   const r = azar(9), v = 372;
   let s = `<defs><radialGradient id="jl-sol"><stop offset="0" stop-color="#FFF4E4" stop-opacity=".95"/><stop offset=".4" stop-color="#F6DDEB" stop-opacity=".5"/><stop offset="1" stop-color="#B9C8F2" stop-opacity="0"/></radialGradient>
 <linearGradient id="jl-m1" x2="0" y2="1"><stop offset="0" stop-color="#4C6FB4"/><stop offset="1" stop-color="#B9B4D8"/></linearGradient><linearGradient id="jl-m2" x2="0" y2="1"><stop offset="0" stop-color="#2F5A8E"/><stop offset="1" stop-color="#6E9AA6"/></linearGradient></defs>`;
-  s += circ(-190, 300, 420, "url(#jl-sol)");
+  s += circ(-120, 300, 320, "url(#jl-sol)", ' class="aura"');
   /* cerros nevados */
-  const cres = [[-2000, 300], [-1500, 220], [-1100, 260], [-880, 190], [-719, 238], [-600, 196], [-516, 226], [-430, 168], [-352, 206], [-270, 142], [-206, 178], [-128, 104], [-60, 160], [10, 126], [80, 178], [170, 140], [260, 190], [400, 150], [540, 190], [620, 132], [720, 180], [900, 130], [1200, 210], [1600, 160], [2640, 280]];
+  const cres = [[-2000, 300], [-1500, 220], [-1100, 260], [-880, 190], [-719, 262], [-612, 226], [-530, 254], [-440, 212], [-356, 246], [-276, 198], [-212, 222], [-128, 128], [-60, 174], [10, 126], [80, 178], [170, 140], [260, 190], [400, 150], [540, 190], [620, 132], [720, 180], [900, 130], [1200, 210], [1600, 160], [2640, 280]];
   s += forma("M" + cres.map((p) => p.join(" ")).join("L") + "L2640 400H-2000Z", "url(#jl-m1)");
   let nv = "", sm = "";
   for (let i = 1; i < cres.length - 1; i++) { const [x, y] = cres[i], [xa, ya] = cres[i - 1], [xb, yb] = cres[i + 1]; if (y > ya || y > yb) continue; const t = 0.46, ax = x + (xa - x) * t, ay = y + (ya - y) * t, bx = x + (xb - x) * t, by = y + (yb - y) * t, w = bx - ax; nv += `M${x} ${y}L${n(ax)} ${n(ay)}L${n(ax + w * 0.18)} ${n(ay - 5)}L${n(ax + w * 0.32)} ${n(ay + 12)}L${n(ax + w * 0.47)} ${n((ay + by) / 2 - 6)}L${n(ax + w * 0.62)} ${n(by + 14)}L${n(ax + w * 0.8)} ${n(by - 4)}L${n(bx)} ${n(by)}Z`; sm += `M${x} ${y}L${n(bx)} ${n(by)}L${n(ax + w * 0.8)} ${n(by - 4)}L${n(ax + w * 0.62)} ${n(by + 14)}L${n(x + w * 0.06)} ${n(y + 24)}Z`; }
@@ -872,7 +872,7 @@ function halloweenCenefa() {
   let s = HALL_DEFS + linea(w, "#F3DBF6", 1, ' stroke-opacity=".6"');
   const cal = (x, l, r, t, g = 0) => linea(`M${x} 0V${l}`, "#F3DBF6", 1.2, ' stroke-opacity=".8"') + calabaza(x, l + r * 1.35, r, t, g).replace(/<circle[^>]*hw-brillo[^>]*>|<ellipse[^>]*#0E0418[^>]*>/g, "");
   s += cal(80, 26, 23, CARA) + cal(240, 14, 18, TALLA_ANILLO) + cal(400, 24, 23, CARA) + cal(318, 34, 14, TALLA_MATRAZ);
-  s += (farolito(148, 0, 24, 0.86, "#9A3FB0", "#3E0F4B", 0) + farolito(462, 0, 16, 0.8, "#1F9A73", "#06382A", 1)).replace(/<circle[^>]*hw-brillo[^>]*>/g, "") + murcielago(30, 42, 0.52, 0, "#3A1052") + murcielago(200, 62, 0.46, 1, "#3A1052") + murcielago(350, 24, 0.44, 2, "#3A1052");
+  s += (farolito(148, 0, 24, 0.86, "#9A3FB0", "#3E0F4B", 0) + farolito(462, 0, 16, 0.8, "#1F9A73", "#06382A", 1)).replace(/<circle[^>]*hw-brillo[^>]*>/g, "") + murcielago(30, 42, 0.52, 0, C.mau300) + murcielago(200, 62, 0.46, 1, C.mau300) + murcielago(350, 24, 0.44, 2, C.mau300);
   guardar("halloween-cenefa", svg(480, 96, s));
   let c = HALL_DEFS, q = ""; for (let x0 = 0; x0 < 480; x0 += 80) for (const f of [9, 16]) { let d = ""; for (let x = 0; x <= 80; x += 8) d += (x ? "L" : "M") + n(x0 + x) + " " + n(comba(x, 80, f, 0)); q += d; }
   for (let x = 20; x < 480; x += 20) if (x % 80) q += `M${x} 0V${n(comba(x, 80, 16, 0))}`;

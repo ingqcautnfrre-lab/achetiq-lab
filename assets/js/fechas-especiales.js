@@ -41,12 +41,12 @@
     {
       id: 'mayo', nombre: '25 de Mayo', desde: '05-19', hasta: '05-25',
       titulo: '25 de Mayo',
-      texto: 'AChETIQ te desea un feliz Día de la Patria.'
+      texto: 'Feliz Día de la Patria.'
     },
     {
       id: 'julio', nombre: '9 de Julio', desde: '07-03', hasta: '07-09',
       titulo: '9 de Julio',
-      texto: 'AChETIQ te desea un feliz Día de la Independencia.'
+      texto: 'Feliz Día de la Independencia.'
     },
     {
       id: 'halloween', nombre: 'Halloween', desde: '10-24', hasta: '10-31',
