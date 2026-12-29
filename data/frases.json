@@ -1,0 +1,658 @@
+{
+ "nota": "Una frase por día, igual para todos. Cómo sumar una: docs/FRASES_DEL_DIA.md",
+ "inicio": "2027-01-01",
+ "autores": {
+  "marie-curie": {
+   "nombre": "Marie Curie",
+   "rol": "Física y química, 1867-1934",
+   "retrato": "assets/img/frases/marie-curie.webp",
+   "credito": "Henri Manuel, dominio público"
+  },
+  "davy": {
+   "nombre": "Humphry Davy",
+   "rol": "Químico, 1778-1829",
+   "retrato": "assets/img/frases/davy.webp",
+   "credito": "Thomas Phillips, dominio público"
+  },
+  "cajal": {
+   "nombre": "Santiago Ramón y Cajal",
+   "rol": "Médico e histólogo, 1852-1934",
+   "retrato": "assets/img/frases/cajal.webp",
+   "credito": "autor anónimo, 1899, dominio público"
+  },
+  "faraday": {
+   "nombre": "Michael Faraday",
+   "rol": "Químico y físico, 1791-1867",
+   "retrato": "assets/img/frases/faraday.webp",
+   "credito": "Thomas Phillips, 1842, dominio público"
+  },
+  "darwin": {
+   "nombre": "Charles Darwin",
+   "rol": "Naturalista, 1809-1882",
+   "retrato": "assets/img/frases/darwin.webp",
+   "credito": "Maull & Fox, dominio público"
+  },
+  "newton": {
+   "nombre": "Isaac Newton",
+   "rol": "Físico y matemático, 1642-1727",
+   "retrato": "assets/img/frases/newton.webp",
+   "credito": "Godfrey Kneller, 1689, dominio público"
+  },
+  "nightingale": {
+   "nombre": "Florence Nightingale",
+   "rol": "Enfermera y estadística, 1820-1910",
+   "retrato": "assets/img/frases/nightingale.webp",
+   "credito": "Henry Hering, dominio público"
+  },
+  "leonardo": {
+   "nombre": "Leonardo da Vinci",
+   "rol": "Artista e ingeniero, 1452-1519",
+   "retrato": "assets/img/frases/leonardo.webp",
+   "credito": "presunto autorretrato, dominio público"
+  },
+  "marco-aurelio": {
+   "nombre": "Marco Aurelio",
+   "rol": "Emperador y filósofo estoico, 121-180",
+   "retrato": "assets/img/frases/marco-aurelio.webp",
+   "credito": "foto de Daniel Martin, CC BY-SA 4.0"
+  },
+  "seneca": {
+   "nombre": "Séneca",
+   "rol": "Filósofo estoico, c. 4 a. C.-65 d. C.",
+   "retrato": "assets/img/frases/seneca.webp",
+   "credito": "foto de Calidius, CC BY-SA 3.0"
+  },
+  "epicteto": {
+   "nombre": "Epicteto",
+   "rol": "Filósofo estoico, c. 50-c. 138",
+   "retrato": "assets/img/frases/epicteto.webp",
+   "credito": "W. Sonmans y M. Burghers, 1715, dominio público"
+  },
+  "aristoteles": {
+   "nombre": "Aristóteles",
+   "rol": "Filósofo, 384-322 a. C.",
+   "retrato": "assets/img/frases/aristoteles.webp",
+   "credito": "copia romana según Lisipo, dominio público"
+  },
+  "socrates": {
+   "nombre": "Sócrates",
+   "rol": "Filósofo, 470-399 a. C.",
+   "retrato": "assets/img/frases/socrates.webp",
+   "credito": "busto del Louvre, dominio público"
+  },
+  "galileo": {
+   "nombre": "Galileo Galilei",
+   "rol": "Físico y astrónomo, 1564-1642",
+   "retrato": "assets/img/frases/galileo.webp",
+   "credito": "Justus Sustermans, 1636, dominio público"
+  },
+  "pasteur": {
+   "nombre": "Louis Pasteur",
+   "rol": "Químico y microbiólogo, 1822-1895",
+   "retrato": "assets/img/frases/pasteur.webp",
+   "credito": "Paul Nadar, dominio público"
+  },
+  "bernard": {
+   "nombre": "Claude Bernard",
+   "rol": "Fisiólogo, 1813-1878",
+   "retrato": "assets/img/frases/bernard.webp",
+   "credito": "autor desconocido, dominio público"
+  },
+  "einstein": {
+   "nombre": "Albert Einstein",
+   "rol": "Físico, 1879-1955",
+   "retrato": "assets/img/frases/einstein.webp",
+   "credito": "Orren Jack Turner, dominio público"
+  },
+  "poincare": {
+   "nombre": "Henri Poincaré",
+   "rol": "Matemático y físico, 1854-1912",
+   "retrato": "assets/img/frases/poincare.webp",
+   "credito": "autor desconocido, dominio público"
+  },
+  "booker-washington": {
+   "nombre": "Booker T. Washington",
+   "rol": "Educador, 1856-1915",
+   "retrato": "assets/img/frases/booker-washington.webp",
+   "credito": "Harris & Ewing, dominio público"
+  },
+  "johnson": {
+   "nombre": "Samuel Johnson",
+   "rol": "Escritor, 1709-1784",
+   "retrato": "assets/img/frases/johnson.webp",
+   "credito": "Joshua Reynolds, dominio público"
+  },
+  "noether": {
+   "nombre": "Emmy Noether",
+   "rol": "Matemática, 1882-1935",
+   "retrato": "assets/img/frases/noether.webp",
+   "credito": "autor desconocido, dominio público"
+  },
+  "churchill": {
+   "nombre": "Winston Churchill",
+   "rol": "Estadista, 1874-1965",
+   "retrato": "assets/img/frases/churchill.webp",
+   "credito": "fotografía de 1941, dominio público"
+  },
+  "truman": {
+   "nombre": "Harry S. Truman",
+   "rol": "Presidente de los Estados Unidos, 1884-1972",
+   "retrato": "assets/img/frases/truman.webp",
+   "credito": "Frank Gatteri, dominio público"
+  },
+  "leloir": {
+   "nombre": "Luis Federico Leloir",
+   "rol": "Bioquímico argentino, 1906-1987",
+   "retrato": "assets/img/frases/leloir.webp",
+   "credito": "autor desconocido, dominio público"
+  },
+  "chesterton": {
+   "nombre": "G. K. Chesterton",
+   "rol": "Escritor, 1874-1936",
+   "retrato": "assets/img/frases/chesterton.webp",
+   "credito": "E. H. Mills, dominio público"
+  },
+  "heisenberg": {
+   "nombre": "Werner Heisenberg",
+   "rol": "Físico, 1901-1976",
+   "retrato": "assets/img/frases/heisenberg.webp",
+   "credito": "Bundesarchiv, Bild 183-R57262, CC BY-SA 3.0 DE"
+  },
+  "sagan": {
+   "nombre": "Carl Sagan",
+   "rol": "Astrónomo, 1934-1996",
+   "retrato": "assets/img/frases/sagan.webp",
+   "credito": "NASA/JPL, dominio público"
+  },
+  "mcclintock": {
+   "nombre": "Barbara McClintock",
+   "rol": "Genetista, 1902-1992",
+   "retrato": "assets/img/frases/mcclintock.webp",
+   "credito": "Smithsonian Institution, 1947, dominio público"
+  },
+  "asimov": {
+   "nombre": "Isaac Asimov",
+   "rol": "Bioquímico y escritor, 1920-1992",
+   "retrato": "assets/img/frases/asimov.webp",
+   "credito": "Phillip Leonian, dominio público"
+  },
+  "berra": {
+   "nombre": "Yogi Berra",
+   "rol": "Jugador de béisbol, 1925-2015",
+   "retrato": "assets/img/frases/berra.webp",
+   "credito": "autor desconocido, 1956, dominio público"
+  },
+  "franklin": {
+   "nombre": "Rosalind Franklin",
+   "rol": "Química y cristalógrafa, 1920-1958"
+  },
+  "feynman": {
+   "nombre": "Richard Feynman",
+   "rol": "Físico, 1918-1988"
+  },
+  "salk": {
+   "nombre": "Jonas Salk",
+   "rol": "Virólogo, 1914-1995"
+  },
+  "sweetland": {
+   "nombre": "Ben Sweetland",
+   "rol": "Escritor"
+  },
+  "donovan": {
+   "nombre": "Robert J. Donovan",
+   "rol": "Periodista, 1912-2003"
+  },
+  "szent-gyorgyi": {
+   "nombre": "Albert Szent-Györgyi",
+   "rol": "Bioquímico, 1893-1986"
+  },
+  "leblanc": {
+   "nombre": "Steve LeBlanc",
+   "rol": "Ingeniero químico"
+  },
+  "seitz": {
+   "nombre": "Nick Seitz",
+   "rol": "Periodista deportivo"
+  },
+  "wooden": {
+   "nombre": "John Wooden",
+   "rol": "Entrenador de básquet de la UCLA, 1910-2010"
+  }
+ },
+ "frases": [
+  {
+   "autor": "churchill",
+   "texto": "Éste no es el fin. Ni siquiera es el principio del fin. Tan sólo es el fin del principio.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "leblanc",
+   "texto": "Los ingenieros químicos no son gente tranquila; gustan de altas presiones y altas temperaturas.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "seneca",
+   "texto": "No nos falta valor para emprender las cosas porque sean difíciles: son difíciles porque nos falta valor para emprenderlas.",
+   "fuente": "Cartas a Lucilio, 104, 26"
+  },
+  {
+   "autor": "asimov",
+   "texto": "Lo más triste de la vida en este momento es que la ciencia reúne conocimiento más rápido de lo que la sociedad reúne sabiduría.",
+   "fuente": "Book of Science and Nature Quotations, 1988"
+  },
+  {
+   "autor": "nightingale",
+   "texto": "Si nadie estuviera descontento con lo que tiene, el mundo nunca alcanzaría nada mejor.",
+   "fuente": "Cassandra, 1860"
+  },
+  {
+   "autor": "faraday",
+   "texto": "Nada es demasiado maravilloso para ser cierto, si es compatible con las leyes de la naturaleza.",
+   "fuente": "Diario de laboratorio, 19 de marzo de 1849"
+  },
+  {
+   "autor": "marie-curie",
+   "texto": "No hay que temer a nada en esta vida, sólo hay que entenderlo.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true,
+   "atribuida": true
+  },
+  {
+   "autor": "wooden",
+   "texto": "Preocúpate más por tu carácter que por tu reputación. Porque el carácter es como en realidad eres, mientras que la reputación es sólo lo que otros piensan que eres.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "marco-aurelio",
+   "texto": "Al amanecer, cuando te cueste levantarte, ten presente: me levanto para la tarea de un ser humano.",
+   "fuente": "Meditaciones, V, 1"
+  },
+  {
+   "autor": "berra",
+   "texto": "El juego no se acaba hasta que se acaba.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "epicteto",
+   "texto": "Ninguna cosa grande se produce de repente, como tampoco un racimo de uvas o un higo.",
+   "fuente": "Disertaciones, I, 15"
+  },
+  {
+   "autor": "pasteur",
+   "texto": "En los campos de la observación, el azar solo favorece a las mentes preparadas.",
+   "fuente": "Discurso en la Universidad de Lille, 7 de diciembre de 1854"
+  },
+  {
+   "autor": "chesterton",
+   "texto": "No es que no puedan encontrar la solución. Es que no entienden el problema.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "seneca",
+   "texto": "Para quien no sabe a qué puerto se dirige, ningún viento es favorable.",
+   "fuente": "Cartas a Lucilio, 71, 3"
+  },
+  {
+   "autor": "heisenberg",
+   "texto": "Lo que observamos no es la naturaleza misma, sino la naturaleza expuesta a nuestro método de interrogarla.",
+   "fuente": "Física y filosofía, 1958"
+  },
+  {
+   "autor": "leonardo",
+   "texto": "El hierro se oxida por falta de uso y el agua estancada pierde su pureza; así, la inacción consume el vigor de la mente.",
+   "fuente": "Códice Atlántico"
+  },
+  {
+   "autor": "poincare",
+   "texto": "La ciencia se hace con hechos, como una casa con piedras; pero una acumulación de hechos no es una ciencia, como un montón de piedras no es una casa.",
+   "fuente": "La ciencia y la hipótesis, 1902"
+  },
+  {
+   "autor": "feynman",
+   "texto": "El primer principio es que no debes engañarte a ti mismo, y tú eres la persona más fácil de engañar.",
+   "fuente": "Discurso «Cargo Cult Science», Caltech, 1974"
+  },
+  {
+   "autor": "darwin",
+   "texto": "Quien se atreve a malgastar una hora de tiempo no ha descubierto el valor de la vida.",
+   "fuente": "Carta a su hermana Susan, agosto de 1836"
+  },
+  {
+   "autor": "newton",
+   "texto": "Si he visto más lejos, es por estar subido a hombros de gigantes.",
+   "fuente": "Carta a Robert Hooke, 1676"
+  },
+  {
+   "autor": "seitz",
+   "texto": "Los campeones no desayunan cereal, desayunan contrincantes.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "marco-aurelio",
+   "texto": "Como sean tus pensamientos habituales, así será tu mente; porque el alma se tiñe de los pensamientos.",
+   "fuente": "Meditaciones, V, 16"
+  },
+  {
+   "autor": "marie-curie",
+   "texto": "La vida no es fácil para ninguno de nosotros. ¿Y qué importa? Hay que tener perseverancia y, sobre todo, confianza en uno mismo.",
+   "fuente": "Carta a su hermano Józef, 18 de marzo de 1894"
+  },
+  {
+   "autor": "aristoteles",
+   "texto": "Es propio de una persona instruida buscar en cada asunto la precisión que su naturaleza admite.",
+   "fuente": "Ética a Nicómaco, I, 3"
+  },
+  {
+   "autor": "seneca",
+   "texto": "Mientras enseñamos, aprendemos.",
+   "fuente": "Cartas a Lucilio, 7, 8"
+  },
+  {
+   "autor": "faraday",
+   "texto": "Trabajar, terminar, publicar.",
+   "fuente": "Consejo a William Crookes, citado por J. H. Gladstone, 1874"
+  },
+  {
+   "autor": "epicteto",
+   "texto": "Primero dite a ti mismo lo que quieres ser; después, haz lo que tengas que hacer.",
+   "fuente": "Disertaciones, III, 23"
+  },
+  {
+   "autor": "franklin",
+   "texto": "La ciencia y la vida cotidiana no pueden ni deben separarse.",
+   "fuente": "Carta a su padre, 1940"
+  },
+  {
+   "autor": "einstein",
+   "texto": "La imaginación es más importante que el conocimiento. El conocimiento es limitado; la imaginación abarca el mundo.",
+   "fuente": "Entrevista de G. S. Viereck, The Saturday Evening Post, 1929"
+  },
+  {
+   "autor": "bernard",
+   "texto": "La ciencia aumenta nuestro poder en la medida en que rebaja nuestro orgullo.",
+   "fuente": "Citada en Bulletin of the New York Academy of Medicine, 1928"
+  },
+  {
+   "autor": "szent-gyorgyi",
+   "texto": "Investigar consiste en ver lo que ve todo el mundo, y pensar en aquello en que nadie ha pensado.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "poincare",
+   "texto": "El científico no estudia la naturaleza porque sea útil; la estudia porque encuentra placer en ella.",
+   "fuente": "Ciencia y método, 1908"
+  },
+  {
+   "autor": "marco-aurelio",
+   "texto": "La mente convierte todo obstáculo a su actividad en una ayuda.",
+   "fuente": "Meditaciones, V, 20"
+  },
+  {
+   "autor": "seneca",
+   "texto": "Son más las cosas que nos asustan que las que nos dañan, y sufrimos más por la imaginación que por la realidad.",
+   "fuente": "Cartas a Lucilio, 13, 4"
+  },
+  {
+   "autor": "galileo",
+   "texto": "En cuestiones de ciencia, la autoridad de mil no vale lo que el humilde razonamiento de una sola persona.",
+   "fuente": "Citada por F. Arago",
+   "atribuida": true
+  },
+  {
+   "autor": "davy",
+   "texto": "Nada es tan fatal para el progreso de la mente humana como suponer que nuestra visión de la ciencia es definitiva.",
+   "fuente": "Citada por D. Knight, Humphry Davy: Science and Power, 1998"
+  },
+  {
+   "autor": "feynman",
+   "texto": "Si queremos resolver un problema que nunca resolvimos, hay que dejar entornada la puerta a lo desconocido.",
+   "fuente": "Discurso «The Value of Science», 1955"
+  },
+  {
+   "autor": "pasteur",
+   "texto": "La grandeza de las acciones humanas se mide por la inspiración que las hace nacer.",
+   "fuente": "Discurso ante la Academia Francesa, 27 de abril de 1882"
+  },
+  {
+   "autor": "sagan",
+   "texto": "Las afirmaciones extraordinarias requieren evidencia extraordinaria.",
+   "fuente": "Cosmos, 1980"
+  },
+  {
+   "autor": "marie-curie",
+   "texto": "Nunca se advierte lo que ya se hizo; solo se ve lo que queda por hacer.",
+   "fuente": "Carta a su hermano Józef, 18 de marzo de 1894"
+  },
+  {
+   "autor": "socrates",
+   "texto": "El primer paso para el conocimiento es reconocer que somos ignorantes.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true,
+   "atribuida": true
+  },
+  {
+   "autor": "epicteto",
+   "texto": "Es imposible que alguien empiece a aprender lo que cree que ya sabe.",
+   "fuente": "Disertaciones, II, 17"
+  },
+  {
+   "autor": "seneca",
+   "texto": "No es pobre quien tiene poco, sino quien desea más.",
+   "fuente": "Cartas a Lucilio, 2, 6"
+  },
+  {
+   "autor": "sweetland",
+   "texto": "El éxito es un viaje, no un destino.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "marco-aurelio",
+   "texto": "La mejor manera de defenderse es no parecerse a quien nos hizo daño.",
+   "fuente": "Meditaciones, VI, 6"
+  },
+  {
+   "autor": "nightingale",
+   "texto": "Qué poco puede hacerse bajo el espíritu del miedo.",
+   "fuente": "Carta a Hannah Nicholson, 1846"
+  },
+  {
+   "autor": "darwin",
+   "texto": "La ignorancia engendra confianza con más frecuencia que el conocimiento.",
+   "fuente": "El origen del hombre, 1871"
+  },
+  {
+   "autor": "faraday",
+   "texto": "Sin el experimento no soy nada.",
+   "fuente": "Citada por H. Bence Jones, The Life and Letters of Faraday, 1870"
+  },
+  {
+   "autor": "noether",
+   "texto": "Mis métodos son, en realidad, métodos de trabajo y de pensamiento; por eso se han infiltrado en todas partes de manera anónima.",
+   "fuente": "Carta a Helmut Hasse, 1931"
+  },
+  {
+   "autor": "poincare",
+   "texto": "Dudar de todo o creerlo todo son dos soluciones igualmente cómodas: ambas nos dispensan de reflexionar.",
+   "fuente": "La ciencia y la hipótesis, 1902"
+  },
+  {
+   "autor": "berra",
+   "texto": "Se puede ver mucho simplemente mirando.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "johnson",
+   "texto": "Lo más importante no es el conocimiento, sino saber dónde encontrarlo.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true,
+   "atribuida": true
+  },
+  {
+   "autor": "seneca",
+   "texto": "Áspero es el camino que lleva a la cima.",
+   "fuente": "Cartas a Lucilio, 84, 13"
+  },
+  {
+   "autor": "salk",
+   "texto": "La mayor recompensa por hacer es la oportunidad de hacer más.",
+   "fuente": "Discurso de aceptación de la medalla del Congreso, 1956"
+  },
+  {
+   "autor": "heisenberg",
+   "texto": "Experto es quien conoce algunos de los peores errores que pueden cometerse en su materia, y sabe cómo evitarlos.",
+   "fuente": "La parte y el todo, 1969"
+  },
+  {
+   "autor": "marie-curie",
+   "texto": "Soy de quienes piensan que la ciencia tiene una gran belleza.",
+   "fuente": "Conferencia «El porvenir de la cultura», Madrid, 1933"
+  },
+  {
+   "autor": "einstein",
+   "texto": "El eterno misterio del mundo es que sea comprensible.",
+   "fuente": "«Física y realidad», 1936"
+  },
+  {
+   "autor": "marco-aurelio",
+   "texto": "Si algo te resulta difícil, no pienses que es imposible para el ser humano; y si es posible para el ser humano, piensa que también está a tu alcance.",
+   "fuente": "Meditaciones, VI, 19"
+  },
+  {
+   "autor": "feynman",
+   "texto": "Para que una tecnología tenga éxito, la realidad debe estar por encima de las relaciones públicas, porque a la naturaleza no se la puede engañar.",
+   "fuente": "Informe sobre el accidente del Challenger, apéndice F, 1986"
+  },
+  {
+   "autor": "cajal",
+   "texto": "Todo hombre puede ser, si se lo propone, escultor de su propio cerebro.",
+   "fuente": "Reglas y consejos sobre investigación científica"
+  },
+  {
+   "autor": "epicteto",
+   "texto": "Si quieres hacer de algo un hábito, practícalo.",
+   "fuente": "Disertaciones, II, 18"
+  },
+  {
+   "autor": "newton",
+   "texto": "La verdad se encuentra siempre en la simplicidad, y no en la multiplicidad y la confusión de las cosas.",
+   "fuente": "Manuscrito citado por F. E. Manuel, The Religion of Isaac Newton, 1974"
+  },
+  {
+   "autor": "donovan",
+   "texto": "Darse por vencido es la máxima tragedia.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "seneca",
+   "texto": "Cuanto más recibe la mente, más se ensancha.",
+   "fuente": "Cartas a Lucilio, 108, 2"
+  },
+  {
+   "autor": "poincare",
+   "texto": "El pensamiento no es más que un relámpago en medio de una larga noche. Pero ese relámpago lo es todo.",
+   "fuente": "El valor de la ciencia, 1905"
+  },
+  {
+   "autor": "faraday",
+   "texto": "En la ciencia experimental, la naturaleza es nuestra amiga más amable y nuestra mejor crítica.",
+   "fuente": "Carta a John Tyndall, 19 de abril de 1851"
+  },
+  {
+   "autor": "pasteur",
+   "texto": "No existe una categoría de ciencias a la que pueda darse el nombre de ciencias aplicadas. Existen la ciencia y las aplicaciones de la ciencia.",
+   "fuente": "Revue Scientifique, 1871"
+  },
+  {
+   "autor": "mcclintock",
+   "texto": "Si sabes que tienes razón, no te preocupa. Sabes que, tarde o temprano, saldrá a la luz.",
+   "fuente": "Citada en World of Biology"
+  },
+  {
+   "autor": "marco-aurelio",
+   "texto": "Si alguien puede demostrarme que no pienso o no actúo bien, cambiaré con gusto; porque busco la verdad, que nunca dañó a nadie.",
+   "fuente": "Meditaciones, VI, 21"
+  },
+  {
+   "autor": "bernard",
+   "texto": "Nada puede aprenderse si no se avanza de lo conocido a lo desconocido.",
+   "fuente": "Citada en Bulletin of the New York Academy of Medicine, 1928"
+  },
+  {
+   "autor": "booker-washington",
+   "texto": "El éxito se mide no tanto por la posición que uno ha alcanzado en la vida, sino por los obstáculos que ha tenido que vencer en el camino hacia el éxito.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "marie-curie",
+   "texto": "No se puede esperar construir un mundo mejor sin mejorar a las personas.",
+   "fuente": "Notas autobiográficas, en Pierre Curie, 1923"
+  },
+  {
+   "autor": "darwin",
+   "texto": "Los hechos falsos son muy perjudiciales para el progreso de la ciencia, porque a menudo perduran mucho tiempo.",
+   "fuente": "El origen del hombre, 1871"
+  },
+  {
+   "autor": "seneca",
+   "texto": "El fuego pone a prueba el oro; la adversidad, a las personas fuertes.",
+   "fuente": "Sobre la providencia, 5"
+  },
+  {
+   "autor": "epicteto",
+   "texto": "No nos perturban las cosas, sino las opiniones que tenemos sobre ellas.",
+   "fuente": "Enquiridión, 5"
+  },
+  {
+   "autor": "davy",
+   "texto": "Cuanto más sabemos, más sentimos nuestra ignorancia.",
+   "fuente": "Discurso ante la Royal Society, 30 de noviembre de 1825"
+  },
+  {
+   "autor": "leloir",
+   "texto": "Nunca recibí tanto por tan poco.",
+   "fuente": "Brindis del banquete Nobel, Estocolmo, 1970"
+  },
+  {
+   "autor": "feynman",
+   "texto": "Aprendí muy temprano la diferencia entre saber el nombre de algo y saber algo.",
+   "fuente": "What Do You Care What Other People Think?, 1988"
+  },
+  {
+   "autor": "sagan",
+   "texto": "Nuestras preferencias no determinan lo que es verdad.",
+   "fuente": "«Wonder and Skepticism», 1995"
+  },
+  {
+   "autor": "marco-aurelio",
+   "texto": "No discutas más sobre cómo debe ser una buena persona: sé una.",
+   "fuente": "Meditaciones, X, 16"
+  },
+  {
+   "autor": "poincare",
+   "texto": "Con la lógica se demuestra; con la intuición se inventa.",
+   "fuente": "Ciencia y método, 1908"
+  },
+  {
+   "autor": "truman",
+   "texto": "Si no toleras el calor, sal de la cocina.",
+   "fuente": "En H. S. Fogler, Elementos de ingeniería de las reacciones químicas",
+   "fogler": true
+  },
+  {
+   "autor": "einstein",
+   "texto": "Procura no ser un hombre de éxito, sino un hombre de valor.",
+   "fuente": "Citada en la revista LIFE, 2 de mayo de 1955"
+  }
+ ]
+}

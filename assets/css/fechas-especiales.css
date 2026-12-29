@@ -87,22 +87,36 @@ body:has(> .hero) .fecha-cenefa {
   color: var(--f-titulo);
   text-wrap: balance;
 }
-/* El año: cada cifra con un pigmento. */
+/* El año es un dibujo más: cada cifra, con sus franjas de pigmento. */
 .fecha-saludo__anio {
   display: block;
-  font-size: clamp(5.25rem, 2.6rem + 11.6vw, 12rem);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+  font-size: clamp(7.5rem, 4.4rem + 9.6vw, 14rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   margin-left: -0.04em;
+  font-weight: 800;
 }
-.fecha-saludo__anio span { display: inline-block; }
-.fecha-saludo__anio span:nth-child(1) { color: var(--ambar-300); }
-.fecha-saludo__anio span:nth-child(2) { color: var(--viridian-300); }
-.fecha-saludo__anio span:nth-child(3) { color: var(--mauveina-300); }
-.fecha-saludo__anio span:nth-child(4) { color: #F08A8F; }
+.fecha-saludo__anio span {
+  --a: var(--ambar-300); --b: #FFF3D6; --c: var(--ambar-400); --g: 115deg;
+  display: inline-block;
+  color: var(--a);
+}
+.fecha-saludo__anio span:nth-child(2) { --a: var(--viridian-300); --b: #E9F7F1; --c: #2BAA82; --g: 65deg; }
+.fecha-saludo__anio span:nth-child(3) { --a: var(--mauveina-300); --b: #FBF1FC; --c: #C06CCF; --g: 115deg; }
+.fecha-saludo__anio span:nth-child(4) { --a: #F08A8F; --b: #FFE9EA; --c: #E4555F; --g: 65deg; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .fecha-saludo__anio span {
+    background: repeating-linear-gradient(var(--g), var(--a) 0 0.11em, var(--b) 0.11em 0.17em, var(--c) 0.17em 0.28em, var(--b) 0.28em 0.34em);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+@media (forced-colors: active) { .fecha-saludo__anio span { background: none; -webkit-text-fill-color: currentColor; } }
 .fecha-saludo__bajada {
   margin-top: var(--space-5);
   max-width: 34ch;
+  color: inherit;
   font-size: var(--text-lead);
   line-height: var(--leading-snug);
   text-wrap: pretty;
