@@ -518,7 +518,7 @@ function calabaza(x, y, R, tallado, giro = 0) {
   s += gajo(0, 0.4, 1, "url(#hw-g)", ` stroke="#8E3106" stroke-width="${n(R * 0.022)}"`);
   s += [[-0.98, 0.5, -0.5], [-0.66, 0.6, -0.68], [-0.3, 0.6, -0.8]].map(([d, h, t]) => linea(`M${n(x + d * R)} ${n(y + t * R)}q${n(-0.13 * R)} ${n(h * 0.35 * R)} ${n(-0.12 * R)} ${n(h * 0.8 * R)}`, "#FFD08A", n(R * 0.035), ' stroke-opacity=".6"')).join("");
   s += forma(`M${n(x - 0.17 * R)} ${n(y - 0.9 * R)}C${n(x - 0.07 * R)} ${n(y - 1.05 * R)} ${n(x - 0.1 * R)} ${n(y - 1.2 * R)} ${n(x - 0.22 * R)} ${n(y - 1.34 * R)}L${n(x - 0.02 * R)} ${n(y - 1.4 * R)}C${n(x + 0.08 * R)} ${n(y - 1.22 * R)} ${n(x + 0.08 * R)} ${n(y - 1.05 * R)} ${n(x + 0.2 * R)} ${n(y - 0.9 * R)}Q${n(x)} ${n(y - 0.82 * R)} ${n(x - 0.17 * R)} ${n(y - 0.9 * R)}Z`, "#4E6B2A") + linea(`M${n(x - 0.1 * R)} ${n(y - 1.34 * R)}Q${n(x + 0.02 * R)} ${n(y - 1.12 * R)} ${n(x - 0.02 * R)} ${n(y - 0.92 * R)}`, "#A9C46A", n(R * 0.035), ' stroke-opacity=".7"');
-  s += `<g transform="translate(${n(x)} ${n(y)}) scale(${n(R)})"><path d="${tallado}" fill="#6E2204" stroke="#6E2204" stroke-width=".075" stroke-linejoin="round" fill-rule="evenodd"/><path class="chispa" d="${tallado}" fill="url(#hw-fuego)" fill-rule="evenodd" transform="translate(-.018 .02)"/></g>`;
+  s += `<g transform="translate(${n(x)} ${n(y)}) scale(${n(R)})"><path d="${tallado}" fill="#6E2204" stroke="#6E2204" stroke-width=".075" stroke-linejoin="round" fill-rule="evenodd"/><path class="vela" d="${tallado}" fill="url(#hw-fuego)" fill-rule="evenodd" transform="translate(-.018 .02)"/></g>`;
   return giro ? `<g transform="rotate(${giro} ${n(x)} ${n(y + R)})">${s}</g>` : s;
 }
 const CARA = "M-.72 -.16C-.62 -.44 -.44 -.58 -.3 -.62C-.2 -.4 -.16 -.22 -.17 -.08C-.36 -.02 -.58 -.05 -.72 -.16ZM.72 -.16C.62 -.44 .44 -.58 .3 -.62C.2 -.4 .16 -.22 .17 -.08C.36 -.02 .58 -.05 .72 -.16ZM0 -.02L.1 .15L-.1 .15Z" +
@@ -872,7 +872,7 @@ function halloweenCenefa() {
   let s = HALL_DEFS + linea(w, "#F3DBF6", 1, ' stroke-opacity=".6"');
   const cal = (x, l, r, t, g = 0) => linea(`M${x} 0V${l}`, "#F3DBF6", 1.2, ' stroke-opacity=".8"') + calabaza(x, l + r * 1.35, r, t, g).replace(/<circle[^>]*hw-brillo[^>]*>|<ellipse[^>]*#0E0418[^>]*>/g, "");
   s += cal(80, 26, 23, CARA) + cal(240, 14, 18, TALLA_ANILLO) + cal(400, 24, 23, CARA) + cal(318, 34, 14, TALLA_MATRAZ);
-  s += (farolito(148, 0, 24, 0.86, "#9A3FB0", "#3E0F4B", 0) + farolito(462, 0, 16, 0.8, "#1F9A73", "#06382A", 1)).replace(/<circle[^>]*hw-brillo[^>]*>/g, "") + murcielago(30, 42, 0.52, 0, "#3A1052") + murcielago(200, 62, 0.46, 1, "#3A1052") + murcielago(350, 24, 0.44, 2, "#3A1052");
+  s += (farolito(148, 0, 24, 0.86, "#9A3FB0", "#3E0F4B", 0) + farolito(462, 0, 16, 0.8, "#1F9A73", "#06382A", 1)).replace(/<circle[^>]*hw-brillo[^>]*>/g, "") + murcielago(30, 42, 0.52, 0, C.mau300) + murcielago(200, 62, 0.46, 1, C.mau300) + murcielago(350, 24, 0.44, 2, C.mau300);
   guardar("halloween-cenefa", svg(480, 96, s));
   let c = HALL_DEFS, q = ""; for (let x0 = 0; x0 < 480; x0 += 80) for (const f of [9, 16]) { let d = ""; for (let x = 0; x <= 80; x += 8) d += (x ? "L" : "M") + n(x0 + x) + " " + n(comba(x, 80, f, 0)); q += d; }
   for (let x = 20; x < 480; x += 20) if (x % 80) q += `M${x} 0V${n(comba(x, 80, 16, 0))}`;
