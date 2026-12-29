@@ -102,7 +102,7 @@
   .frase__bureta::after { content: ""; position: absolute; inset: 0 5px 0 0; background: repeating-linear-gradient(to top, transparent 0 calc(100% / 12 - 1.5px), var(--mauveina-950) calc(100% / 12 - 1.5px) calc(100% / 12)); opacity: 0.55; }
   .frase__cuerpo { display: flex; flex-direction: column; padding: var(--space-8) var(--space-8) var(--space-5) var(--space-6); }
   .frase__titulo, .frase__cita, .frase__acciones, .frase__credito { padding-inline: 0; }
-  .frase__titulo { align-self: start; }
+  .frase__titulo { padding-block: 0; }
   .frase__cita { padding-block: var(--space-4) var(--space-6); }
   .frase__acciones { align-self: stretch; margin-top: auto; padding-block: 0; }
   .frase__credito { padding-block: var(--space-4) 0; }
