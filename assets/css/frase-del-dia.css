@@ -25,12 +25,13 @@
   background: var(--grafito-700);
   border-end-end-radius: var(--radius-md);
 }
-.frase__retrato img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frase__retrato img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .frase__iniciales {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  background: var(--grafito-700);
   font: 800 1.75rem/1 var(--font-display);
   letter-spacing: var(--tracking-display);
   color: var(--grafito-150);
@@ -71,15 +72,36 @@
   white-space: nowrap;
   border: 1.5px solid var(--mauveina-700);
   border-radius: var(--radius-md);
-  /* El frente de solvente de los botones del sitio, en mauveína. */
-  background: linear-gradient(var(--mauveina-700), var(--mauveina-700)) bottom / 100% 0 no-repeat;
-  transition: background-size var(--dur-normal) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-normal) var(--ease-out);
 }
-.frase__boton:hover { background-size: 100% 100%; color: #FFFFFF; }
+/* El frente de solvente de los botones del sitio, en mauveína. */
+.frase__boton::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px;
+  background: var(--mauveina-700);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.frase__boton:focus-visible { color: #FFFFFF; outline: 3px solid var(--mauveina-700); outline-offset: 3px; }
+.frase__boton:focus-visible::before { transform: none; }
+/* Sólo donde hay puntero: en el teléfono el color no queda pegado. */
+@media (hover: hover) {
+  .frase__boton:hover { color: #FFFFFF; }
+  .frase__boton:hover::before { transform: none; }
+  .frase__volver:hover { text-decoration-thickness: 2px; }
+}
+.frase__boton:active { color: #FFFFFF; transform: scale(0.96); transition-duration: 60ms; }
+.frase__boton:active::before { transform: none; transition-duration: 90ms; }
+.frase__volver:focus-visible { outline: 3px solid var(--mauveina-700); outline-offset: 2px; border-radius: var(--radius-sm); }
 .frase__volver { padding: 0; border: 0; text-decoration: underline; text-underline-offset: 0.2em; }
 .frase__volver[hidden] { display: none; }
-.frase__icono { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-slow) var(--ease-out); }
-.es-girado .frase__icono { transform: rotate(360deg); }
+.frase__icono { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .frase__credito { padding-block: var(--space-2) var(--space-3); font-size: var(--text-caption); line-height: var(--leading-snug); color: var(--color-text-soft); }
 .frase__credito:empty { padding-bottom: var(--space-1); }
 
@@ -126,5 +148,5 @@
 }
 @keyframes frase-sube { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 -0.2em 0); } }
 @keyframes frase-aparece { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .frase__icono, .frase__boton { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .frase__boton, .frase__boton::before { transition: none; } .frase__boton:active { transform: none; } }
 @media print { .frase { display: none; } }

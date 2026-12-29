@@ -51,7 +51,7 @@
     {
       id: 'halloween', nombre: 'Halloween', desde: '10-24', hasta: '10-31',
       titulo: 'Feliz Halloween',
-      texto: 'Que lo único que dé miedo sea la calabaza.'
+      texto: 'Que lo único que dé miedo sea la sombra.'
     },
     {
       id: 'navidad', nombre: 'Navidad', desde: '12-08', hasta: '12-31',
@@ -225,7 +225,17 @@
     caja.appendChild(texto);
     caja.appendChild(marco);
     s.appendChild(caja);
+    /* Con movimiento permitido, la escena espera a entrar en pantalla.
+       Si algo falla, queda el dibujo completo. */
+    var anima = 'IntersectionObserver' in raiz && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (anima) s.classList.add('espera');
     ancla.insertAdjacentElement('afterend', s);
+    if (anima) {
+      var m = document.createElement('script');
+      m.src = BASE.resolve('assets/js/fechas-movimiento.js');
+      m.onerror = function () { s.classList.remove('espera'); };
+      document.head.appendChild(m);
+    }
     escena(marco);
   }
 

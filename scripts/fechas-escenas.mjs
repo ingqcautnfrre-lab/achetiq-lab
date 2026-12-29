@@ -225,6 +225,8 @@ function julioEscena() {
   s += e(cx + 18, 184, 5, 5, JU.azH) + e(cx + 17, 182, 4.4, 4.4, "#D9A24A") + e(cx + 16, 181, 1.6, 1.6, "#FFF0C8");
   /* umbral y vereda */
   s += r(cx - 113, G, 226, 14, "#CDB292") + r(-2000, G + 2, 4640, 12, "#C7AD8E") + r(-2000, G, 4640, 3, JU.luz);
+  /* cornisa: sólo en el teléfono, donde el texto queda encima del portal */
+  s += g("solo-telefono", r(-2000, -700, 4640, 700, JU.muro) + r(108, 0, 446, 30, "#EBD6B8") + f("M554 0h66v44l-66 -14z", JU.som) + r(108, 30, 446, 22, JU.hon, ' fill-opacity=".5"') + r(98, -8, 466, 14, "#EBD6B8") + r(98, 6, 466, 4, JU.som2) + r(86, -26, 490, 18, "#F6E7CC") + r(86, -8, 490, 4, JU.som2) + r(86, -28, 490, 3, JU.luz) + f("M576 -26h62v22l-62 -4z", JU.som) + r(554, -26, 22, 34, JU.som, ' fill-opacity=".6"'));
   escena("julio", s);
 
 }
