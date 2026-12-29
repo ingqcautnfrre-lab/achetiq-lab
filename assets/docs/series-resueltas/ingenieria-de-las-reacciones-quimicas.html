@@ -73,7 +73,6 @@ html[data-letra="mayor"] { font-size: 125%; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--alto-barra) + var(--alto-fases) + 16px); -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 body {
   margin: 0; background: var(--fondo); color: var(--texto);
@@ -2393,12 +2392,18 @@ try { var l = localStorage.getItem("achetiq-letra"); if (l) d.setAttribute("data
   /* Al abrir un ejercicio se muestra también la línea que lo ubica («Serie 5 — …»), que en la vista por ejercicio es lo
      único que tiene encima. */
   function destinoVisual(el, art) { return (art && el === art && art.closest("section.grupo")) || el; }
-  /* Los apartados lejanos tienen un alto estimado (content-visibility): se corrige la posición una vez compuestos. */
+  /* Los apartados lejanos tienen un alto estimado (content-visibility) y crecen al componerse: el destino se vuelve a alinear en
+     cada cuadro hasta que queda quieto, salvo que el lector se desplace o elija otro. */
+  var viaje = 0;
   function irAlElemento(el) {
-    el.scrollIntoView({ behavior: "instant" });
-    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () {
-      if (el.isConnected && !lectorMovio) el.scrollIntoView({ behavior: "instant" });
-    }); });
+    var este = ++viaje, cuadros = 0, quieto = 0;
+    (function alinear() {
+      if (este !== viaje || !el.isConnected || (cuadros && lectorMovio)) return;
+      var antes = el.getBoundingClientRect().top;
+      el.scrollIntoView({ behavior: "instant" });
+      quieto = Math.abs(el.getBoundingClientRect().top - antes) < 2 ? quieto + 1 : 0;
+      if (quieto < 12 && ++cuadros < 120) window.requestAnimationFrame(alinear);
+    })();
   }
   var lectorMovio = false;
   ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
@@ -2428,7 +2433,7 @@ try { var l = localStorage.getItem("achetiq-letra"); if (l) d.setAttribute("data
        (fuentes y figuras cambian la altura de lo que lo precede), salvo que el lector ya se haya desplazado. */
     window.addEventListener("load", function () {
       var d = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (d && !lectorMovio) destinoVisual(d, artActivo).scrollIntoView({ behavior: "instant" });
+      if (d && !lectorMovio) irAlElemento(destinoVisual(d, artActivo));
     }, { once: true });
   }
 
