@@ -1,0 +1,1 @@
+var I=[].slice.call(document.images);I.forEach(function(i){i.style.width=i.dataset.w+"px";i.style.left=i.dataset.l+"px";i.style.top=i.dataset.t+"px"});function v(){var i=I.shift();if(!i){document.title="listo";return}i.onload=function(){setTimeout(v,1500)};i.onerror=function(){I.push(i);setTimeout(v,6000)};i.src=i.dataset.s}v()
