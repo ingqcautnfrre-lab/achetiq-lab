@@ -204,6 +204,7 @@ body:has(> .hero) .fecha-cenefa {
   [data-fecha="mayo"] .fecha-saludo__escena svg { transform: translateX(18%); }
   [data-fecha="halloween"] .fecha-saludo__escena { margin-top: 13%; }
   [data-fecha="pascuas"] .fecha-saludo__escena { margin-top: 27%; }
+  [data-fecha="anio-nuevo"] .fecha-saludo__escena { margin-top: 12%; }
   /* El portal termina en su cornisa: las columnas no llegan al texto. */
   [data-fecha="julio"] .fecha-saludo__escena { margin-top: 8%; }
   .escena .solo-telefono { display: inline; }
@@ -298,6 +299,26 @@ body:has(> .hero) .fecha-cenefa {
   .entra .fuego--1, .toque .fuego--1 { animation-delay: 750ms; }
   .entra .fuego--2, .toque .fuego--2 { animation-delay: 1250ms; }
   .entra .fuego--3, .toque .fuego--3 { animation-delay: 1700ms; }
+  /* La luz de cada fuego llega al puente, al río y a las copas con él. */
+  .espera .fuego-luz { opacity: 0; }
+  .entra .fuego-luz { animation: fecha-alumbra 1100ms ease-out both; }
+  .toque .fuego-luz { animation: fecha-realumbra 1700ms ease-out both; }
+  .entra .fuego-luz--0, .toque .fuego-luz--0 { animation-delay: 420ms; }
+  .entra .fuego-luz--1, .toque .fuego-luz--1 { animation-delay: 970ms; }
+  .entra .fuego-luz--2, .toque .fuego-luz--2 { animation-delay: 1470ms; }
+  .entra .fuego-luz--3, .toque .fuego-luz--3 { animation-delay: 1920ms; }
+  .escena .copa { transform-box: fill-box; transform-origin: 50% 100%; }
+  .espera .copa--0 { transform: rotate(-9deg); }
+  .espera .copa--1 { transform: rotate(9deg); }
+  .entra .copa { transition: transform 700ms cubic-bezier(0.5, 0, 0.2, 1) 1900ms; }
+  .toque .copa--0 { animation: fecha-choca-0 1100ms ease-in-out both; }
+  .toque .copa--1 { animation: fecha-choca-1 1100ms ease-in-out both; }
+  .escena .brindis { transform-box: fill-box; transform-origin: 50% 72%; }
+  .espera .brindis { opacity: 0; transform: scale(0.2); }
+  .entra .brindis { animation: fecha-estalla 700ms var(--sale) 2540ms both; }
+  .toque .brindis { animation: fecha-estalla 700ms var(--sale) 620ms both; }
+  .espera .cruz { opacity: 0; }
+  .entra .cruz { transition: opacity 1600ms ease-out 2600ms; }
   .entra .burbuja, .toque .burbuja { animation: fecha-burbuja 1800ms ease-out both; }
   .entra .burbuja--1, .toque .burbuja--1 { animation-delay: 500ms; }
   .entra .burbuja--2, .toque .burbuja--2 { animation-delay: 1000ms; }
@@ -328,20 +349,29 @@ body:has(> .hero) .fecha-cenefa {
 @keyframes fecha-llama { 0%, 100% { transform: none; } 22% { transform: scale(0.95, 1.07) skewX(2deg); } 48% { transform: scale(1.03, 0.95) skewX(-2.4deg); } 74% { transform: scale(0.98, 1.03) skewX(1deg); } }
 @keyframes fecha-sombra { 0%, 100% { transform: none; } 22% { transform: scale(0.988); } 48% { transform: scale(1.014); } 74% { transform: scale(0.996); } }
 @keyframes fecha-burbuja { 0% { transform: translateY(26px); opacity: 0; } 35% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes fecha-alumbra { 0% { opacity: 0; } 30% { opacity: 1; } 55% { opacity: 0.7; } 100% { opacity: 1; } }
+@keyframes fecha-realumbra { 0% { opacity: 1; } 22% { opacity: 0.15; } 40% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes fecha-choca-0 { 0%, 100% { transform: none; } 34% { transform: rotate(-5deg); } 60% { transform: rotate(0.8deg); } }
+@keyframes fecha-choca-1 { 0%, 100% { transform: none; } 34% { transform: rotate(5deg); } 60% { transform: rotate(-0.8deg); } }
 @keyframes fecha-estalla { 0% { transform: scale(0.12); opacity: 0; } 18% { opacity: 1; } 100% { transform: none; opacity: 1; } }
 /* El que se repite primero se apaga: nunca desaparece de golpe. */
 @keyframes fecha-reestalla { 0% { transform: none; opacity: 1; } 22% { transform: scale(1.04); opacity: 0; } 23% { transform: scale(0.12); opacity: 0; } 36% { opacity: 1; } 100% { transform: none; opacity: 1; } }
 
-/* ── 6. PANEL DE VISTA PREVIA (sólo con ?fecha=…) ──────────── */
+/* ── 6. SELECTOR PARA PROBAR FECHAS ────────────────────────────
+   Siempre a la vista en el repositorio de prueba; en el oficial, sólo
+   con ?fecha=… Comparte la línea del botón redondo del logo, que
+   está a la izquierda, y nunca llega a taparlo. */
 .fecha-vista {
+  --orilla: clamp(16px, 1.2vw + 12px, 24px);
   position: fixed;
   z-index: 90;
-  right: var(--space-3);
-  bottom: var(--space-3);
+  right: var(--orilla);
+  bottom: calc(var(--orilla) + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 2 * var(--orilla) - 60px);
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  padding: 5px 5px 5px var(--space-3);
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border-interactive);
   border-radius: var(--radius-lg);
@@ -349,15 +379,20 @@ body:has(> .hero) .fecha-cenefa {
   font-size: var(--text-small);
   color: var(--color-text);
 }
+.fecha-vista__rotulo { flex: none; font-weight: 600; }
 .fecha-vista__lista {
-  min-height: 40px;
-  max-width: 11rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
   padding: 0 var(--space-2);
   font: inherit;
+  font-size: 1rem;   /* menos de 16 px haría zoom al tocarlo en un iPhone */
   color: inherit;
   background: var(--color-surface);
   border: 1px solid var(--color-border-interactive);
   border-radius: var(--radius-md);
+  cursor: pointer;
 }
+.fecha-vista__lista:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 @media print { .fecha-cenefa, .fecha-saludo, .fecha-vista { display: none; } }
