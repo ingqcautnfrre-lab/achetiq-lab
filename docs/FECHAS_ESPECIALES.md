@@ -64,4 +64,4 @@ ve aunque quede en `true`.
 Las estrellas son las que se ven mirando al sur desde Corrientes y Resistencia el 1 de enero a
 las 0:00: la Cruz del Sur recostada, Alfa y Beta del Centauro debajo y la Vía Láctea, en
 proyección estereográfica y con el tamaño según la magnitud. Ese cielo es el mismo todos los años.
-No hay luna porque nunca cruza el sector sur del cielo y, en 2027, además, sale recién de madrugada.
+No hay luna porque nunca pasa por ese sector, bajo y al sur, y, en 2027, además, sale recién de madrugada.
