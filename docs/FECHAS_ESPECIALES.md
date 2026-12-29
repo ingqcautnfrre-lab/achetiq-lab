@@ -8,13 +8,13 @@ Fuera de esas fechas, el sitio no descarga ni muestra nada adicional.
 | Celebración | `id` | Días | Escena del Inicio |
 | --- | --- | --- | --- |
 | Año Nuevo | `anio-nuevo` | 1 al 10 de enero | Fuegos sobre el puente General Belgrano |
-| Pascuas | `pascuas` | Domingo de Ramos al lunes de Pascua | Huevo con guardas, palos borrachos en flor y un tapetí |
-| 25 de Mayo | `mayo` | 19 al 25 de mayo | El Cabildo de Buenos Aires bajo la lluvia |
-| 9 de Julio | `julio` | 3 al 9 de julio | La Casa Histórica de Tucumán, cañaveral y cerros |
-| Halloween | `halloween` | 24 al 31 de octubre | Calabazas caladas, luna llena y un ñacurutú |
+| Pascuas | `pascuas` | Domingo de Ramos al lunes de Pascua | Una pysanka gigante con guardas de ingeniería química: red de NaCl, orbitales d, McCabe-Thiele y grafeno |
+| 25 de Mayo | `mayo` | 19 al 25 de mayo | El Cabildo de 1810, con sus once arcos por planta, cuando se corre la nube |
+| 9 de Julio | `julio` | 3 al 9 de julio | El portal de la Casa de Tucumán: columnas salomónicas y la puerta que se abre |
+| Halloween | `halloween` | 24 al 31 de octubre | La sombra de un balón de tres bocas, que tiene vida propia |
 | Navidad | `navidad` | 8 al 31 de diciembre | Noche de verano a la orilla del Paraná |
 
-En las fechas patrias, la bandera va siempre entera, con sus proporciones (5 × 8) y el Sol de Mayo de 32 rayos; no se le superpone texto ni se la usa de fondo.
+En las fechas patrias no se usa la bandera como dibujo: aparecen sólo la escarapela y las cintas celestes y blancas. El Cabildo sigue la acuarela de C. E. Pellegrini (1829); no lleva paraguas porque son un agregado posterior.
 
 ## Cambiar una fecha o un saludo
 
@@ -38,7 +38,7 @@ La vista previa se conserva al navegar, sólo en esa pestaña. Un visitante no l
 ## Agregar una celebración
 
 1. Una fila en `FECHAS`, con un `id` nuevo.
-2. Una entrada en `scripts/fechas-arte.mjs` y `node scripts/fechas-arte.mjs`, que genera en `assets/img/fechas/`: la guirnalda larga y la corta, la escena del Inicio y el dibujo del encabezado de las secciones.
+2. Una función en `scripts/fechas-escenas.mjs` (o en `scripts/fechas-arte.mjs`, donde están Navidad y Año Nuevo) y su ejecución con `node`, que genera en `assets/img/fechas/`: la guirnalda larga y la corta, la escena del Inicio y el dibujo del encabezado de las secciones.
 3. Un bloque de colores en `assets/css/fechas-especiales.css`, sección 1.
 
 ## Criterio de diseño
@@ -48,4 +48,5 @@ La vista previa se conserva al navegar, sólo en esa pestaña. Un visitante no l
 - En las páginas de estudio, sólo la guirnalda corta.
 - El dibujo habla solo: sin líneas que expliquen con qué está hecho.
 - Sin personajes ni marcas conocidos. Todos los dibujos son propios.
+- El movimiento de la entrada ocurre una vez, al llegar el saludo a la pantalla, y después descansa. Está en `assets/js/fechas-movimiento.js` y en la sección 5 de `assets/css/fechas-especiales.css`.
 - Con «reducir movimiento» activado en el dispositivo, los dibujos quedan quietos.
