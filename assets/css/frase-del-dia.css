@@ -83,7 +83,7 @@
 .frase__credito:empty { padding-bottom: var(--space-1); }
 
 @media (min-width: 768px) {
-  .frase { min-height: 11.5rem; margin-block-end: var(--space-10); }
+  .frase { min-height: 12rem; margin-block-end: var(--space-10); }
   .frase__ficha { grid-template-columns: 9.2rem 12px minmax(0, 1fr); column-gap: 0; align-content: stretch; }
   .frase__retrato { aspect-ratio: auto; border-radius: 0; }
   .frase__retrato img { position: absolute; inset: 0; object-position: 50% 22%; }
