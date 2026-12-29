@@ -173,7 +173,7 @@ function navidadEscena() {
   const r = azar(21);
   for (let i = 0; i < 26; i++) s += circ(20 + r() * 600, 20 + r() * 330, 1.3 + r() * 1.8, C.amb300, ` class="chispa chispa--${i % 4}" fill-opacity="0.7"`);
   s += circ(x, 74, 62, C.amb300, ' fill-opacity="0.1" class="halo"') + circ(x, 74, 34, C.amb300, ' fill-opacity="0.16" class="halo"');
-  s += forma("M0 424h640v16H0z", C.vir950, ' fill-opacity="0.55"');
+  s += forma("M-2000 424h4640v40H-2000z", C.vir950, ' fill-opacity="0.55"');
   s += forma(`M${x - 4} 96h8v322h-8z`, C.vir300) + forma(`M${x - 92} 412h184a6 6 0 0 1 6 6v6h-196v-6a6 6 0 0 1 6 -6z`, C.vir300);
   s += erlen(x, 396, 290, 146, C.vir600, 0.8) + erlen(x, 302, 226, 124, "#11916A", 0.76) + erlen(x, 220, 164, 104, "#2BAA82", 0.72) + erlen(x, 150, 104, 74, C.vir300, 0.66);
   /* guirnalda de luces, piso por piso */
@@ -234,7 +234,7 @@ function anioNuevoEscena() {
   s += fuego(516, 144, 80, C.vir300, C.vir100, 20, "Ba", 2, 28);
   s += fuego(70, 296, 42, C.cob300, C.cob100, 14, "Cu", 3, 17);
   s += fuego(584, 306, 38, C.mau300, C.mau100, 14, "K", 1, 17);
-  s += forma("M0 424h640v16H0z", C.tinta, ' fill-opacity="0.35"');
+  s += forma("M-2000 424h4640v40H-2000z", C.tinta, ' fill-opacity="0.35"');
   s += copa(268, 424, 9, 0) + copa(378, 424, -9, 1);
   /* choque */
   s += estrella(323, 226, 15, 4.5, 4, C.amb50, ' class="halo"');
