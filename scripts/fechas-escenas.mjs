@@ -52,6 +52,7 @@ function cielo(y0, y1, paso, tono, color) {
   }
   return f(d, color);
 }
+let silueta = "";
 function cabildo(cx, G, m) {
   /* m = paso entre arcos. Once ejes por planta; el central, bajo la torre. */
   const W = m * 11.5, x0 = cx - W / 2, eje = (i) => x0 + m * (i < 5 ? i + 0.5 : i > 5 ? i + 1 : 5.75), H1 = m * 1.36, H2 = m * 1.26, yB = G - H1, yT = G - H1 - H2; let s = "";
@@ -104,6 +105,9 @@ function cabildo(cx, G, m) {
   s += f(arco(cx, Y(3.42), Y(2.5), m * 0.36), MA.reb) + f(arco(cx + 4, Y(3.42) + 3, Y(2.5), m * 0.31), MA.tinta) + g("m-campana", f(`M${n(cx - 6)} ${n(Y(2.72))}c0 -14 1 -20 8 -21c7 1 8 7 8 21l4 5h-24z`, MA.oro)) + r(cx - m * 0.36, Y(2.52), m * 0.72, 3, MA.tinta);
   s += r(cx - tw - 8, Y(3.86), tw * 2 + 16, 8, MA.luz) + r(cx - tw - 2, Y(3.86) + 8, tw * 2 + 4, 4.5, MA.som) + r(cx - tw - 3, Y(3.96), tw * 2 + 6, 7, MA.luz) + r(cx - tw - 3, Y(3.96), tw * 0.3, 7, MA.som);
   for (const k of [-0.88, 0.88]) s += per(cx + k * tw, Y(3.95), 0.8);
+  /* contorno del edificio: recorta la sombra de la nube */
+  const R = (x, y, a, h) => `M${n(x)} ${n(y)}h${n(a)}v${n(h)}h${n(-a)}z`, P = (x, y, k) => (/ d="([^"]*)"/.exec(per(x, y, k)) || ["", ""])[1];
+  silueta = R(x0 - 6, yT, W + 9, G - yT) + R(x0 - 7, yB - m * 0.34, W + 14, m * 0.34 + 2) + `M${n(x0 - 12)} ${n(yT - 5)}L${n(x0 + 14)} ${n(yT - 5 - hR)}H${n(x0 + W - 14)}L${n(x0 + W + 12)} ${n(yT - 5)}V${n(yT + 1)}H${n(x0 - 7)}Z` + R(cx - tw, Y(3.72), tw * 2, 3.72 * m) + hom(1.32, fw) + hom(1.36, fw).replace(/^M/, "M") + R(cx - tw - 5, Y(1.52), tw * 2 + 10, 5) + R(cx - tw - 5, Y(2.42), tw * 2 + 10, 5) + R(cx - tw - 8, Y(3.86), tw * 2 + 16, 8) + R(cx - tw - 3, Y(3.96), tw * 2 + 6, 7) + P(cx - fw * 0.9, Y(0.46), 0.95) + P(cx + fw * 0.9, Y(0.46), 0.95) + P(cx - 0.88 * tw, Y(3.95), 0.8) + P(cx + 0.88 * tw, Y(3.95), 0.8) + `M${n(cx - m * 0.42)} ${n(Y(3.95))}C${n(cx - m * 0.38)} ${n(Y(4.28))} ${n(cx - m * 0.14)} ${n(Y(4.3))} ${n(cx - m * 0.1)} ${n(Y(4.5))}H${n(cx + m * 0.1)}C${n(cx + m * 0.14)} ${n(Y(4.3))} ${n(cx + m * 0.38)} ${n(Y(4.28))} ${n(cx + m * 0.42)} ${n(Y(3.95))}Z`;
   s += f(`M${n(cx - m * 0.42)} ${n(Y(3.95))}C${n(cx - m * 0.38)} ${n(Y(4.28))} ${n(cx - m * 0.14)} ${n(Y(4.3))} ${n(cx - m * 0.1)} ${n(Y(4.5))}H${n(cx + m * 0.1)}C${n(cx + m * 0.14)} ${n(Y(4.3))} ${n(cx + m * 0.38)} ${n(Y(4.28))} ${n(cx + m * 0.42)} ${n(Y(3.95))}Z`, MA.luz) + f(`M${n(cx - m * 0.42)} ${n(Y(3.95))}C${n(cx - m * 0.38)} ${n(Y(4.28))} ${n(cx - m * 0.14)} ${n(Y(4.3))} ${n(cx - m * 0.1)} ${n(Y(4.5))}H${n(cx - 1)}C${n(cx - m * 0.05)} ${n(Y(4.3))} ${n(cx - m * 0.16)} ${n(Y(4.2))} ${n(cx - m * 0.14)} ${n(Y(3.95))}Z`, MA.som) + l(`M${n(cx)} ${n(Y(4.5))}V${n(Y(4.98))}M${n(cx - 7)} ${n(Y(4.84))}h14`, MA.tinta, 2);
   return s;
 }
@@ -149,7 +153,7 @@ function mayoEscena() {
   s += cabildo(cx, G, m);
   /* la sombra de la nube que se retira de la fachada */
   const x0 = cx - m * 5.75, W = m * 11.5;
-  s += `<clipPath id="my-f"><path d="M${n(x0 - 12)} ${G}V${n(G - m * 2.98)}H${n(cx - m * 1.2)}V${n(G - m * 7.7)}H${n(cx + m * 1.2)}V${n(G - m * 2.98)}H${n(x0 + W + 12)}V${G}Z"/></clipPath><g clip-path="url(#my-f)">` + g("m-sombra", f(`M${n(x0 - 1100)} ${G}V${n(G - m * 8)}H${n(x0 - 140)}L${n(x0 - 60)} ${G}Z`, "#2C4658", ' fill-opacity=".62"')) + "</g>";
+  s += `<clipPath id="my-f"><path d="${silueta}"/></clipPath><g clip-path="url(#my-f)">` + g("m-sombra", f(`M${n(x0 - 1100)} ${G}V${n(G - m * 8)}H${n(x0 - 140)}L${n(x0 - 60)} ${G}Z`, "#2C4658", ' fill-opacity=".62"')) + "</g>";
   s += g("m-gente", gente(G)) + g("m-cerca", vecinos());
   escena("mayo", s);
 }
