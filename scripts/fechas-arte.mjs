@@ -84,6 +84,30 @@ function trazoTotal(color, op = 0.9, e = 2) {
 }
 
 /* ── NAVIDAD ────────────────────────────────────────────────── */
+/* Adornos con guardas. Formas: esfera, gota (ampolla de decantación),
+   cristal (octaedro). `a` es el color de base, `b` el de la guarda y
+   `d` el del detalle. Se cuelgan por su punto superior (x, y). */
+function adorno(tipo, x, y, r, a, b, d, met = C.amb300) {
+  const g = Math.max(1, r * 0.09);
+  const gorro = (yy) => forma(`M${n(x - r * 0.24)} ${n(yy)}h${n(r * 0.48)}v${n(r * 0.26)}h${n(-r * 0.48)}z`, met) + `<circle cx="${n(x)}" cy="${n(yy - r * 0.09)}" r="${n(r * 0.13)}" fill="none" stroke="${met}" stroke-width="${n(g)}"/>`;
+  const zig = (cy, w, h, q, c, gr) => { let q0 = ""; for (let i = 0; i <= q; i++) q0 += (i ? "L" : "M") + n(x - w + (2 * w * i) / q) + " " + n(cy + (i % 2 ? -h : h)); return linea(q0, c, n(gr)); };
+  const rombos = (cy, w, q, c, k = 0.2) => { let q0 = ""; for (let i = 0; i < q; i++) { const t = (i + 0.5) / q * 2 - 1, px = x + w * Math.sin(t * 1.35) / Math.sin(1.35), e = r * k * Math.cos(t * 0.95); q0 += `M${n(px)} ${n(cy - r * k * 1.35)}l${n(e)} ${n(r * k * 1.35)}l${n(-e)} ${n(r * k * 1.35)}l${n(-e)} ${n(-r * k * 1.35)}z`; } return forma(q0, c); };
+  if (tipo === "esfera") {
+    const cy = y + r * 1.3, m = (dy) => Math.sqrt(1 - dy * dy) * r;
+    const franja = (d0, d1, c) => forma(`M${n(x - m(d0))} ${n(cy + d0 * r)}Q${n(x)} ${n(cy + d0 * r + r * 0.22)} ${n(x + m(d0))} ${n(cy + d0 * r)}A${n(r)} ${n(r)} 0 0 1 ${n(x + m(d1))} ${n(cy + d1 * r)}Q${n(x)} ${n(cy + d1 * r + r * 0.22)} ${n(x - m(d1))} ${n(cy + d1 * r)}A${n(r)} ${n(r)} 0 0 1 ${n(x - m(d0))} ${n(cy + d0 * r)}Z`, c);
+    return circ(x, cy, r, a) + franja(-0.34, 0.3, b) + rombos(cy + r * 0.1, r * 0.78, 5, d) + zig(cy - r * 0.52, r * 0.62, r * 0.08, 8, d, g) + zig(cy + r * 0.66, r * 0.56, r * 0.08, 8, d, g) +
+      linea(`M${n(x - r * 0.72)} ${n(cy - r * 0.42)}A${n(r * 0.84)} ${n(r * 0.84)} 0 0 1 ${n(x - r * 0.3)} ${n(cy - r * 0.78)}`, C.blanco, n(g * 1.3), ' stroke-opacity="0.75"') + gorro(y + r * 0.12);
+  }
+  if (tipo === "gota") {
+    const cy = y + r * 1.05, P = (k) => `M${n(x)} ${n(cy - r * 0.95)}C${n(x + r * 0.95 * k)} ${n(cy - r * 0.9)} ${n(x + r * 1.05 * k)} ${n(cy + r * 0.35)} ${n(x + r * 0.42 * k)} ${n(cy + r * 1.0)}C${n(x + r * 0.2 * k)} ${n(cy + r * 1.3)} ${n(x + r * 0.1 * k)} ${n(cy + r * 1.5)} ${n(x)} ${n(cy + r * 1.95)}C${n(x - r * 0.1 * k)} ${n(cy + r * 1.5)} ${n(x - r * 0.2 * k)} ${n(cy + r * 1.3)} ${n(x - r * 0.42 * k)} ${n(cy + r * 1.0)}C${n(x - r * 1.05 * k)} ${n(cy + r * 0.35)} ${n(x - r * 0.95 * k)} ${n(cy - r * 0.9)} ${n(x)} ${n(cy - r * 0.95)}Z`;
+    return forma(P(1), a) + forma(P(0.62), b) + forma(P(0.26), a) + rombos(cy, r * 0.62, 3, d, 0.19) +
+      linea(`M${n(x - r * 0.24)} ${n(cy + r * 1.36)}h${n(r * 0.48)}`, met, n(g * 1.8)) + circ(x + r * 0.3, cy + r * 1.36, r * 0.11, met) + gorro(y);
+  }
+  /* cristal */
+  const c0 = y + r * 1.45, A = r * 1.28;
+  return forma(`M${n(x)} ${n(c0 - A)}L${n(x + r * 0.86)} ${n(c0)}L${n(x)} ${n(c0 + A)}L${n(x - r * 0.86)} ${n(c0)}Z`, a) + forma(`M${n(x)} ${n(c0 - A)}L${n(x + r * 0.3)} ${n(c0)}L${n(x)} ${n(c0 + A)}L${n(x - r * 0.42)} ${n(c0)}Z`, b) +
+    linea(`M${n(x - r * 0.86)} ${n(c0)}H${n(x + r * 0.86)}`, d, n(g)) + rombos(c0, 0.01, 1, d, 0.26) + gorro(c0 - A - r * 0.12);
+}
 /* Catenaria entre anclajes cada `paso`, con flecha `f`. */
 const comba = (x, paso, f, y0) => { const t = (((x / paso) % 1) + 1) % 1; return y0 + f * 4 * t * (1 - t); };
 function pino(w, paso, f, y0, largo, semilla) {
@@ -104,10 +128,10 @@ function navidadCenefa() {
     const y = comba(x - 80, 160, 20, 5) + 3;
     s += circ(x, y, 6.5, luces[i % 4], ' fill-opacity="0.28"') + circ(x, y, 2.9, luces[i % 4]);
   }
-  [[80, 12, 15, C.rojo], [240, 24, 12, C.amb400], [400, 6, 13, C.mau500]].forEach(([x, l, r, c], k) => {
-    s += linea(`M${x} 6V${8 + l}`, C.amb100, 1.2) + matraz(x, 9 + l, r, c, [0.6, 0.72, 0.5][k]);
-  });
-  s += linea("M160 26V52", C.amb100, 1.2) + estrella(160, 61, 9, 3.8, 5, C.amb300) + linea("M320 26V44", C.amb100, 1.2) + estrella(320, 52, 7.5, 3.2, 5, C.amb300);
+  /* [tipo, x, largo del hilo, radio, base, guarda, detalle] */
+  [["esfera", 28, 24, 11, C.amb300, C.rojo, C.blanco], ["gota", 80, 8, 13, C.rojo, C.blanco, C.vir600], ["cristal", 124, 26, 10, C.vir300, C.blanco, C.vir700], ["esfera", 186, 26, 13, C.mau500, C.mau100, C.mau700],
+    ["cristal", 240, 6, 12, C.amb400, C.amb100, C.rojo], ["gota", 292, 24, 10, C.cob300, C.blanco, C.cob700], ["esfera", 346, 22, 14, C.rojo, C.amb100, C.vir700], ["gota", 402, 6, 13, C.vir300, C.amb50, C.rojo], ["cristal", 452, 28, 9, C.rojoClaro, C.blanco, C.rojo],
+  ].forEach(([t, x, l, r, a, b, d]) => { const y = comba(x - 80, 160, 20, 5); s += linea(`M${x} ${n(y)}V${n(y + l)}`, C.amb100, 1.2) + adorno(t, x, y + l, r, a, b, d); });
   guardar("navidad-cenefa", svg(480, 96, s));
 
   let c = "", d = "";
@@ -191,26 +215,29 @@ function navidadEscena() {
   [[292, 384], [352, 380], [386, 386], [312, 290], [364, 288], [338, 208]].forEach(([bx, by], i) => { s += circ(bx, by, 2.6 + (i % 3), C.vir50, ` class="burbuja burbuja--${i % 3}" fill-opacity="0.6"`); });
   s += estrella(x, 58, 27, 11, 5, C.amb300) + estrella(x, 58, 13, 5.5, 5, C.amb50);
   /* bolitas colgadas del borde superior */
-  [[74, 96, 27, C.rojo, 0.6], [152, 34, 20, C.amb400, 0.7], [520, 60, 24, C.mau500, 0.55], [592, 130, 19, C.amb400, 0.62]].forEach(([bx, l, br, c, nv], i) => {
-    s += `<g class="pendulo pendulo--${i % 3}">` + linea(`M${bx} 0V${l}`, C.vir300, 1.6) + matraz(bx, l, br, c, nv) + "</g>";
-  });
+  [["esfera", 66, 104, 34, C.rojo, C.amb100, C.vir700], ["cristal", 128, 26, 24, C.amb400, C.amb100, C.rojo], ["gota", 178, 128, 22, C.mau300, C.mau50, C.mau700],
+    ["gota", 486, 58, 30, C.vir300, C.amb50, C.rojo], ["esfera", 556, 128, 27, C.mau500, C.mau100, C.mau900], ["cristal", 608, 34, 22, C.rojoClaro, C.blanco, C.rojo],
+  ].forEach(([t, bx, l, br, a, b, d], i) => { s += `<g class="pendulo pendulo--${i % 3}">` + linea(`M${bx} 0V${l}`, C.amb300, 1.6, ' stroke-dasharray="1 5"') + adorno(t, bx, l, br, a, b, d) + "</g>"; });
   s += regalo(72, 424, 74, 58, C.mau700, C.amb300) + regalo(128, 424, 52, 36, C.amb400, C.rojo);
   s += mechero(536, 424, 1.02) + mechero(588, 424, 0.78);
   guardar("navidad-escena", svg(640, 440, s, ' class="escena"'));
 }
 
 /* ── AÑO NUEVO ──────────────────────────────────────────────── */
-function fuego(x, y, R, color, claro, rayos, sim, k, letra = 26) {
-  let a = "", b = "", p = "";
-  for (let i = 0; i < rayos; i++) {
-    const t = (i / rayos) * 2 * Math.PI - Math.PI / 2, largo = i % 2 ? 0.74 : 1, r0 = R * 0.36;
-    const cx = Math.cos(t), sy = Math.sin(t);
-    const d = `M${n(x + r0 * cx)} ${n(y + r0 * sy)}L${n(x + R * largo * cx)} ${n(y + R * largo * sy)}`;
-    if (i % 2) b += d; else a += d;
-    p += circ(x + R * (largo + 0.13) * cx, y + R * (largo + 0.13) * sy, i % 2 ? 2 : 3, i % 2 ? claro : color);
+/* Tres coronas de estelas que nacen en el centro; con `caida` las puntas
+   se vencen hacia abajo, como en los fuegos de «sauce». */
+function fuego(x, y, R, color, claro, rayos, sim, k, letra = 26, caida = 0) {
+  const capas = [["", 1, color, R > 60 ? 3.4 : 2.8], ["", 0.8, claro, R > 60 ? 2 : 1.7], ["", 0.6, color, R > 60 ? 2.4 : 2]], r = azar(Math.round(x * 7 + y));
+  let p = "";
+  for (let i = 0; i < rayos * 3; i++) {
+    const c = i % 3, t = (i / (rayos * 3)) * 2 * Math.PI - Math.PI / 2, largo = capas[c][1] * (0.93 + r() * 0.12), r0 = R * (sim ? 0.34 + c * 0.04 : 0.14 + c * 0.05);
+    const cx = Math.cos(t), sy = Math.sin(t), fx = x + R * largo * cx, fy = y + R * largo * sy + caida * R * (0.18 + 0.3 * Math.abs(cx));
+    capas[c][0] += `M${n(x + r0 * cx)} ${n(y + r0 * sy)}Q${n(x + R * largo * 0.72 * cx)} ${n(y + R * largo * 0.72 * sy)} ${n(fx)} ${n(fy)}`;
+    if (c < 2) p += circ(fx, fy, (c ? 1.7 : 2.9) * (R > 60 ? 1 : 0.8), c ? C.blanco : claro);
+    else if (i % 2) p += circ(x + R * 1.16 * cx, y + R * 1.16 * sy + caida * R * 0.3, 1.3, claro, ' fill-opacity="0.75"');
   }
-  return `<g class="fuego fuego--${k}">` + circ(x, y, R * 1.15, color, ' fill-opacity="0.09"') + linea(a, color, R > 60 ? 5 : 4) + linea(b, claro, R > 60 ? 3 : 2.5) + p +
-    (sim ? `<text x="${n(x)}" y="${n(y + letra * 0.34)}" text-anchor="middle" font-size="${letra}" fill="${claro}" class="simbolo">${sim}</text>` : "") + "</g>";
+  return `<g class="fuego fuego--${k}">` + circ(x, y, R * 1.05, color, ' fill-opacity="0.1"') + circ(x, y, R * 0.6, claro, ' fill-opacity="0.09"') + capas.map(([d, , c, w]) => linea(d, c, w)).join("") + p +
+    (sim ? `<text x="${n(x)}" y="${n(y + letra * 0.34)}" text-anchor="middle" font-size="${letra}" fill="${C.blanco}" class="simbolo">${sim}</text>` : "") + "</g>";
 }
 function copa(x, y, giro, k) {
   /* Copa flauta con escala graduada, como una probeta. */
@@ -252,11 +279,11 @@ function anioNuevoEscena() {
   for (let i = 0; i < 34; i++) s += circ(10 + r() * 620, 10 + r() * 380, 0.9 + r() * 1.2, C.cob100, ` class="chispa chispa--${i % 4}" fill-opacity="0.6"`);
   /* estelas */
   s += linea("M144 356Q138 290 132 214", C.rojoClaro, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M508 356Q514 300 516 232", C.vir300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M322 230Q320 200 318 176", C.amb300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"');
-  s += fuego(132, 128, 78, C.rojo, C.rojoClaro, 20, "Sr", 0, 28);
-  s += fuego(318, 92, 66, C.amb400, C.amb100, 18, "Na", 1, 25);
-  s += fuego(516, 144, 80, C.vir300, C.vir100, 20, "Ba", 2, 28);
-  s += fuego(70, 296, 42, C.cob300, C.cob100, 14, "Cu", 3, 17);
-  s += fuego(584, 306, 38, C.mau300, C.mau100, 14, "K", 1, 17);
+  s += fuego(126, 122, 98, C.rojo, C.rojoClaro, 14, "Sr", 0, 27);
+  s += fuego(318, 96, 84, C.amb400, C.amb100, 13, "Na", 1, 25, 0.35);
+  s += fuego(520, 134, 100, C.vir300, C.vir100, 14, "Ba", 2, 27);
+  s += fuego(58, 288, 50, C.cob300, C.cob100, 10, "Cu", 3, 16);
+  s += fuego(590, 292, 48, C.mau300, C.mau100, 10, "K", 1, 16);
   s += puente(398, 176, 470, 1.06, C.cob300, [[70, C.cob300, 40], [140, C.rojoClaro, 74], [323, C.amb300, 60], [516, C.vir300, 78], [590, C.mau300, 38]], 21);
   s += copa(268, 424, 9, 0) + copa(378, 424, -9, 1);
   /* choque */

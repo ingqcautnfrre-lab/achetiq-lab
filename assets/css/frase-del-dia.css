@@ -1,0 +1,115 @@
+/* ============================================================
+   AChETIQ — Frase del día (frase-del-dia.css)
+   Hoja de página: sólo la enlaza Series Resueltas.
+   Retrato y frase pesan lo mismo; entre ambos, una bureta que
+   marca el avance del año. El alto se reserva antes de cargar.
+   ============================================================ */
+.frase { min-height: 27rem; margin-block-end: var(--space-10); }
+.frase__ficha {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  min-height: inherit;
+  overflow: hidden;
+  background: var(--mauveina-50);
+  border-radius: var(--radius-lg);
+}
+.frase__retrato {
+  position: relative;
+  grid-area: 1 / 1;
+  aspect-ratio: 4 / 5;
+  align-self: start;
+  overflow: hidden;
+  background: var(--mauveina-700);
+  border-end-end-radius: var(--radius-md);
+}
+.frase__retrato img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frase__iniciales {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 3rem/1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--mauveina-100);
+}
+.frase__bureta { display: none; }
+.frase__cuerpo { display: contents; }
+.frase__titulo {
+  grid-area: 1 / 2;
+  align-self: end;
+  padding: 0 var(--space-4) var(--space-1) var(--space-4);
+  font: var(--weight-semibold) var(--text-body)/var(--leading-snug) var(--font-body);
+  letter-spacing: 0;
+  color: var(--mauveina-700);
+}
+.frase__cita, .frase__acciones, .frase__credito { grid-column: 1 / -1; padding-inline: var(--space-5); }
+.frase__cita { margin: 0; padding-block: var(--space-5) var(--space-4); border: 0; background: none; font-style: normal; }
+.frase__texto {
+  max-width: 28ch;
+  font: 650 clamp(1.375rem, 0.95rem + 1.75vw, 2.5rem)/1.18 var(--font-display);
+  letter-spacing: -0.012em;
+  color: var(--mauveina-950);
+  text-wrap: balance;
+}
+.frase__texto.es-larga { max-width: 40ch; font-size: clamp(1.1875rem, 0.95rem + 1.05vw, 1.75rem); line-height: 1.32; text-wrap: pretty; }
+.frase__pie { display: grid; gap: 2px; margin-top: var(--space-4); }
+.frase__autor { font: var(--weight-semibold) var(--text-body)/var(--leading-snug) var(--font-body); color: var(--color-text); }
+.frase__rol, .frase__fuente { font-size: var(--text-small); line-height: var(--leading-normal); color: var(--color-text-soft); }
+.frase__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); align-self: end; }
+.frase__boton, .frase__volver { min-height: 44px; font: var(--weight-semibold) var(--text-small)/1 var(--font-body); color: var(--mauveina-700); background: none; cursor: pointer; }
+.frase__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1.5px solid var(--mauveina-700);
+  border-radius: var(--radius-md);
+  /* El frente de solvente de los botones del sitio, en mauveína. */
+  background: linear-gradient(var(--mauveina-700), var(--mauveina-700)) bottom / 100% 0 no-repeat;
+  transition: background-size var(--dur-normal) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.frase__boton:hover { background-size: 100% 100%; color: #FFFFFF; }
+.frase__volver { padding: 0; border: 0; text-decoration: underline; text-underline-offset: 0.2em; }
+.frase__volver[hidden] { display: none; }
+.frase__icono { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-slow) var(--ease-out); }
+.es-girado .frase__icono { transform: rotate(360deg); }
+.frase__credito { min-height: 1.5em; padding-block: var(--space-3) var(--space-4); font-size: var(--text-caption); color: var(--color-text-soft); }
+
+@media (min-width: 768px) {
+  .frase { min-height: 23rem; margin-block-end: var(--space-12); }
+  .frase__ficha { grid-template-columns: minmax(15rem, 18.4rem) 44px minmax(0, 1fr); }
+  .frase__retrato { height: 100%; aspect-ratio: auto; border-radius: 0; }
+  .frase__retrato img { position: absolute; inset: 0; }
+  .frase__iniciales { font-size: 6rem; }
+  .frase__bureta {
+    --avance: 0;
+    display: block;
+    position: relative;
+    margin-block: var(--space-6);
+    margin-inline-start: 18px;
+    width: 14px;
+    border: 1.5px solid var(--mauveina-300);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .frase__bureta::before { content: ""; position: absolute; inset: 0; background: var(--mauveina-500); transform: scaleY(var(--avance)); transform-origin: bottom; }
+  /* Doce divisiones: los meses. */
+  .frase__bureta::after { content: ""; position: absolute; inset: 0 5px 0 0; background: repeating-linear-gradient(to top, transparent 0 calc(100% / 12 - 1.5px), var(--mauveina-950) calc(100% / 12 - 1.5px) calc(100% / 12)); opacity: 0.55; }
+  .frase__cuerpo { display: flex; flex-direction: column; padding: var(--space-8) var(--space-8) var(--space-5) var(--space-6); }
+  .frase__titulo, .frase__cita, .frase__acciones, .frase__credito { padding-inline: 0; }
+  .frase__titulo { align-self: start; }
+  .frase__cita { padding-block: var(--space-4) var(--space-6); }
+  .frase__acciones { align-self: stretch; margin-top: auto; }
+  .frase__credito { padding-block: var(--space-4) 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frase.entra .frase__retrato > *, .frase.entra .frase__texto { animation: frase-sube 620ms var(--ease-out) both; }
+  .frase.entra .frase__pie, .frase.entra .frase__credito { animation: frase-aparece 420ms 220ms var(--ease-out) both; }
+}
+@keyframes frase-sube { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 -0.2em 0); } }
+@keyframes frase-aparece { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .frase__icono, .frase__boton { transition: none; } }
+@media print { .frase { display: none; } }

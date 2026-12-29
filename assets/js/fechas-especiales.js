@@ -38,7 +38,7 @@
       id: 'navidad', nombre: 'Navidad', desde: '12-08', hasta: '12-31',
       titulo: 'Felices fiestas',
       texto: 'AChETIQ te desea una feliz Navidad y un buen cierre de año.',
-      nota: 'Nuestro arbolito se arma con Erlenmeyers, y las bolitas son matraces.'
+      nota: 'Nuestro arbolito está armado con cuatro Erlenmeyers.'
     }
   ];
 
