@@ -122,10 +122,15 @@
   function entrar() {
     if (entro || !visible || (marco.isConnected && !marco.firstElementChild)) return;
     entro = true;
-    saludo.classList.add('entra');
-    saludo.classList.remove('espera');
-    setTimeout(function () { saludo.classList.remove('entra'); }, 5200);
-    pedir();
+    /* Dos cuadros: el dibujo recién insertado tiene que pintarse en su
+       posición de partida para que la transición exista. */
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      void saludo.offsetWidth;
+      saludo.classList.add('entra');
+      saludo.classList.remove('espera');
+      setTimeout(function () { saludo.classList.remove('entra'); }, 5200);
+      pedir();
+    }); });
   }
 
   new IntersectionObserver(function (es) {
