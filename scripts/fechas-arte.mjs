@@ -226,18 +226,17 @@ function navidadEscena() {
 /* ── AÑO NUEVO ──────────────────────────────────────────────── */
 /* Tres coronas de estelas que nacen en el centro; con `caida` las puntas
    se vencen hacia abajo, como en los fuegos de «sauce». */
-function fuego(x, y, R, color, claro, rayos, sim, k, letra = 26, caida = 0) {
+function fuego(x, y, R, color, claro, rayos, k, caida = 0) {
   const capas = [["", 1, color, R > 60 ? 3.4 : 2.8], ["", 0.8, claro, R > 60 ? 2 : 1.7], ["", 0.6, color, R > 60 ? 2.4 : 2]], r = azar(Math.round(x * 7 + y));
   let p = "";
   for (let i = 0; i < rayos * 3; i++) {
-    const c = i % 3, t = (i / (rayos * 3)) * 2 * Math.PI - Math.PI / 2, largo = capas[c][1] * (0.93 + r() * 0.12), r0 = R * (sim ? 0.34 + c * 0.04 : 0.14 + c * 0.05);
+    const c = i % 3, t = (i / (rayos * 3)) * 2 * Math.PI - Math.PI / 2, largo = capas[c][1] * (0.93 + r() * 0.12), r0 = R * (0.14 + c * 0.05);
     const cx = Math.cos(t), sy = Math.sin(t), fx = x + R * largo * cx, fy = y + R * largo * sy + caida * R * (0.18 + 0.3 * Math.abs(cx));
     capas[c][0] += `M${n(x + r0 * cx)} ${n(y + r0 * sy)}Q${n(x + R * largo * 0.72 * cx)} ${n(y + R * largo * 0.72 * sy)} ${n(fx)} ${n(fy)}`;
     if (c < 2) p += circ(fx, fy, (c ? 1.7 : 2.9) * (R > 60 ? 1 : 0.8), c ? C.blanco : claro);
     else if (i % 2) p += circ(x + R * 1.16 * cx, y + R * 1.16 * sy + caida * R * 0.3, 1.3, claro, ' fill-opacity="0.75"');
   }
-  return `<g class="fuego fuego--${k}">` + circ(x, y, R * 1.05, color, ' fill-opacity="0.1"') + circ(x, y, R * 0.6, claro, ' fill-opacity="0.09"') + capas.map(([d, , c, w]) => linea(d, c, w)).join("") + p +
-    (sim ? `<text x="${n(x)}" y="${n(y + letra * 0.34)}" text-anchor="middle" font-size="${letra}" fill="${C.blanco}" class="simbolo">${sim}</text>` : "") + "</g>";
+  return `<g class="fuego fuego--${k}">` + circ(x, y, R * 1.05, color, ' fill-opacity="0.1"') + circ(x, y, R * 0.6, claro, ' fill-opacity="0.09"') + capas.map(([d, , c, w]) => linea(d, c, w)).join("") + p + circ(x, y, R * 0.055, C.blanco) + "</g>";
 }
 function copa(x, y, giro, k) {
   /* Copa flauta con escala graduada, como una probeta. */
@@ -279,11 +278,11 @@ function anioNuevoEscena() {
   for (let i = 0; i < 34; i++) s += circ(10 + r() * 620, 10 + r() * 380, 0.9 + r() * 1.2, C.cob100, ` class="chispa chispa--${i % 4}" fill-opacity="0.6"`);
   /* estelas */
   s += linea("M144 356Q138 290 132 214", C.rojoClaro, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M508 356Q514 300 516 232", C.vir300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"') + linea("M322 230Q320 200 318 176", C.amb300, 2, ' stroke-opacity="0.45" stroke-dasharray="2 8"');
-  s += fuego(126, 122, 98, C.rojo, C.rojoClaro, 14, "Sr", 0, 27);
-  s += fuego(318, 96, 84, C.amb400, C.amb100, 13, "Na", 1, 25, 0.35);
-  s += fuego(520, 134, 100, C.vir300, C.vir100, 14, "Ba", 2, 27);
-  s += fuego(58, 288, 50, C.cob300, C.cob100, 10, "Cu", 3, 16);
-  s += fuego(590, 292, 48, C.mau300, C.mau100, 10, "K", 1, 16);
+  s += fuego(126, 122, 98, C.rojo, C.rojoClaro, 14, 0);
+  s += fuego(318, 96, 84, C.amb400, C.amb100, 13, 1, 0.35);
+  s += fuego(520, 134, 100, C.vir300, C.vir100, 14, 2);
+  s += fuego(58, 288, 50, C.cob300, C.cob100, 10, 3);
+  s += fuego(590, 292, 48, C.mau300, C.mau100, 10, 1);
   s += puente(398, 176, 470, 1.06, C.cob300, [[70, C.cob300, 40], [140, C.rojoClaro, 74], [323, C.amb300, 60], [516, C.vir300, 78], [590, C.mau300, 38]], 21);
   s += copa(268, 424, 9, 0) + copa(378, 424, -9, 1);
   /* choque */
@@ -316,7 +315,7 @@ function anioNuevoCenefa() {
 function anioNuevoTrazo(sufijo, col, claro) {
   let s = "";
   PICOS.forEach(([c, a, b, h], i) => { s += area(c, a * 0.3, b * 0.34, h * 0.82, col[i], 0.6); });
-  PICOS.forEach(([c, , , h], i) => { s += fuego(c, 320 - h * 0.82 - 4, [40, 56, 48, 36][i], col[i], claro[i], [14, 18, 16, 14][i], "", i).replace(/<g[^>]*>|<\/g>/g, ""); });
+  PICOS.forEach(([c, , , h], i) => { s += fuego(c, 320 - h * 0.82 - 4, [40, 56, 48, 36][i], col[i], claro[i], [14, 18, 16, 14][i], i).replace(/<g[^>]*>|<\/g>/g, ""); });
   s += linea("M0 318.5H1000", claro[0], 3, ' stroke-opacity="0.75"');
   guardar("anio-nuevo-trazo" + sufijo, svg(1000, 320, s));
 }

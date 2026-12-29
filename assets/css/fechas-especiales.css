@@ -151,7 +151,6 @@ body:has(> .hero) .fecha-cenefa {
   margin-inline: auto;
 }
 .fecha-saludo__escena svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.fecha-saludo__escena .simbolo { font-family: var(--font-display); font-weight: 700; }
 @media (min-width: 900px) {
   .fecha-saludo__caja {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
