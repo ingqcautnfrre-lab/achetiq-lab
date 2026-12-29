@@ -801,9 +801,9 @@ function julioEscena() {
   const r = azar(9), v = 372;
   let s = `<defs><radialGradient id="jl-sol"><stop offset="0" stop-color="#FFF4E4" stop-opacity=".95"/><stop offset=".4" stop-color="#F6DDEB" stop-opacity=".5"/><stop offset="1" stop-color="#B9C8F2" stop-opacity="0"/></radialGradient>
 <linearGradient id="jl-m1" x2="0" y2="1"><stop offset="0" stop-color="#4C6FB4"/><stop offset="1" stop-color="#B9B4D8"/></linearGradient><linearGradient id="jl-m2" x2="0" y2="1"><stop offset="0" stop-color="#2F5A8E"/><stop offset="1" stop-color="#6E9AA6"/></linearGradient></defs>`;
-  s += circ(-190, 300, 420, "url(#jl-sol)");
+  s += circ(-120, 300, 320, "url(#jl-sol)", ' class="aura"');
   /* cerros nevados */
-  const cres = [[-2000, 300], [-1500, 220], [-1100, 260], [-880, 190], [-719, 238], [-600, 196], [-516, 226], [-430, 168], [-352, 206], [-270, 142], [-206, 178], [-128, 104], [-60, 160], [10, 126], [80, 178], [170, 140], [260, 190], [400, 150], [540, 190], [620, 132], [720, 180], [900, 130], [1200, 210], [1600, 160], [2640, 280]];
+  const cres = [[-2000, 300], [-1500, 220], [-1100, 260], [-880, 190], [-719, 262], [-612, 226], [-530, 254], [-440, 212], [-356, 246], [-276, 198], [-212, 222], [-128, 128], [-60, 174], [10, 126], [80, 178], [170, 140], [260, 190], [400, 150], [540, 190], [620, 132], [720, 180], [900, 130], [1200, 210], [1600, 160], [2640, 280]];
   s += forma("M" + cres.map((p) => p.join(" ")).join("L") + "L2640 400H-2000Z", "url(#jl-m1)");
   let nv = "", sm = "";
   for (let i = 1; i < cres.length - 1; i++) { const [x, y] = cres[i], [xa, ya] = cres[i - 1], [xb, yb] = cres[i + 1]; if (y > ya || y > yb) continue; const t = 0.46, ax = x + (xa - x) * t, ay = y + (ya - y) * t, bx = x + (xb - x) * t, by = y + (yb - y) * t, w = bx - ax; nv += `M${x} ${y}L${n(ax)} ${n(ay)}L${n(ax + w * 0.18)} ${n(ay - 5)}L${n(ax + w * 0.32)} ${n(ay + 12)}L${n(ax + w * 0.47)} ${n((ay + by) / 2 - 6)}L${n(ax + w * 0.62)} ${n(by + 14)}L${n(ax + w * 0.8)} ${n(by - 4)}L${n(bx)} ${n(by)}Z`; sm += `M${x} ${y}L${n(bx)} ${n(by)}L${n(ax + w * 0.8)} ${n(by - 4)}L${n(ax + w * 0.62)} ${n(by + 14)}L${n(x + w * 0.06)} ${n(y + 24)}Z`; }
