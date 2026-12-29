@@ -19,7 +19,7 @@
   --f-corta: url('../img/fechas/navidad-cenefa-corta.svg');
   --f-trazo: url('../img/fechas/navidad-trazo.svg');
   --f-trazo-tinta: url('../img/fechas/navidad-trazo-tinta.svg');
-  --f-fondo: var(--viridian-900);
+  --f-fondo: linear-gradient(#03201A, #07463A 62%, #1B6B55);
   --f-titulo: #FFFFFF;
   --f-texto: var(--viridian-100);
   --f-croma: repeating-linear-gradient(115deg, #D8434E 0 14px, #FFFFFF 14px 28px);
@@ -99,6 +99,8 @@ body:has(> .hero) .fecha-cenefa {
   margin-inline: auto;
   padding: var(--space-12) var(--page-padding-x) 0;
 }
+/* La escena se extiende por detrás del texto. */
+.fecha-saludo__texto { position: relative; z-index: 1; }
 .fecha-saludo__titulo {
   font-family: var(--font-display);
   font-weight: 800;
