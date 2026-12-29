@@ -22,7 +22,6 @@
   --f-fondo: var(--viridian-900);
   --f-titulo: #FFFFFF;
   --f-texto: var(--viridian-100);
-  --f-nota: var(--ambar-300);
   --f-croma: repeating-linear-gradient(115deg, #D8434E 0 14px, #FFFFFF 14px 28px);
 }
 [data-fecha="anio-nuevo"] {
@@ -33,7 +32,6 @@
   --f-fondo: var(--cobalto-950);
   --f-titulo: #FFFFFF;
   --f-texto: var(--cobalto-100);
-  --f-nota: var(--ambar-300);
   --f-croma: linear-gradient(90deg, #D8434E 0 20%, var(--ambar-400) 20% 40%, var(--viridian-600) 40% 60%, var(--cobalto-500) 60% 80%, var(--mauveina-500) 80% 100%);
 }
 
@@ -142,14 +140,6 @@ body:has(> .hero) .fecha-cenefa {
   color: inherit;
   font-size: var(--text-lead);
   line-height: var(--leading-snug);
-  text-wrap: pretty;
-}
-.fecha-saludo__nota {
-  margin-top: var(--space-4);
-  max-width: 44ch;
-  font-size: var(--text-small);
-  line-height: var(--leading-normal);
-  color: var(--f-nota);
   text-wrap: pretty;
 }
 /* El alto se reserva antes de que llegue el dibujo. */

@@ -4,12 +4,13 @@
    Retrato y frase pesan lo mismo; entre ambos, una bureta que
    marca el avance del año. El alto se reserva antes de cargar.
    ============================================================ */
-.frase { min-height: 27rem; margin-block-end: var(--space-10); }
+.frase { min-height: 24rem; margin-block-end: var(--space-10); }
 .frase__ficha {
   position: relative;
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
   min-height: inherit;
+  align-content: start;
   overflow: hidden;
   background: var(--mauveina-50);
   border-radius: var(--radius-lg);
@@ -80,7 +81,7 @@
 
 @media (min-width: 768px) {
   .frase { min-height: 23rem; margin-block-end: var(--space-12); }
-  .frase__ficha { grid-template-columns: minmax(15rem, 18.4rem) 44px minmax(0, 1fr); }
+  .frase__ficha { grid-template-columns: minmax(15rem, 18.4rem) 44px minmax(0, 1fr); align-content: stretch; }
   .frase__retrato { height: 100%; aspect-ratio: auto; border-radius: 0; }
   .frase__retrato img { position: absolute; inset: 0; }
   .frase__iniciales { font-size: 6rem; }
