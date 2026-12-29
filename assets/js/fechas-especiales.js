@@ -34,6 +34,26 @@
       texto: 'AChETIQ te desea un año con buenos finales y mejores comienzos.'
     },
     {
+      id: 'pascuas', nombre: 'Pascuas', desde: 'pascua-7', hasta: 'pascua+1',
+      titulo: 'Felices Pascuas',
+      texto: 'AChETIQ te desea unas Pascuas en buena compañía.'
+    },
+    {
+      id: 'mayo', nombre: '25 de Mayo', desde: '05-19', hasta: '05-25',
+      titulo: '25 de Mayo',
+      texto: 'Feliz Día de la Patria.'
+    },
+    {
+      id: 'julio', nombre: '9 de Julio', desde: '07-03', hasta: '07-09',
+      titulo: '9 de Julio',
+      texto: 'Feliz Día de la Independencia.'
+    },
+    {
+      id: 'halloween', nombre: 'Halloween', desde: '10-24', hasta: '10-31',
+      titulo: 'Feliz Halloween',
+      texto: 'Que lo único que dé miedo sea la sombra.'
+    },
+    {
       id: 'navidad', nombre: 'Navidad', desde: '12-08', hasta: '12-31',
       titulo: 'Felices fiestas',
       texto: 'AChETIQ te desea una feliz Navidad y un buen cierre de año.'
@@ -205,7 +225,17 @@
     caja.appendChild(texto);
     caja.appendChild(marco);
     s.appendChild(caja);
+    /* Con movimiento permitido, la escena espera a entrar en pantalla.
+       Si algo falla, queda el dibujo completo. */
+    var anima = 'IntersectionObserver' in raiz && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (anima) s.classList.add('espera');
     ancla.insertAdjacentElement('afterend', s);
+    if (anima) {
+      var m = document.createElement('script');
+      m.src = BASE.resolve('assets/js/fechas-movimiento.js');
+      m.onerror = function () { s.classList.remove('espera'); };
+      document.head.appendChild(m);
+    }
     escena(marco);
   }
 
