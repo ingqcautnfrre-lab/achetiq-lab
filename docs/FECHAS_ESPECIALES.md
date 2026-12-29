@@ -3,6 +3,13 @@
 Todo se decide en la tabla `FECHAS`, al comienzo de `assets/js/fechas-especiales.js`.
 Fuera de esas fechas, el sitio no descarga ni muestra nada adicional.
 
+## Fechas actuales
+
+| Celebración | `id` | Días | Escena del Inicio |
+| --- | --- | --- | --- |
+| Año Nuevo | `anio-nuevo` | 1 al 10 de enero | Fuegos sobre el puente General Belgrano, bajo el cielo real de esa noche |
+| Navidad | `navidad` | 8 al 31 de diciembre | Noche de verano a la orilla del Paraná |
+
 ## Cambiar una fecha o un saludo
 
 1. Abrir `assets/js/fechas-especiales.js` y buscar `var FECHAS`.
@@ -23,15 +30,17 @@ Agregar a cualquier dirección del sitio:
 
 La vista previa se conserva al navegar, sólo en esa pestaña.
 
-En las direcciones de prueba (la lista `SITIOS_DE_PRUEBA` de `fechas-especiales.js`)
-hay un selector siempre a la vista, abajo a la derecha, con todas las fechas, «Hoy» y
-«Sin adornos». En el sitio oficial, o en cualquier dirección que no esté en esa lista,
-un visitante no lo ve.
+En el repositorio de prueba hay un selector siempre a la vista, abajo a la derecha, con
+todas las fechas, «Hoy» y «Sin adornos». Cambia el adorno en el lugar, sin recargar, y
+funciona también al abrir la página desde un archivo. Lo gobierna `SELECTOR_DE_PRUEBA`, en
+`fechas-especiales.js`: **en el repositorio oficial va en `false`**. Como segundo resguardo,
+en `achetiq.github.io`, y en toda página cuya dirección canónica sea ésa, un visitante no lo
+ve aunque quede en `true`.
 
 ## Agregar una celebración
 
 1. Una fila en `FECHAS`, con un `id` nuevo.
-2. Una entrada en `scripts/fechas-arte.mjs` y `node scripts/fechas-arte.mjs`, que genera en `assets/img/fechas/`: la guirnalda larga y la corta, la escena del Inicio y el dibujo del encabezado de las secciones.
+2. Una función en `scripts/fechas-arte.mjs` y su ejecución con `node`, que genera en `assets/img/fechas/`: la guirnalda larga y la corta, la escena del Inicio y el dibujo del encabezado de las secciones.
 3. Un bloque de colores en `assets/css/fechas-especiales.css`, sección 1.
 
 ## Criterio de diseño
@@ -41,4 +50,12 @@ un visitante no lo ve.
 - En las páginas de estudio, sólo la guirnalda corta.
 - El dibujo habla solo: sin líneas que expliquen con qué está hecho.
 - Sin personajes ni marcas conocidos. Todos los dibujos son propios.
+- El movimiento de la entrada ocurre una vez, al llegar el saludo a la pantalla, y después descansa. Está en `assets/js/fechas-movimiento.js` y en la sección 5 de `assets/css/fechas-especiales.css`.
 - Con «reducir movimiento» activado en el dispositivo, los dibujos quedan quietos.
+
+## El cielo de Año Nuevo
+
+Las estrellas son las que se ven mirando al sur desde Corrientes y Resistencia el 1 de enero a
+las 0:00: la Cruz del Sur recostada, Alfa y Beta del Centauro debajo y la Vía Láctea, en
+proyección estereográfica y con el tamaño según la magnitud. Ese cielo es el mismo todos los años.
+No hay luna porque nunca pasa por ese sector, bajo y al sur, y, en 2027, además, sale recién de madrugada.

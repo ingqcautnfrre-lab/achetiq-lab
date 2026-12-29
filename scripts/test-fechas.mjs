@@ -49,34 +49,64 @@ test("cada celebración tiene sus dibujos y estilos", () => {
 });
 
 /* Página mínima para arrancar el script como lo haría un navegador. */
-async function abrir(host, search = "") {
+const fuente = readFileSync(new URL("../assets/js/fechas-especiales.js", import.meta.url), "utf8");
+async function abrir(direccion, { canonica = null, bloqueado = false, codigo = fuente } = {}) {
   const { runInNewContext } = await import("node:vm");
-  const nodo = (tag) => ({ tag, hijos: [], attrs: {}, classList: { add() {}, remove() {} }, appendChild(h) { this.hijos.push(h); return h; }, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, addEventListener(t, f) { this[`on${t}`] = f; }, insertAdjacentElement() {}, remove() {} });
-  const body = nodo("body"), head = nodo("head"), html = nodo("html"), memoria = {};
-  const location = { hostname: host, search, href: `https://${host}/index.html${search}`, assign(u) { this.ido = u; } };
-  const ventana = { location, URL, URLSearchParams, Intl, Date, console, matchMedia: () => ({ matches: true }), fetch: () => new Promise(() => {}), sessionStorage: { getItem: (k) => memoria[k] ?? null, setItem: (k, v) => { memoria[k] = v; }, removeItem: (k) => { delete memoria[k]; } },
-    document: { documentElement: html, head, body, createElement: nodo, createTextNode: (t) => ({ t }), querySelector: () => null } };
+  const clases = (n) => String(n.className || "").split(" ");
+  const nodo = (tag) => ({ tag, hijos: [], attrs: {}, classList: { add() {}, remove() {} },
+    appendChild(h) { h.padre = this; this.hijos.push(h); return h; }, remove() { this.padre?.hijos.splice(this.padre.hijos.indexOf(this), 1); },
+    insertAdjacentElement(_, h) { this.padre.appendChild(h); }, scrollIntoView() { this.alaVista = true; },
+    setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, removeAttribute(k) { delete this.attrs[k]; }, addEventListener(t, f) { this[`on${t}`] = f; } });
+  const body = nodo("body"), head = nodo("head"), html = nodo("html"), ancla = body.appendChild(nodo("section")), memoria = {}, u = new URL(direccion);
+  const con = (c) => body.hijos.filter((h) => clases(h).includes(c));
+  const corta = () => { throw new Error("bloqueado"); };
+  const location = { hostname: u.hostname, search: u.search, href: u.href, assign: corta, reload: corta };
+  const history = { state: null, replaceState(a, b, d) { if (bloqueado) corta(); location.href = d; } };
+  const ventana = { location, history, URL, URLSearchParams, Intl, Date, Promise, console: { warn() {} }, matchMedia: () => ({ matches: true }), fetch: bloqueado ? corta : () => new Promise(() => {}),
+    document: { documentElement: html, head, body, createElement: nodo, createTextNode: (t) => ({ t }), querySelectorAll: () => [...con("fecha-cenefa"), ...con("fecha-saludo")],
+      querySelector: (q) => q === ".croma--apertura" ? ancla : q.startsWith("link") ? (canonica && { getAttribute: () => canonica }) : con(q.slice(1))[0] ?? null } };
+  Object.defineProperty(ventana, "sessionStorage", { get: () => bloqueado ? corta() : { getItem: (k) => memoria[k] ?? null, setItem: (k, v) => { memoria[k] = v; }, removeItem: (k) => { delete memoria[k]; } } });
   ventana.window = ventana;
-  runInNewContext(readFileSync(new URL("../assets/js/fechas-especiales.js", import.meta.url), "utf8"), ventana);
+  runInNewContext(codigo, ventana);
   head.hijos.forEach((h) => h.onload?.());
-  const caja = body.hijos.find((h) => h.className === "fecha-vista");
-  return { selector: caja?.hijos.find((h) => h.tag === "select"), fecha: html.attrs["data-fecha"], location };
+  return { selector: con("fecha-vista")[0]?.hijos.find((h) => h.tag === "select"), panel: con("fecha-vista")[0], con, html, location, elegir(v) { this.selector.value = v; this.selector.onchange(); } };
 }
-test("en los sitios de prueba el selector está siempre, con todas las fechas", async () => {
-  for (const host of ["ingqcautnfrre-lab.github.io", "rawcdn.githack.com", "raw.githack.com", "localhost"])
-    for (const s of ["", "?fecha=hoy", "?fecha=ninguna", "?fecha=2027-08-15", ...F.FECHAS.map((c) => `?fecha=${c.id}`)]) {
-      const { selector, fecha, location } = await abrir(host, s);
-      assert.ok(selector, `${host}${s}`);
-      assert.deepEqual(selector.hijos.map((o) => o.value), ["hoy", ...F.FECHAS.map((c) => c.id), "ninguna"]);
+const TODAS = ["hoy", ...F.FECHAS.map((c) => c.id), "ninguna"];
+const PRUEBA = "https://ingqcautnfrre-lab.github.io/achetiq-lab/";
+
+test("en el repositorio de prueba el selector se ve en cualquier dirección", async () => {
+  for (const d of [PRUEBA, "https://rawcdn.githack.com/x/index.html", "https://htmlpreview.github.io/", "https://visor.desconocido.app/a", "http://localhost:8000/", "file:///C:/sitio/index.html"])
+    for (const s of ["", "?fecha=2027-08-15", ...TODAS.map((v) => `?fecha=${v}`)]) {
+      const p = await abrir(d + s, { canonica: PRUEBA });
+      assert.ok(p.selector, d + s);
+      assert.deepEqual(p.selector.hijos.map((o) => o.value), TODAS);
       const id = s.replace("?fecha=", "") || "hoy";
-      assert.equal(selector.value, id.startsWith("20") ? "ninguna" : id);
-      if (F.FECHAS.some((c) => c.id === id)) assert.equal(fecha, id);
-      if (id === "ninguna") assert.equal(fecha, undefined);
-      selector.value = "ninguna"; selector.onchange();
-      assert.match(location.ido, /[?]fecha=ninguna$/);
+      assert.equal(p.selector.value, id.startsWith("20") ? "ninguna" : id);
     }
 });
-test("en el sitio oficial, o en uno desconocido, el selector no aparece solo", async () => {
-  for (const host of ["achetiq.github.io", "achetiq.org", "ingqcautnfrre-lab.github.io.otro.com", "githack.com", ""])
-    for (const s of ["", "?fecha=hoy"]) assert.equal((await abrir(host, s)).selector, undefined, `${host}${s}`);
+test("cambia en el lugar, aun con la dirección, el almacenamiento y la lectura bloqueados", async () => {
+  for (const bloqueado of [false, true]) {
+    const p = await abrir("file:///sitio/index.html", { canonica: PRUEBA, bloqueado });
+    for (const { id, titulo } of F.FECHAS) {
+      p.elegir(id);
+      assert.equal(p.html.attrs["data-fecha"], id);
+      assert.equal(p.con("fecha-saludo").length, 1, titulo);
+      assert.equal(p.con("fecha-cenefa").length, 1);
+      assert.ok(p.con("fecha-saludo")[0].alaVista);
+    }
+    p.elegir("ninguna");
+    assert.equal(p.html.attrs["data-fecha"], undefined);
+    assert.equal(p.con("fecha-saludo").length + p.con("fecha-cenefa").length, 0);
+    assert.equal(p.con("fecha-vista").length, 1, "el selector sigue a la vista");
+  }
+});
+test("en el sitio oficial el selector no aparece solo", async () => {
+  const apagado = fuente.replace("var SELECTOR_DE_PRUEBA = true;", "var SELECTOR_DE_PRUEBA = false;");
+  for (const s of ["", "?fecha=hoy"]) {
+    for (const d of ["https://achetiq.github.io/", "https://www.achetiq.github.io/", "https://ACHETIQ.github.io./"])
+      assert.equal((await abrir(d + s)).selector, undefined, d + s);
+    /* página oficial abierta en otro lado, y el interruptor apagado */
+    assert.equal((await abrir("https://otro.sitio/" + s, { canonica: "https://achetiq.github.io/pages/a" })).selector, undefined);
+    assert.equal((await abrir("https://otro.sitio/" + s, { codigo: apagado })).selector, undefined);
+  }
 });
