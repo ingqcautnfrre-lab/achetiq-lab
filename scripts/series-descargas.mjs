@@ -14,13 +14,14 @@
  *   · Sxx-Eyy.md  — «Óptimo para IA»: Markdown con todo el ejercicio, las ecuaciones
  *     en LaTeX y los valores de cada figura (window.guiaMarkdownEjercicio de la guía).
  * Los nombres usan el id corto (S06-E01-2024 → S06-E01). Imprime un JSON con el
- * tamaño de cada archivo, para los rótulos de la página de la materia.
+ * tamaño de cada archivo. Después, `node scripts/series-publicar.mjs <materia>` actualiza los
+ * rótulos de la página de la materia.
  *
  * Requiere Playwright (como scripts/shoot.mjs):
  *   npx playwright install chromium      (o un Chromium global)
  */
 import { chromium } from "playwright";
-import { mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -52,6 +53,8 @@ const informe = [];
 
 for (const id of ids) {
   const corto = id.replace(/-\d{4}$/, "");
+  // El contenido del ejercicio viaja comprimido en la guía: se despliega antes de exportarlo.
+  await page.evaluate((x) => window.guiaCargar && window.guiaCargar(x), id);
   const md = await page.evaluate((x) => window.guiaMarkdownEjercicio(x), id);
   writeFileSync(join(salida, `${corto}.md`), md);
 
@@ -97,6 +100,13 @@ for (const id of ids) {
 }
 
 await browser.close();
+// Contenido con el que se hizo cada descarga: series-publicar.mjs avisa cuáles rehacer cuando la guía cambia.
+const ruta = join(raiz, "data/series-guias", `${materia}.json`);
+if (existsSync(ruta) && !errores.length) {
+  const ficha = JSON.parse(readFileSync(ruta, "utf8"));
+  const huellas = Object.fromEntries(ficha.series.flatMap((s) => s.ejercicios).map((e) => [e.archivo, e.huella]));
+  writeFileSync(join(salida, "huellas.json"), JSON.stringify(huellas, null, 1) + "\n");
+}
 if (errores.length) {
   console.error("Errores de la guía:", errores);
   process.exit(1);

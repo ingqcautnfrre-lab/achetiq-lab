@@ -3,12 +3,34 @@
     "id": "ingenieria-de-las-reacciones-quimicas",
     "nombre": "Ingeniería de las Reacciones Químicas",
     "anio": 4,
+    "sigla": "IRQ",
     "imagen": "assets/img/materias/ingenieria-de-las-reacciones-quimicas.webp",
     "href": "pages/recursos/series-resueltas/ingenieria-de-las-reacciones-quimicas",
     "series": [
-      { "numero": 4, "titulo": "Reactores no isotérmicos", "ejercicios": 10 },
-      { "numero": 5, "titulo": "Reactores reales", "ejercicios": 3 },
-      { "numero": 6, "titulo": "Cinética de las reacciones catalíticas heterogéneas. Reactores catalíticos", "ejercicios": 14 }
-    ]
+      {
+        "numero": 4,
+        "titulo": "Reactores no isotérmicos",
+        "ejercicios": 10,
+        "resumen": "reactores no isotérmicos",
+        "intro": "Equilibrio químico y su dependencia con la temperatura, diagrama conversión–temperatura con curvas isocinéticas, balance de energía en operación adiabática, progresión óptima de temperatura, estados estacionarios del tanque agitado continuo no isotérmico, reactores adiabáticos en serie con enfriamiento intermedio y reactor discontinuo no isotérmico."
+      },
+      {
+        "numero": 5,
+        "titulo": "Reactores reales",
+        "ejercicios": 3,
+        "resumen": "reactores reales",
+        "intro": "Distribución de tiempos de residencia a partir de la respuesta a un pulso de trazador: función E(t), momentos y fracciones de edades; conversión en reactores reales con fluido totalmente segregado y con mezclado máximo, y comparación con los reactores ideales de flujo pistón y de mezcla completa."
+      },
+      {
+        "numero": 6,
+        "titulo": "Cinética de las reacciones catalíticas heterogéneas. Reactores catalíticos",
+        "ejercicios": 14,
+        "resumen": "catálisis heterogénea y reactores catalíticos",
+        "intro": "Síntesis de leyes de velocidad catalíticas a partir del mecanismo (Langmuir–Hinshelwood y Eley–Rideal) y del paso limitante, con velocidades iniciales y datos de reactor diferencial; adsorción y área superficial por el método BET; diseño de reactores de lecho fijo y de lecho fluidizado, caída de presión con la ecuación de Ergun, y efectos de la transferencia de masa externa y de la difusión interna (módulo de Thiele y factor de efectividad)."
+      }
+    ],
+    "numero": 30,
+    "simbolo": "IRQ",
+    "pigmento": "mauveina"
   }
 ]
