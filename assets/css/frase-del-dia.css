@@ -115,6 +115,8 @@
   .frase__credito, .frase__credito:empty { grid-area: 3 / 1; padding: 0; }
   .frase__acciones { grid-area: 1 / 2 / 4 / 3; align-self: center; justify-items: center; padding: 0; }
   .frase__boton { padding: 0 var(--space-4) 0 var(--space-3); }
+  /* Reserva el lugar de «Volver» para que el botón no se mueva. */
+  .frase__volver[hidden] { display: block; visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
