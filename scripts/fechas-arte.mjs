@@ -167,60 +167,112 @@ function navidadTrazo(sufijo, tonos, luz, linea0, astro = C.amb300) {
   });
   guardar("navidad-trazo" + sufijo, svg(1000, 320, s));
 }
-/* Erlenmeyer como piso del árbol. */
-function erlen(x, yb, w, h, liquido, nivel) {
-  const cu = 13, yt = yb - h, cuello = h * 0.2, yn = yt + cuello, r = 12;
-  const lado = (y) => cu + ((w / 2 - cu) * (y - yn)) / (yb - yn);
-  const yl = yb - (yb - yn) * nivel, al = lado(yl) - 5;
-  return (
-    forma(`M${n(x - lado(yn))} ${n(yn)}L${n(x - w / 2 + 3)} ${n(yb - r)}Q${n(x - w / 2 - 3)} ${n(yb)} ${n(x - w / 2 + r)} ${n(yb)}H${n(x + w / 2 - r)}Q${n(x + w / 2 + 3)} ${n(yb)} ${n(x + w / 2 - 3)} ${n(yb - r)}L${n(x + lado(yn))} ${n(yn)}Z`, C.blanco, ' fill-opacity="0.1"') +
-    forma(`M${n(x - al)} ${n(yl)}q${n(al / 2)} -7 ${n(al)} 0t${n(al)} 0L${n(x + w / 2 - 8)} ${n(yb - r)}Q${n(x + w / 2 - 6)} ${n(yb - 5)} ${n(x + w / 2 - r - 3)} ${n(yb - 5)}H${n(x - w / 2 + r + 3)}Q${n(x - w / 2 + 6)} ${n(yb - 5)} ${n(x - w / 2 + 8)} ${n(yb - r)}Z`, liquido) +
-    linea(`M${n(x - cu)} ${n(yt)}V${n(yn)}L${n(x - w / 2 + 3)} ${n(yb - r)}Q${n(x - w / 2 - 3)} ${n(yb)} ${n(x - w / 2 + r)} ${n(yb)}H${n(x + w / 2 - r)}Q${n(x + w / 2 + 3)} ${n(yb)} ${n(x + w / 2 - 3)} ${n(yb - r)}L${n(x + cu)} ${n(yn)}V${n(yt)}`, C.vir100, 3, ' stroke-opacity="0.9"') +
-    linea(`M${n(x - cu - 4)} ${n(yt)}H${n(x + cu + 4)}`, C.vir100, 5)
-  );
-}
-function mechero(x, y, esc = 1) {
-  const g = (d) => n(d * esc);
-  return (
-    `<g class="llama"><path d="M${n(x)} ${n(y - 104 * esc)}c${g(15)} ${g(20)} ${g(12)} ${g(38)} 0 ${g(40)}c${g(-12)} ${g(-2)} ${g(-15)} ${g(-20)} 0 ${g(-40)}z" fill="${C.amb300}"/><path d="M${n(x)} ${n(y - 86 * esc)}c${g(7)} ${g(10)} ${g(6)} ${g(20)} 0 ${g(21)}c${g(-6)} ${g(-1)} ${g(-7)} ${g(-11)} 0 ${g(-21)}z" fill="${C.amb50}"/></g>` +
-    forma(`M${n(x - 7 * esc)} ${n(y - 62 * esc)}h${g(14)}v${g(50)}h${g(-14)}z`, C.vir300) + forma(`M${n(x - 11 * esc)} ${n(y - 26 * esc)}h${g(22)}v${g(9)}h${g(-22)}z`, C.amb400) +
-    forma(`M${n(x - 25 * esc)} ${n(y)}q${g(3)} ${g(-13)} ${g(18)} ${g(-13)}h${g(14)}q${g(15)} 0 ${g(18)} ${g(13)}z`, C.vir300)
-  );
-}
 function regalo(x, y, w, h, caja, cinta) {
   return forma(`M${x} ${y - h}h${w}v${h}h-${w}z`, caja) + forma(`M${x - 4} ${y - h}h${w + 8}v11h-${w + 8}z`, caja) + forma(`M${x - 4} ${y - h + 11}h${w + 8}v4h-${w + 8}z`, C.tinta, ' fill-opacity="0.16"') + forma(`M${n(x + w / 2 - 6)} ${y - h}h12v${h}h-12z`, cinta) +
     linea(`M${n(x + w / 2)} ${y - h}c-26 -4 -24 -24 -10 -20c8 2 10 14 10 20c0 -6 2 -18 10 -20c14 -4 16 16 -10 20`, cinta, 5);
 }
-function navidadEscena() {
-  const x = 330;
-  let s = "";
-  const r = azar(21);
-  for (let i = 0; i < 26; i++) s += circ(20 + r() * 600, 20 + r() * 330, 1.3 + r() * 1.8, C.amb300, ` class="chispa chispa--${i % 4}" fill-opacity="0.7"`);
-  s += circ(x, 74, 62, C.amb300, ' fill-opacity="0.1" class="halo"') + circ(x, 74, 34, C.amb300, ' fill-opacity="0.16" class="halo"');
-  s += forma("M-2000 424h4640v40H-2000z", C.vir950, ' fill-opacity="0.55"');
-  s += forma(`M${x - 4} 96h8v322h-8z`, C.vir300) + forma(`M${x - 92} 412h184a6 6 0 0 1 6 6v6h-196v-6a6 6 0 0 1 6 -6z`, C.vir300);
-  s += erlen(x, 396, 290, 146, C.vir600, 0.8) + erlen(x, 302, 226, 124, "#11916A", 0.76) + erlen(x, 220, 164, 104, "#2BAA82", 0.72) + erlen(x, 150, 104, 74, C.vir300, 0.66);
-  /* guirnalda de luces, piso por piso */
-  const col = [C.amb300, C.rojo, C.mau300, C.blanco];
-  [[386, 124, 352, 24], [292, 94, 266, 20], [210, 66, 190, 16], [143, 38, 130, 10]].forEach(([, m, y, f], k) => {
-    for (let g = 1; g <= 3; g++) s += linea(`M${n(x - m * (0.62 - g * 0.11) - 4)} ${n(y + 14 - g * f * 1.15 + f)}h${g === 2 ? 13 : 8}`, C.vir50, 2, ' stroke-opacity="0.7"');
-    s += linea(`M${x - m} ${y - 8}Q${x} ${y + f * 1.7} ${x + m - 6} ${y - 14}`, C.vir950, 2, ' stroke-opacity="0.75"');
-    const q = Math.round(m / 15);
-    for (let j = 0; j <= q; j++) {
-      const t = j / q, px = (1 - t) ** 2 * (x - m) + 2 * t * (1 - t) * x + t * t * (x + m - 6), py = (1 - t) ** 2 * (y - 8) + 2 * t * (1 - t) * (y + f * 1.7) + t * t * (y - 14);
-      s += `<g class="luz luz--${(j + k) % 4}">` + circ(px, py + 3, 8.5, col[(j + k) % 4], ' fill-opacity="0.3"') + circ(px, py + 3, 4.3, col[(j + k) % 4]) + "</g>";
-    }
+/* ── Navidad en el litoral ──────────────────────────────────
+   Nochebuena de verano a la orilla del Paraná: el arbolito de
+   Erlenmeyers ilumina la costa, con pindós, un chivato en flor,
+   matraces como faroles y luciérnagas. Dibujo propio. */
+const LUZ = `<defs>
+<radialGradient id="nv-luz"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".85"/><stop offset=".28" stop-color="#F6C25B" stop-opacity=".42"/><stop offset=".62" stop-color="#F2AC2E" stop-opacity=".13"/><stop offset="1" stop-color="#F2AC2E" stop-opacity="0"/></radialGradient>
+<radialGradient id="nv-foco"><stop offset="0" stop-color="#FFF6DE"/><stop offset=".22" stop-color="#FFE3A3" stop-opacity=".75"/><stop offset="1" stop-color="#F6C25B" stop-opacity="0"/></radialGradient>
+<linearGradient id="nv-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03201A"/><stop offset=".62" stop-color="#07463A"/><stop offset="1" stop-color="#1B6B55"/></linearGradient>
+<linearGradient id="nv-v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A6B4E"/><stop offset=".45" stop-color="#2FB88C"/><stop offset="1" stop-color="#0B6E50"/></linearGradient>
+</defs>`;
+const glow = (x, y, r, id = "nv-luz", o = "") => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="url(#${id})"${o}/>`;
+const bez = (t, a, b, c) => (1 - t) ** 2 * a + 2 * t * (1 - t) * b + t * t * c;
+/* Guirnalda de focos entre dos puntos. */
+function luces(x0, y0, x1, y1, caida, paso, r, col, k0 = 0, cable = "#02150F") {
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + caida * 2, q = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / paso));
+  let s = linea(`M${n(x0)} ${n(y0)}Q${n(mx)} ${n(my)} ${n(x1)} ${n(y1)}`, cable, n(Math.max(1.2, r * 0.42)));
+  for (let j = 0; j <= q; j++) { const t = j / q, c = col[(j + k0) % col.length], px = bez(t, x0, mx, x1), py = bez(t, y0, my, y1) + r; s += `<g class="luz luz--${(j + k0) % 4}">` + circ(px, py, r * 2.5, c, ' fill-opacity=".22"') + circ(px, py, r, c) + "</g>"; }
+  return s;
+}
+function fronda(x, y, a, L, r) {
+  /* Hoja plumosa del chivato: raquis con folíolos. */
+  let d = `M${n(x)} ${n(y)}`, px = x, py = y, ang = a; const N = 7, paso = L / N, pts = [];
+  for (let i = 0; i < N; i++) { ang += .07; px += paso * Math.cos(ang); py += paso * Math.sin(ang); d += `L${n(px)} ${n(py)}`; pts.push([px, py, ang]); }
+  pts.forEach(([u, v, b], i) => { const l = L * .27 * Math.sin(Math.PI * (i + 1.4) / (N + 1)); [1, -1].forEach((q) => { d += `M${n(u)} ${n(v)}l${n(l * Math.cos(b + q * 1.05))} ${n(l * Math.sin(b + q * 1.05))}`; }); });
+  return d;
+}
+const punto = (x, y) => `M${n(x)} ${n(y)}h.1`;
+function chivato() {
+  /* Copa de chivato en flor: en diciembre tiñe de rojo las veredas del litoral. */
+  const r = azar(47), borde = (x) => 62 + 12 * Math.sin(x / 34) + 9 * Math.sin(x / 13), alto = (x) => Math.max(-200, 34 - (x - 500) * .72);
+  let s = linea("M1500 -120Q1100 -40 900 -10T640 22Q570 30 524 46M860 -6Q790 30 740 62M700 12Q660 40 640 64M1060 -40Q1000 10 960 50", "#02150F", 9);
+  let h1 = "", h2 = "";
+  for (let x = 512; x < 1290; x += x < 730 ? 27 : 40) { const y = borde(x) - 20; h1 += fronda(x, y, 2.5 - r() * .5, 50 + r() * 14); h2 += fronda(x + 10, y - 8, 1.15 + r() * .5, 46 + r() * 16); }
+  s += linea(h1, "#0A5A42", 4.6) + linea(h2, "#13835F", 3.6);
+  const tonos = ["#7E1826", "#B92835", "#E2413F", "#FF7D55"], g = tonos.map(() => ["", ""]);
+  for (let x = 500; x < 1300; x += x < 730 ? 6.4 : 8.6) {
+    const a = alto(x), b = borde(x) - 10, m = Math.min(7, Math.ceil((b - a) / 17) + 1);
+    for (let i = 0; i < m; i++) { const t = (i + r() * .9) / m, y = a + (b - a) * t, k = Math.max(0, Math.min(3, Math.floor(.7 + t * 1.9 + (x < 760 ? .55 : 0) + (r() - .5) * 1.7))); g[k][r() > .5 ? 1 : 0] += punto(x + (r() - .5) * 12, y + (r() - .5) * 9); }
+  }
+  g.forEach(([a, b], k) => { s += linea(a, tonos[k], 12) + linea(b, tonos[k], 16); });
+  /* flores enteras en el borde, las que toca la luz del árbol */
+  let pet = "", cen = "";
+  [[522, 44], [548, 60], [574, 36], [602, 62], [630, 40], [660, 58], [690, 34], [716, 62], [756, 52], [790, 30], [650, 14], [606, 14], [830, 58], [880, 40]].forEach(([x, y], i) => { for (let q = 0; q < 5; q++) { const a = q * 1.2566 + i; pet += punto(x + 6.4 * Math.cos(a), y + 6 * Math.sin(a)); } cen += punto(x, y); });
+  return s + linea(pet, "#C62F3A", 10.6) + linea(pet, "#FF8A5E", 8.4) + linea(cen, "#FFE3A3", 5);
+}
+function palmera(x, y, h, sem, esc, incl) {
+  /* Pindó, la palmera del litoral: hojas en arco con folíolos colgantes. */
+  const r = azar(sem), cx = x + incl, cy = y - h, f = "#02150F"; let ab = "", luz = "";
+  let s = forma(`M${n(x - 6 * esc)} ${y}Q${n(x + incl * .1 - 4 * esc)} ${n(y - h * .6)} ${n(cx - 3.6 * esc)} ${n(cy)}h${n(7.2 * esc)}Q${n(x + incl * .1 + 4 * esc)} ${n(y - h * .6)} ${n(x + 7 * esc)} ${y}z`, f);
+  [[-1.0, 74, 50], [-.98, 92, 16], [-.8, 88, -14], [-.5, 70, -40], [-.12, 52, -58], [.3, 60, -50], [.68, 82, -28], [.95, 94, 6], [1.0, 78, 44], [-.6, 46, 58], [.62, 48, 60]].forEach(([lado, lx, fy], i) => {
+    const X = cx + lado * lx * esc * (.94 + r() * .12), Y = cy + fy * esc, mx = cx + (X - cx) * .5, my = Math.min(cy, Y) - (34 - i % 3 * 5) * esc, N = 11; let arriba = "", dientes = "";
+    for (let q = 0; q <= N; q++) { const t = q / N; arriba += (q ? "L" : "M") + n(bez(t, cx, mx, X)) + " " + n(bez(t, cy, my, Y)); }
+    for (let q = N; q > 0; q--) { const t = q / N, px = bez(t, cx, mx, X), py = bez(t, cy, my, Y), l = 27 * esc * Math.sin(Math.PI * Math.min(1, .16 + t * .8)); dientes += `L${n(px + (X - cx) * .07)} ${n(py + l)}L${n(bez(t - .5 / N, cx, mx, X))} ${n(bez(t - .5 / N, cy, my, Y) + l * .22)}`; }
+    ab += arriba + dientes + "Z"; if (lado > 0) luz += arriba.replace(/^M[^L]*L[^L]*L/, "M");
   });
-  /* burbujas */
-  [[292, 384], [352, 380], [386, 386], [312, 290], [364, 288], [338, 208]].forEach(([bx, by], i) => { s += circ(bx, by, 2.6 + (i % 3), C.vir50, ` class="burbuja burbuja--${i % 3}" fill-opacity="0.6"`); });
-  s += estrella(x, 58, 27, 11, 5, C.amb300) + estrella(x, 58, 13, 5.5, 5, C.amb50);
-  /* bolitas colgadas del borde superior */
-  [["esfera", 66, 104, 34, C.rojo, C.amb100, C.vir700], ["cristal", 128, 26, 24, C.amb400, C.amb100, C.rojo], ["gota", 178, 128, 22, C.mau300, C.mau50, C.mau700],
-    ["gota", 486, 58, 30, C.vir300, C.amb50, C.rojo], ["esfera", 556, 128, 27, C.mau500, C.mau100, C.mau900], ["cristal", 608, 34, 22, C.rojoClaro, C.blanco, C.rojo],
-  ].forEach(([t, bx, l, br, a, b, d], i) => { s += `<g class="pendulo pendulo--${i % 3}">` + linea(`M${bx} 0V${l}`, C.amb300, 1.6, ' stroke-dasharray="1 5"') + adorno(t, bx, l, br, a, b, d) + "</g>"; });
-  s += regalo(72, 424, 74, 58, C.mau700, C.amb300) + regalo(128, 424, 52, 36, C.amb400, C.rojo);
-  s += mechero(536, 424, 1.02) + mechero(588, 424, 0.78);
-  guardar("navidad-escena", svg(640, 440, s, ' class="escena"'));
+  return s + forma(ab, f, ` stroke="${f}" stroke-width="${n(1.8 * esc)}" stroke-linejoin="round"`) + linea(luz, "#E0A544", n(1.5 * esc), ' stroke-opacity=".6"') + linea(`M${n(x + 5.4 * esc)} ${y - 6}Q${n(x + incl * .1 + 3 * esc)} ${n(y - h * .6)} ${n(cx + 2.6 * esc)} ${n(cy + 24 * esc)}`, "#E0A544", n(1.6 * esc), ' stroke-opacity=".5"');
+}
+function arbol(x, yb, e) {
+  let s = "";
+  const pisos = [[0, 150, 128], [82, 120, 110], [153, 89, 94], [214, 58, 78]];
+  const col = ["#FFD777", "#F0616B", "#FFF4D6", "#E3A5EE"];
+  pisos.forEach(([up, m, h], k) => {
+    const b = yb - up * e, w = m * e, H = h * e, c = w * .2;
+    const d = `M${n(x - c)} ${n(b - H)}H${n(x + c)}V${n(b - H * .8)}L${n(x + w - 4 * e)} ${n(b - 13 * e)}Q${n(x + w + 3 * e)} ${n(b)} ${n(x + w - 12 * e)} ${n(b)}H${n(x - w + 12 * e)}Q${n(x - w - 3 * e)} ${n(b)} ${n(x - w + 4 * e)} ${n(b - 13 * e)}L${n(x - c)} ${n(b - H * .8)}Z`;
+    s += forma(d, "url(#nv-v)") + forma(`M${n(x - w * .92)} ${n(b)}Q${n(x)} ${n(b - H * .3)} ${n(x + w * .92)} ${n(b)}Z`, "#04382B", ' fill-opacity=".5"');
+    s += forma(`M${n(x + c)} ${n(b - H * .8)}L${n(x + w - 4 * e)} ${n(b - 13 * e)}Q${n(x + w + 3 * e)} ${n(b)} ${n(x + w - 12 * e)} ${n(b)}H${n(x + w * .42)}Z`, "#04382B", ' fill-opacity=".32"');
+    s += linea(d, "#CFF5E4", n(2.6 * e), ' stroke-opacity=".85"') + linea(`M${n(x - c - 5 * e)} ${n(b - H)}H${n(x + c + 5 * e)}`, "#CFF5E4", n(4.4 * e));
+    for (let g = 1; g < 4; g++) { const yy = b - 13 * e - g * H * .15, bx = x - c - (w - c) * (1 - (g * H * .15) / (H * .72)); s += linea(`M${n(bx + 9 * e)} ${n(yy)}h${n((g === 2 ? 15 : 9) * e)}`, "#E9FFF6", n(2 * e), ' stroke-opacity=".75"'); }
+  });
+  pisos.forEach(([up, m, h], k) => { const b = yb - up * e, w = m * e, H = h * e; s += luces(x - w * .8, b - H * .28, x + w * .62, b - H * .52, 15 * e, 17 * e, 3.7 * e, col, k); });
+  return s;
+}
+const estrellaLuz = (x, y, R) => glow(x, y, R * 5.2, "nv-luz", ' class="halo"') + glow(x, y, R * 2.4, "nv-foco") + linea(`M${x} ${n(y - R * 2.3)}V${n(y + R * 2)}M${n(x - R * 2.1)} ${y}H${n(x + R * 2.1)}`, "#FFF3D6", 1.6, ' stroke-opacity=".65"') + estrella(x, y, R, R * .43, 5, "#FFD777") + estrella(x, y, R * .52, R * .22, 5, "#FFFDF5");
+function luciernagas(pts) { return pts.map(([x, y, q], i) => `<g class="chispa chispa--${i % 4}">` + glow(x, y, 13 * (q || 1), "nv-foco", ' opacity=".8"') + circ(x, y, 2.1 * (q || 1), "#F4FFB8") + "</g>").join(""); }
+/* Matraz encendido, colgado de la rama. */
+function farol(x, y0, l, r, c, k) { const cy = y0 + l + r * 1.64; return `<g class="pendulo pendulo--${k % 3}">` + linea(`M${x} ${y0}V${n(y0 + l)}`, "#CFF5E4", 1.3, ' stroke-opacity=".6"') + glow(x, cy, r * 3.6) + matraz(x, y0 + l, r, c, .66) + glow(x, cy + r * .2, r * 1.1, "nv-foco", ' opacity=".7"') + "</g>"; }
+function navidadEscena() {
+  const x = 330; let s = ""; const r = azar(12);
+  for (let i = 0; i < 46; i++) s += circ(-190 + r() * 1300, -90 + r() * 350, .7 + r() * 1.2, "#DDF5EA", ` fill-opacity="${n(.25 + r() * .45)}"`);
+  /* horizonte: la otra orilla, con sus luces, y el Paraná */
+  s += glow(x, 330, 620, "nv-luz", ' opacity=".35"');
+  s += forma("M-2000 322Q-700 306 -500 318T-60 314T330 318T760 308T1300 318H2640V350H-2000Z", "#03291F");
+  s += `<path d="M-2000 340H2640V420H-2000Z" fill="#0A4538"/>`;
+  let ciu = "", ref = ""; for (let i = 0; i < 74; i++) { const px = -1250 + i * 38 + r() * 26, py = 327 + r() * 7; ciu += `M${n(px)} ${n(py)}h.1`; ref += `M${n(px)} ${n(346 + r() * 3)}v${n(4 + r() * 9)}`; }
+  s += linea(ref, "#F6C25B", 1.8, ' stroke-opacity=".3"') + linea(ciu, "#FFE3A3", 3.4, ' stroke-opacity=".9"');
+  let ag = "", ag2 = ""; for (let i = 0; i < 18; i++) { const py = 346 + i * 3.1, w = 150 + i * 5 + r() * 90, c = x + (r() - .5) * 90; (i % 2 ? ag += `M${n(c - w)} ${n(py)}H${n(c + w)}` : ag2 += `M${n(c - w * .6)} ${n(py)}H${n(c + w * .6)}`); }
+  s += linea(ag, "#F2AC2E", 1.8, ' stroke-opacity=".38"') + linea(ag2, "#FFE3A3", 1.8, ' stroke-opacity=".55"');
+  s += glow(x, 208, 300) + glow(x, 230, 190, "nv-luz", ' class="halo"');
+  /* guirnalda de focos entre la palmera y el chivato, detrás del árbol */
+  s += palmera(92, 412, 158, 4, .92, 10) + palmera(8, 412, 262, 3, 1.18, -10);
+  s += luces(6, 176, 330, 158, 26, 27, 4.4, ["#FFD777"], 0) + luces(330, 158, 640, 74, 34, 27, 4.4, ["#FFD777"], 1);
+  /* la barranca: primer plano, iluminado al pie del árbol */
+  s += forma("M-2000 412C-900 404 -300 410 -60 403S180 396 330 396S640 398 900 404S2000 412 2640 410V460H-2000Z", "#02150F");
+  s += `<ellipse cx="${x}" cy="406" rx="270" ry="17" fill="url(#nv-luz)"/><ellipse cx="${x}" cy="404" rx="190" ry="9" fill="#F6C25B" fill-opacity=".28"/>`;
+  s += arbol(x, 402, 1.1);
+  [[232, 368, 10, "#F0616B"], [292, 385, 9, "#FFC74F"], [366, 378, 11, "#E3A5EE"], [424, 352, 9, "#F0616B"], [258, 284, 9, "#FFC74F"], [330, 298, 10, "#F0616B"], [396, 268, 9, "#FFC74F"], [282, 214, 8, "#E3A5EE"], [350, 216, 9, "#FFC74F"], [318, 148, 7, "#F0616B"]].forEach(([bx, by, br, c]) => { s += glow(bx, by, br * 2.6, "nv-foco", ' opacity=".55"') + matraz(bx, by - br * 1.64, br, c, .7); });
+  s += estrellaLuz(x, 68, 27);
+  s += regalo(148, 412, 74, 56, C.rojo, C.amb300) + regalo(112, 416, 46, 34, C.mau500, C.amb100) + regalo(470, 413, 58, 44, C.amb400, C.rojo) + regalo(520, 417, 38, 27, "#2BAA82", C.amb50);
+  s += farol(556, 58, 70, 26, "#FFC74F", 0) + farol(622, 60, 30, 20, "#F0616B", 1) + farol(686, 56, 120, 27, "#E3A5EE", 2);
+  s += chivato();
+  s += luciernagas([[-150, 330, .9], [-40, 372, 1.2], [70, 330], [566, 330, 1.1], [620, 372], [-300, 366], [-430, 322, .8], [214, 372, .8], [448, 214, .8]]);
+  guardar("navidad-escena", svg(640, 440, LUZ + s, ' class="escena"'));
 }
 
 /* ── AÑO NUEVO ──────────────────────────────────────────────── */

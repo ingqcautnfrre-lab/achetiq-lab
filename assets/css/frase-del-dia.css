@@ -1,7 +1,8 @@
 /* ============================================================
    AChETIQ — Frase del día (frase-del-dia.css)
    Hoja de página: sólo la enlaza Series Resueltas.
-   Retrato, frase y botón en una franja baja; una bureta
+   Gris neutro, con el morado sólo en el botón. Retrato, frase
+   y botón en una franja baja; una bureta
    marca el avance del año. El alto se reserva antes de cargar.
    ============================================================ */
 .frase { min-height: 16rem; margin-block-end: var(--space-8); }
@@ -13,7 +14,7 @@
   column-gap: var(--space-3);
   min-height: inherit;
   overflow: hidden;
-  background: var(--mauveina-50);
+  background: var(--grafito-150);
   border-radius: var(--radius-lg);
 }
 .frase__retrato {
@@ -21,7 +22,7 @@
   grid-area: 1 / 1;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--mauveina-700);
+  background: var(--grafito-700);
   border-end-end-radius: var(--radius-md);
 }
 .frase__retrato img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -32,7 +33,7 @@
   place-items: center;
   font: 800 1.75rem/1 var(--font-display);
   letter-spacing: var(--tracking-display);
-  color: var(--mauveina-100);
+  color: var(--grafito-150);
 }
 .frase__bureta { display: none; }
 .frase__cuerpo { display: contents; }
@@ -42,7 +43,7 @@
   padding-top: 1.375rem;
   font: var(--weight-semibold) var(--text-small)/var(--leading-snug) var(--font-body);
   letter-spacing: 0;
-  color: var(--mauveina-700);
+  color: var(--color-text-soft);
 }
 .frase__cita, .frase__credito { grid-column: 1 / -1; padding-inline: var(--space-4); }
 .frase__cita { margin: 0; padding-block: var(--space-3) 0; border: 0; background: none; font-style: normal; }
@@ -50,7 +51,7 @@
   max-width: 44ch;
   font: 650 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.24 var(--font-display);
   letter-spacing: -0.01em;
-  color: var(--mauveina-950);
+  color: var(--color-text);
   text-wrap: balance;
 }
 .frase__texto.es-larga { max-width: 62ch; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); line-height: 1.34; text-wrap: pretty; }
@@ -95,14 +96,14 @@
     margin-block: var(--space-4);
     margin-inline-start: var(--space-3);
     width: 10px;
-    border: 1.5px solid var(--mauveina-300);
+    border: 1.5px solid var(--grafito-450);
     border-radius: 5px;
     overflow: hidden;
     background: #FFFFFF;
   }
-  .frase__bureta::before { content: ""; position: absolute; inset: 0; background: var(--mauveina-500); transform: scaleY(var(--avance)); transform-origin: bottom; }
+  .frase__bureta::before { content: ""; position: absolute; inset: 0; background: var(--grafito-450); transform: scaleY(var(--avance)); transform-origin: bottom; }
   /* Doce divisiones: los meses. */
-  .frase__bureta::after { content: ""; position: absolute; inset: 0 3px 0 0; background: repeating-linear-gradient(to top, transparent 0 calc(100% / 12 - 1.5px), var(--mauveina-950) calc(100% / 12 - 1.5px) calc(100% / 12)); opacity: 0.5; }
+  .frase__bureta::after { content: ""; position: absolute; inset: 0 3px 0 0; background: repeating-linear-gradient(to top, transparent 0 calc(100% / 12 - 1.5px), var(--grafito-950) calc(100% / 12 - 1.5px) calc(100% / 12)); opacity: 0.5; }
   .frase__cuerpo {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
