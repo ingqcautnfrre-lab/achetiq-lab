@@ -4,11 +4,11 @@
    Retrato, frase y botón en una franja baja; una bureta
    marca el avance del año. El alto se reserva antes de cargar.
    ============================================================ */
-.frase { min-height: 18rem; margin-block-end: var(--space-8); }
+.frase { min-height: 16rem; margin-block-end: var(--space-8); }
 .frase__ficha {
   position: relative;
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
   align-content: start;
   column-gap: var(--space-3);
   min-height: inherit;
