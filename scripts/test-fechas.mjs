@@ -33,6 +33,12 @@ test("bordes de Navidad y Año Nuevo", () => {
   assert.equal(id("2027-01-10"), "anio-nuevo");
   assert.equal(id("2027-01-11"), null);
 });
+test("bordes de Pascuas, las fechas patrias y Halloween", () => {
+  const id = (f) => F.celebracionDe(f)?.id ?? null;
+  for (const [a, b, c, d, e] of [["2027-03-20", "2027-03-21", "2027-03-29", "2027-03-30", "pascuas"], ["2027-05-18", "2027-05-19", "2027-05-25", "2027-05-26", "mayo"], ["2027-07-02", "2027-07-03", "2027-07-09", "2027-07-10", "julio"], ["2027-10-23", "2027-10-24", "2027-10-31", "2027-11-01", "halloween"]]) {
+    assert.deepEqual([a, b, c, d].map(id), [null, e, e, null]);
+  }
+});
 test("los días de duelo van sin adornos", () => {
   for (let a = 2026; a <= 2075; a++) for (const d of F.SIN_ADORNOS) assert.equal(F.celebracionDe(`${a}-${d}`), null);
 });
