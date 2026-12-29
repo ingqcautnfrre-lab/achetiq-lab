@@ -55,7 +55,9 @@ test("cada celebración tiene sus dibujos y estilos", () => {
 });
 
 /* Página mínima para arrancar el script como lo haría un navegador. */
-const fuente = readFileSync(new URL("../assets/js/fechas-especiales.js", import.meta.url), "utf8");
+/* El selector se prueba encendido, valga lo que valga el ajuste en este repositorio. */
+const fuente = readFileSync(new URL("../assets/js/fechas-especiales.js", import.meta.url), "utf8")
+  .replace("var SELECTOR_DE_PRUEBA = false;", "var SELECTOR_DE_PRUEBA = true;");
 async function abrir(direccion, { canonica = null, bloqueado = false, codigo = fuente } = {}) {
   const { runInNewContext } = await import("node:vm");
   const clases = (n) => String(n.className || "").split(" ");
