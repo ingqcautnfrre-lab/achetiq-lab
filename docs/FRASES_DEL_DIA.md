@@ -1,6 +1,6 @@
 # Frases del día
 
-146 frases de 83 autores, la mitad de mujeres y la mitad de hombres (73 y 73), en `data/frases.json`. Se muestran en Series resueltas, una por día según la fecha de Argentina y la misma para todos. Se recorren todas antes de volver a la primera.
+144 frases de 81 autores, 73 de mujeres y 71 de hombres, en `data/frases.json`. Se muestran en Series resueltas, una por día según la fecha de Argentina y la misma para todos. Se recorren todas antes de volver a la primera.
 
 ## Agregar una frase
 
@@ -13,14 +13,14 @@ Agregar frases cambia cuál corresponde a cada día futuro; no afecta nada más.
 ## Criterio
 
 - Sólo frases con obra, carta, discurso o recopilación identificable. Las que no pudieron rastrearse se descartaron.
-- Las 15 del libro de Fogler conservan la redacción de esa edición. Su procedencia queda sólo en los datos (`fogler`); la página no la muestra.
+- Las 13 del libro de Fogler conservan la redacción de esa edición. Su procedencia queda sólo en los datos (`fogler`); la página no la muestra.
 - Las que llevan `"traduccion": "propia"` se tradujeron para el sitio desde la fuente citada. Las demás están en castellano en el original o conservan la redacción del libro.
 - Mujeres y hombres se alternan a lo largo del año. Al sumar frases, mantener el equilibrio.
 - 4 llevan `atribuida`, y la página lo indica, porque no se halló la fuente original: Marie Curie, Galileo Galilei, Sócrates, Samuel Johnson.
 
 ## Retratos
 
-De Wikimedia Commons, y el de Raquel Chan del sitio del CONICET, recortados y llevados a un mismo tono; los rostros no se alteran. El crédito se muestra debajo de cada frase. Sin una foto de licencia libre, se muestran las iniciales. Faltan los de Steve LeBlanc, Nick Seitz, Ben Sweetland y Robert J. Donovan.
+De Wikimedia Commons, y el de Raquel Chan del sitio del CONICET, recortados y llevados a un mismo tono; los rostros no se alteran. El crédito se muestra debajo de cada frase. Sin una foto de licencia libre, se muestran las iniciales. Faltan los de Steve LeBlanc y Robert J. Donovan.
 
 **Sin banderas que no sean la argentina**, tampoco en prendedores, parches o uniformes. Si aparece una, se recorta el encuadre, se cambia la foto o quedan las iniciales; la foto no se retoca.
 
@@ -100,7 +100,7 @@ De Wikimedia Commons, y el de Raquel Chan del sitio del CONICET, recortados y ll
 | Andrea Ghez | Christopher Michel, CC BY 4.0 |
 | Paula Hammond | Christopher Michel, CC BY-SA 4.0 |
 | Barbara Liskov | Kenneth C. Zirkel, CC BY-SA 3.0 |
-| Karen Uhlenbeck | copyright C. J. Mozzochi, Princeton N.J. |
+| Karen Uhlenbeck | copyright C. J. Mozzochi, Princeton N.J.; cortesía de la Simons Foundation |
 | Jane Goodall | Departamento de Estado de los Estados Unidos, dominio público |
 | Gabriela Mistral | Anna Riwkin-Brick, dominio público |
 | Rita Levi-Montalcini | Kurt Hagblom, 1986, dominio público |
@@ -146,7 +146,7 @@ De Wikimedia Commons, y el de Raquel Chan del sitio del CONICET, recortados y ll
 | Marie Curie | La vida no es fácil para ninguno de nosotros. ¿Y qué importa? Hay q… | Carta a su hermano Józef, 18 de marzo de 1894 |
 | Isaac Newton | Si he visto más lejos, es por estar subido a hombros de gigantes. | Carta a Robert Hooke, 1676 |
 | Rachel Carson | La finalidad de la ciencia es descubrir e iluminar la verdad. | Discurso del National Book Award, 1952 |
-| Nick Seitz | Los campeones no desayunan cereal, desayunan contrincantes. | En Fogler, Elementos de ingeniería de las reacciones químicas |
+| Claude Bernard | La ciencia aumenta nuestro poder en la medida en que rebaja nuestro… | Citada en Bulletin of the New York Academy of Medicine, 1928 |
 | Katherine Johnson | Soy tan buena como cualquiera, pero no mejor. | Entrevista de la NASA, 2008 |
 | Marco Aurelio | Como sean tus pensamientos habituales, así será tu mente; porque el… | Meditaciones, V, 16 |
 | Cecilia Payne-Gaposchkin | La recompensa del joven científico es la emoción de ser la primera… | Conferencia del premio Henry Norris Russell, 1977 |
@@ -160,7 +160,7 @@ De Wikimedia Commons, y el de Raquel Chan del sitio del CONICET, recortados y ll
 | Mary Wollstonecraft | Fortalezcan la mente femenina ampliándola, y se terminará la obedie… | Vindicación de los derechos de la mujer, 1792 |
 | Albert Einstein | La imaginación es más importante que el conocimiento. El conocimien… | Entrevista de G. S. Viereck, The Saturday Evening Post, 1929 |
 | Maria Goeppert Mayer | La física también es resolver rompecabezas, pero creados por la nat… | Citada por la Fundación Nobel, Women Who Changed Science |
-| Claude Bernard | La ciencia aumenta nuestro poder en la medida en que rebaja nuestro… | Citada en Bulletin of the New York Academy of Medicine, 1928 |
+| Emmy Noether | Mis métodos son, en realidad, métodos de trabajo y de pensamiento;… | Carta a Helmut Hasse, 1931 |
 | Albert Szent-Györgyi | Investigar consiste en ver lo que ve todo el mundo, y pensar en aqu… | En Fogler, Elementos de ingeniería de las reacciones químicas |
 | Katalin Karikó | Se aprende más del fracaso, cuando las cosas no están funcionando b… | Entrevista en Issues in Science and Technology, 2024 |
 | Henri Poincaré | El científico no estudia la naturaleza porque hacerlo sea útil; la… | Ciencia y método, 1908 |
@@ -185,7 +185,6 @@ De Wikimedia Commons, y el de Raquel Chan del sitio del CONICET, recortados y ll
 | Florence Nightingale | Si nadie estuviera descontento con lo que tiene, el mundo nunca alc… | Cassandra, 1860 |
 | Séneca | No es pobre quien tiene poco, sino quien desea más. | Cartas a Lucilio, 2, 6 |
 | Maryam Mirzakhani | La belleza de la matemática solo se muestra a quienes la siguen con… | Entrevista del Clay Mathematics Institute, 2008 |
-| Ben Sweetland | El éxito es un viaje, no un destino. | En Fogler, Elementos de ingeniería de las reacciones químicas |
 | Maria Mitchell | En la ciencia hace falta, sobre todo, imaginación. No es toda matem… | Life, Letters, and Journals, 1896 |
 | Marco Aurelio | La mejor manera de defenderse es no parecerse a quien nos hizo daño. | Meditaciones, VI, 6 |
 | Gabriela Mistral | Dame sencillez y dame profundidad. | La oración de la maestra, 1919 |
@@ -211,7 +210,6 @@ De Wikimedia Commons, y el de Raquel Chan del sitio del CONICET, recortados y ll
 | Rosalind Franklin | La ciencia y la vida cotidiana no pueden ni deben separarse. | Carta a su padre, 1940 |
 | Richard Feynman | Para que una tecnología tenga éxito, la realidad debe estar por enc… | Informe sobre el accidente del Challenger, apéndice F, 1986 |
 | Vera Rubin | Cada uno de ustedes puede cambiar el mundo, porque están hechos de… | Discurso de graduación, Berkeley, 1996 |
-| Emmy Noether | Mis métodos son, en realidad, métodos de trabajo y de pensamiento;… | Carta a Helmut Hasse, 1931 |
 | Santiago Ramón y Cajal | Todo hombre puede ser, si se lo propone, escultor de su propio cere… | Reglas y consejos sobre investigación científica |
 | Sofia Kovalévskaya | El poeta tiene que percibir lo que otros no perciben y mirar más ho… | Carta citada por A. C. Leffler, 1895 |
 | Epicteto | Si quieres hacer de algo un hábito, practícalo. | Disertaciones, II, 18 |
