@@ -203,16 +203,21 @@ body:has(> .hero) .fecha-cenefa {
   100% { transform: scale(1.06); opacity: 0; }
 }
 
-/* ── 6. PANEL DE VISTA PREVIA (sólo con ?fecha=…) ──────────── */
+/* ── 6. SELECTOR PARA PROBAR FECHAS ────────────────────────────
+   Siempre a la vista en los sitios de prueba; en el oficial, sólo
+   con ?fecha=… Comparte la línea del botón redondo del logo, que
+   está a la izquierda, y nunca llega a taparlo. */
 .fecha-vista {
+  --orilla: clamp(16px, 1.2vw + 12px, 24px);
   position: fixed;
   z-index: 90;
-  right: var(--space-3);
-  bottom: var(--space-3);
+  right: var(--orilla);
+  bottom: calc(var(--orilla) + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 2 * var(--orilla) - 60px);
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  padding: 5px 5px 5px var(--space-3);
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border-interactive);
   border-radius: var(--radius-lg);
@@ -220,15 +225,20 @@ body:has(> .hero) .fecha-cenefa {
   font-size: var(--text-small);
   color: var(--color-text);
 }
+.fecha-vista__rotulo { flex: none; font-weight: 600; }
 .fecha-vista__lista {
-  min-height: 40px;
-  max-width: 11rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
   padding: 0 var(--space-2);
   font: inherit;
+  font-size: 1rem;   /* menos de 16 px haría zoom al tocarlo en un iPhone */
   color: inherit;
   background: var(--color-surface);
   border: 1px solid var(--color-border-interactive);
   border-radius: var(--radius-md);
+  cursor: pointer;
 }
+.fecha-vista__lista:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 @media print { .fecha-cenefa, .fecha-saludo, .fecha-vista { display: none; } }
