@@ -1,42 +1,42 @@
 {
   "brand": {
     "label": "AChETIQ",
-    "href": "/",
+    "href": "/index.html",
     "logo": "/assets/img/logo/achetiq-logo.svg"
   },
   "links": [
-    { "label": "Inicio", "href": "/", "variant": "ghost" },
+    { "label": "Inicio", "href": "/index.html", "variant": "ghost" },
     {
       "label": "Sobre Nosotros",
-      "href": "/pages/sobre-achetiq",
+      "href": "/pages/sobre-achetiq.html",
       "variant": "ghost",
       "submenu": [
-        { "label": "Asociación", "href": "/pages/sobre-achetiq#asociacion" },
-        { "label": "Galería", "href": "/pages/sobre-achetiq#galeria" }
+        { "label": "Asociación", "href": "/pages/sobre-achetiq.html#asociacion" },
+        { "label": "Galería", "href": "/pages/sobre-achetiq.html#galeria" }
       ]
     },
     {
       "label": "Gabinetes",
-      "href": "/pages/gabinetes",
+      "href": "/pages/gabinetes.html",
       "variant": "ghost",
       "submenu": [
-        { "label": "Cursos y Conferencias", "href": "/pages/gabinetes/cursos-y-conferencias" },
-        { "label": "Eventos", "href": "/pages/gabinetes/eventos" },
-        { "label": "Prensa y Difusión", "href": "/pages/gabinetes/prensa-y-difusion" },
-        { "label": "Solidario", "href": "/pages/gabinetes/solidario" }
+        { "label": "Cursos y Conferencias", "href": "/pages/gabinetes/cursos-y-conferencias.html" },
+        { "label": "Eventos", "href": "/pages/gabinetes/eventos.html" },
+        { "label": "Prensa y Difusión", "href": "/pages/gabinetes/prensa-y-difusion.html" },
+        { "label": "Solidario", "href": "/pages/gabinetes/solidario.html" }
       ]
     },
     {
       "label": "Recursos Académicos",
-      "href": "/pages/recursos",
+      "href": "/pages/recursos.html",
       "variant": "ghost",
       "submenu": [
-        { "label": "Apuntes Académicos", "href": "/pages/recursos/apuntes" },
-        { "label": "Seguimiento de Carrera", "href": "/pages/recursos/seguimiento" },
-        { "label": "Series Resueltas", "href": "/pages/recursos/series-resueltas" },
-        { "label": "Simulaciones", "href": "/pages/recursos/simulaciones" }
+        { "label": "Apuntes Académicos", "href": "/pages/recursos/apuntes.html" },
+        { "label": "Seguimiento de Carrera", "href": "/pages/recursos/seguimiento.html" },
+        { "label": "Series Resueltas", "href": "/pages/recursos/series-resueltas.html" },
+        { "label": "Simulaciones", "href": "/pages/recursos/simulaciones.html" }
       ]
     },
-    { "label": "Contacto", "href": "/pages/contacto", "variant": "primary" }
+    { "label": "Contacto", "href": "/pages/contacto.html", "variant": "primary" }
   ]
 }
