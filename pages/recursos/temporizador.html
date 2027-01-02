@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEC:CSP — generado por scripts/build-csp.mjs · no editar a mano -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://trigger.macrodroid.com; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests">
+  <!-- /SEC:CSP -->
+
+  <title>Temporizador Pomodoro - AChETIQ</title>
+  <meta name="description" content="Temporizador Pomodoro para estudiar Ingeniería Química: bloques de estudio y descanso, horas por materia, estadísticas y manual de uso. Los datos quedan en tu dispositivo.">
+
+  <link rel="canonical" href="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos/temporizador">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta name="theme-color" content="#1344A5">
+
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+
+  <link rel="stylesheet" href="../../assets/css/main.bundle.css">
+  <link rel="stylesheet" href="../../assets/css/temporizador.css">
+
+  <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
+       config recién en DOMContentLoaded; precargarlos arranca esas descargas
+       junto con el HTML y el chrome aparece antes (crossorigin = mismo modo
+       de credenciales que fetch(..., credentials: 'same-origin')). Se suman
+       los JSON de datos que la página consume sobre el primer viewport. -->
+  <link rel="preload" href="../../partials/navbar.html" as="fetch" crossorigin>
+  <link rel="preload" href="../../data/navbar.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../data/plan_academico.json" as="fetch" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AChETIQ">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Temporizador Pomodoro - AChETIQ">
+  <meta property="og:description" content="Temporizador Pomodoro para estudiar Ingeniería Química: bloques de estudio y descanso, horas por materia, estadísticas y manual de uso. Los datos quedan en tu dispositivo.">
+  <meta property="og:url" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos/temporizador">
+  <meta property="og:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Temporizador Pomodoro - AChETIQ">
+  <meta name="twitter:description" content="Temporizador Pomodoro para estudiar Ingeniería Química: bloques de estudio y descanso, horas por materia, estadísticas y manual de uso. Los datos quedan en tu dispositivo.">
+  <meta name="twitter:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+  <link rel="modulepreload" href="../../assets/js/loaders.js">
+  <link rel="modulepreload" href="../../assets/js/main.js">
+
+  <!-- SEO:JSON-LD — generado por scripts/build-jsonld.mjs · no editar a mano -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#organization",
+    "name": "Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química",
+    "alternateName": "AChETIQ",
+    "url": "https://ingqcautnfrre-lab.github.io/achetiq-lab/",
+    "logo": "https://ingqcautnfrre-lab.github.io/achetiq-lab/icon-512.png",
+    "image": "https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png",
+    "description": "Asociación civil sin fines de lucro que nuclea a los estudiantes de la carrera de Ingeniería Química de la Universidad Tecnológica Nacional, Facultad Regional Resistencia (UTN FRRe).",
+    "foundingDate": "2009-04-30",
+    "email": "achetiq.resistencia@aneiqa.org",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle French 414",
+      "postalCode": "H3506",
+      "addressLocality": "Resistencia",
+      "addressRegion": "Chaco",
+      "addressCountry": "AR"
+    },
+    "parentOrganization": {
+      "@type": "EducationalOrganization",
+      "name": "Asociación Nacional de Estudiantes de Ingeniería Química y en Alimentos",
+      "alternateName": "ANEIQA",
+      "url": "https://aneiqa.org/"
+    },
+    "sameAs": [
+      "https://www.instagram.com/achetiq/"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#website",
+    "name": "AChETIQ",
+    "alternateName": "Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química",
+    "url": "https://ingqcautnfrre-lab.github.io/achetiq-lab/",
+    "publisher": {
+      "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#organization"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://ingqcautnfrre-lab.github.io/achetiq-lab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Recursos académicos",
+        "item": "https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Temporizador Pomodoro"
+      }
+    ]
+  }
+  </script>
+  <!-- /SEO:JSON-LD -->
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div data-loader="navbar">
+    <noscript>
+      <header class="navbar-fallback">
+        <div class="navbar-fallback__inner">
+          <a class="navbar-fallback__brand" href="../../">AChETIQ</a>
+        </div>
+      </header>
+    </noscript>
+  </div>
+
+  <main id="main-content" class="page con-pigmento pigmento--licopeno temporizador" tabindex="-1" data-temporizador>
+
+    <!-- ════════════════════════════════════════════════════════
+         [1] PORTADA CON EL RELOJ
+         La banda de pigmento (portada.css §4) contiene el reloj: la
+         herramienta se usa sin bajar. En el descanso la banda pasa a
+         otro pigmento. Al pie, la molécula de licopeno se pinta con
+         el avance del bloque (pomodoro.js, «licopeno»).
+         ════════════════════════════════════════════════════════ -->
+    <div class="portada a-sangre tz-banda pigmento--licopeno" id="tz-banda" data-modo="listo">
+      <canvas class="tz-fondo" id="tz-fondo" aria-hidden="true" hidden></canvas>
+      <div class="portada__texto tz-presentacion">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../">Inicio</a></li>
+            <li><a href="../recursos">Recursos académicos</a></li>
+            <li aria-current="page">Temporizador Pomodoro</li>
+          </ol>
+        </nav>
+        <header class="page-header">
+          <h1 class="page-header__title">Temporizador Pomodoro</h1>
+          <p class="page-header__lead">
+            Bloques de estudio con descansos y un registro de tus horas por materia. Los datos quedan en tu dispositivo.
+          </p>
+          <p class="tz-presentacion__enlaces"><a href="#manual">Manual de uso</a></p>
+        </header>
+      </div>
+
+      <section class="tz-reloj" aria-labelledby="tz-reloj-titulo">
+        <h2 id="tz-reloj-titulo" class="sr-only">Reloj</h2>
+        <div class="tz-fases" role="group" aria-label="Fase">
+          <button type="button" class="tz-fase" data-fase="estudio" aria-pressed="true">Estudio</button>
+          <button type="button" class="tz-fase" data-fase="corto" aria-pressed="false">Descanso</button>
+          <button type="button" class="tz-fase" data-fase="largo" aria-pressed="false">Descanso largo</button>
+        </div>
+        <p class="tz-digitos" id="tz-digitos" role="timer" aria-live="off" aria-label="25 minutos"><span aria-hidden="true">25:00</span></p>
+        <p class="tz-estado" id="tz-estado"></p>
+        <div class="tz-acciones" id="tz-acciones">
+          <button type="button" class="btn tz-btn tz-btn--pleno" disabled>Empezar</button>
+        </div>
+        <div class="tz-etiquetas">
+          <label class="tz-campo" for="tz-materia">
+            <span class="tz-campo__rotulo">Materia</span>
+            <select id="tz-materia" class="tz-control"><option value="">Sin materia</option></select>
+          </label>
+          <label class="tz-campo" for="tz-tema">
+            <span class="tz-campo__rotulo">Tema (opcional)</span>
+            <input id="tz-tema" class="tz-control" type="text" maxlength="120" autocomplete="off" placeholder="Ej.: Serie 4, ejercicio 2">
+          </label>
+        </div>
+      </section>
+
+      <div class="tz-herramientas">
+        <button type="button" class="tz-icono" id="tz-ocultar" aria-pressed="false" aria-label="Ocultar los números" title="Ocultar los números"></button>
+        <button type="button" class="tz-icono" id="tz-flotar" aria-label="Abrir en una ventana flotante" title="Ventana flotante" hidden></button>
+        <button type="button" class="tz-icono" id="tz-pleno" aria-pressed="false" aria-label="Ver en pantalla completa" title="Pantalla completa"></button>
+      </div>
+
+      <div class="tz-molecula" id="tz-molecula" role="img" aria-label="Avance del bloque, dibujado sobre la molécula de licopeno"></div>
+    </div>
+
+    <div id="tz-anuncio" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div class="loader-error" role="alert">
+        <p class="loader-error__message">
+          El temporizador necesita JavaScript. Activalo para usarlo, o volvé a
+          <a href="../recursos">Recursos académicos</a>.
+        </p>
+      </div>
+    </noscript>
+
+    <!-- ════════════════════════════════════════════════════════
+         [2] RESUMEN DEL DÍA Y CRÉDITO
+         ════════════════════════════════════════════════════════ -->
+    <div class="tz-franja">
+      <dl class="tz-resumen" id="tz-resumen">
+        <div><dt>Hoy</dt><dd id="tz-hoy">0 min</dd></div>
+        <div><dt>Esta semana</dt><dd id="tz-semana">0 min</dd></div>
+        <div><dt>Racha</dt><dd id="tz-racha">0 días</dd></div>
+      </dl>
+      <p class="tz-credito">Un aporte de <strong>Marcos A. Allasia</strong><br><time datetime="2027-01-02">2 de enero de 2027</time></p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════
+         [3] PESTAÑAS
+         Mismo patrón que Seguimiento de Carrera (.seg-tabs).
+         ════════════════════════════════════════════════════════ -->
+    <div class="seg-tabs tz-pestanas" role="tablist" aria-label="Secciones del temporizador">
+      <button type="button" class="seg-tabs__tab" role="tab" id="tab-registro" data-panel="registro" aria-controls="registro" aria-selected="true">Registro</button>
+      <button type="button" class="seg-tabs__tab" role="tab" id="tab-estadisticas" data-panel="estadisticas" aria-controls="estadisticas" aria-selected="false" tabindex="-1">Estadísticas</button>
+      <button type="button" class="seg-tabs__tab" role="tab" id="tab-ajustes" data-panel="ajustes" aria-controls="ajustes" aria-selected="false" tabindex="-1">Ajustes</button>
+      <button type="button" class="seg-tabs__tab" role="tab" id="tab-manual" data-panel="manual" aria-controls="manual" aria-selected="false" tabindex="-1">Manual de uso</button>
+    </div>
+
+    <!-- Registro: sesiones del día elegido -->
+    <section class="tz-panel" id="registro" role="tabpanel" aria-labelledby="tab-registro" tabindex="0">
+      <div class="tz-panel__cabeza">
+        <div class="tz-dia">
+          <button type="button" class="tz-flecha" id="tz-dia-antes" aria-label="Día anterior"></button>
+          <h2 class="tz-titulo" id="tz-dia-titulo">Hoy</h2>
+          <button type="button" class="tz-flecha" id="tz-dia-despues" aria-label="Día siguiente"></button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="tz-anotar">Anotar estudio</button>
+      </div>
+      <div id="tz-sesiones"></div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="tz-panel" id="estadisticas" role="tabpanel" aria-labelledby="tab-estadisticas" tabindex="0" hidden>
+      <div class="tz-panel__cabeza">
+        <h2 class="tz-titulo">Estadísticas</h2>
+        <div class="tz-segmento" id="tz-rango" role="group" aria-label="Período">
+          <button type="button" data-dias="7" aria-pressed="false">7 días</button>
+          <button type="button" data-dias="30" aria-pressed="true">30 días</button>
+          <button type="button" data-dias="90" aria-pressed="false">90 días</button>
+          <button type="button" data-dias="0" aria-pressed="false">Todo</button>
+        </div>
+      </div>
+      <div id="tz-graficos"></div>
+    </section>
+
+    <!-- Ajustes: se guardan al cambiarlos -->
+    <section class="tz-panel" id="ajustes" role="tabpanel" aria-labelledby="tab-ajustes" tabindex="0" hidden>
+      <div class="tz-panel__cabeza">
+        <h2 class="tz-titulo">Ajustes</h2>
+        <p class="tz-nota">Se guardan solos en este navegador.</p>
+      </div>
+      <form class="tz-ajustes" id="tz-ajustes" novalidate>
+        <fieldset class="tz-grupo">
+          <legend>Tiempos</legend>
+          <div class="tz-segmento tz-ritmos" id="tz-ritmos" role="group" aria-label="Ritmos sugeridos">
+            <button type="button" data-ritmo="25,5,15">25 / 5</button>
+            <button type="button" data-ritmo="50,10,20">50 / 10</button>
+            <button type="button" data-ritmo="60,10,25">60 / 10</button>
+          </div>
+          <div class="tz-cuatro">
+            <label>Estudio <span class="tz-unidad"><input class="form__input" type="number" inputmode="numeric" name="estudio" min="1" max="180" step="1"> min</span></label>
+            <label>Descanso <span class="tz-unidad"><input class="form__input" type="number" inputmode="numeric" name="corto" min="1" max="60" step="1"> min</span></label>
+            <label>Descanso largo <span class="tz-unidad"><input class="form__input" type="number" inputmode="numeric" name="largo" min="1" max="120" step="1"> min</span></label>
+            <label>Largo cada <span class="tz-unidad"><input class="form__input" type="number" inputmode="numeric" name="cada" min="2" max="8" step="1"> bloques</span></label>
+          </div>
+          <label class="tz-interruptor"><input type="checkbox" name="cronometro"><span><strong>Cronómetro</strong>El estudio cuenta hacia arriba, sin límite. Los descansos siguen igual.</span></label>
+          <label class="tz-interruptor"><input type="checkbox" name="encadenar"><span><strong>Encadenar bloques y descansos</strong>Cada fase empieza sola cuando termina la anterior.</span></label>
+        </fieldset>
+
+        <fieldset class="tz-grupo">
+          <legend>Meta diaria</legend>
+          <label class="tz-meta" for="tz-meta">Horas de estudio por día
+            <span class="tz-unidad"><input class="form__input" id="tz-meta" type="number" inputmode="decimal" min="0" max="16" step="0.5" placeholder="Sin meta"> h</span></label>
+        </fieldset>
+
+        <fieldset class="tz-grupo">
+          <legend>Avisos</legend>
+          <div class="tz-sonidos">
+            <label for="tz-sonido-estudio">Al terminar el estudio</label>
+            <select class="form__input" id="tz-sonido-estudio" name="sonidoEstudio"></select>
+            <button type="button" class="btn btn-secondary" data-probar="sonidoEstudio">Probar</button>
+            <label for="tz-sonido-descanso">Al terminar el descanso</label>
+            <select class="form__input" id="tz-sonido-descanso" name="sonidoDescanso"></select>
+            <button type="button" class="btn btn-secondary" data-probar="sonidoDescanso">Probar</button>
+            <label for="tz-volumen">Volumen</label>
+            <input class="tz-deslizador" id="tz-volumen" type="range" name="volumen" min="0" max="100" step="5">
+            <output for="tz-volumen" id="tz-volumen-valor">70 %</output>
+          </div>
+          <p class="tz-linea"><span id="tz-audio-nombre">Audio propio: ninguno.</span>
+            <button type="button" class="btn btn-secondary" id="tz-audio-elegir">Elegir audio</button>
+            <button type="button" class="btn seg-btn-ghost" id="tz-audio-quitar" hidden>Quitar</button>
+            <input type="file" id="tz-audio" accept="audio/*" class="sr-only" tabindex="-1" aria-hidden="true"></p>
+          <label class="tz-interruptor"><input type="checkbox" name="repetir"><span><strong>Sonar hasta que lo detenga</strong>Repite el sonido, como máximo cinco minutos.</span></label>
+          <label class="tz-interruptor"><input type="checkbox" name="notificar"><span><strong>Notificación del sistema</strong>Un aviso en pantalla aunque estés en otra ventana. En computadoras; el navegador pide permiso.</span></label>
+          <label class="tz-interruptor"><input type="checkbox" name="pantalla"><span><strong>Mantener la pantalla encendida</strong>Mientras el reloj corre. Conviene en el teléfono: con la pantalla bloqueada el sonido puede no salir.</span></label>
+        </fieldset>
+
+        <fieldset class="tz-grupo">
+          <legend>Pantalla</legend>
+          <div class="tz-colores" role="radiogroup" aria-label="Color del estudio" id="tz-colores">
+            <label class="pigmento--licopeno"><input type="radio" name="color" value="licopeno"><span>Licopeno</span></label>
+            <label class="pigmento--cobalto"><input type="radio" name="color" value="cobalto"><span>Cobalto</span></label>
+            <label class="pigmento--mauveina"><input type="radio" name="color" value="mauveina"><span>Mauveína</span></label>
+            <label class="pigmento--viridian"><input type="radio" name="color" value="viridian"><span>Viridian</span></label>
+            <label class="pigmento--ambar"><input type="radio" name="color" value="ambar"><span>Ámbar</span></label>
+          </div>
+          <label class="tz-interruptor"><input type="checkbox" name="ocultar"><span><strong>Ocultar los números</strong>Queda solo el avance sobre la molécula, para no estar pendiente del reloj.</span></label>
+          <p class="tz-linea"><span id="tz-fondo-nombre">Imagen para la pantalla completa: ninguna.</span>
+            <button type="button" class="btn btn-secondary" id="tz-fondo-elegir">Elegir imagen</button>
+            <button type="button" class="btn seg-btn-ghost" id="tz-fondo-quitar" hidden>Quitar</button>
+            <input type="file" id="tz-fondo-archivo" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true"></p>
+          <label class="tz-interruptor"><input type="checkbox" name="atajos"><span><strong>Atajos de teclado</strong>Espacio, S, N, F y O. Están explicados en el manual.</span></label>
+        </fieldset>
+
+        <fieldset class="tz-grupo">
+          <legend>Tus datos</legend>
+          <div class="tz-botonera">
+            <button type="button" class="btn btn-secondary" id="tz-exportar">Descargar registro (CSV)</button>
+            <button type="button" class="btn btn-secondary" id="tz-importar">Importar registro</button>
+            <button type="button" class="btn seg-btn-ghost" id="tz-borrar">Borrar registro</button>
+            <input type="file" id="tz-importar-archivo" accept=".csv,text/csv" class="sr-only" tabindex="-1" aria-hidden="true">
+          </div>
+          <p class="tz-nota">AChETIQ no recibe estos datos. Si borrás los datos del navegador, se pierden: descargá el registro cada tanto.</p>
+        </fieldset>
+
+        <details class="tz-grupo tz-avanzado" id="tz-telefono">
+          <summary>Aviso en un teléfono Android con MacroDroid (avanzado)</summary>
+          <p class="tz-nota">Al terminar, el temporizador abre las direcciones que cargues acá y MacroDroid hace sonar tu teléfono. <a href="#manual-telefono">Cómo se configura</a>.</p>
+          <label class="form__field">Dirección para sonar
+            <input class="form__input" type="url" name="telInicio" placeholder="https://trigger.macrodroid.com/…" autocomplete="off" spellcheck="false"></label>
+          <label class="form__field">Dirección para detener (opcional)
+            <input class="form__input" type="url" name="telParar" placeholder="https://trigger.macrodroid.com/…" autocomplete="off" spellcheck="false"></label>
+          <p class="form__error" id="tz-tel-error" role="alert" hidden></p>
+          <label class="tz-interruptor"><input type="checkbox" name="telEstudio"><span><strong>Avisar al terminar el estudio</strong></span></label>
+          <label class="tz-interruptor"><input type="checkbox" name="telDescanso"><span><strong>Avisar al terminar el descanso</strong></span></label>
+          <button type="button" class="btn btn-secondary" id="tz-tel-probar">Probar en el teléfono</button>
+        </details>
+      </form>
+    </section>
+
+    <!-- Manual de uso -->
+    <section class="tz-panel tz-manual" id="manual" role="tabpanel" aria-labelledby="tab-manual" tabindex="0" hidden>
+<!--MANUAL-->
+    </section>
+
+    <dialog class="tz-dialogo" id="tz-dialogo" aria-labelledby="tz-dialogo-titulo"></dialog>
+
+  </main>
+
+  <div data-loader="footer">
+    <noscript>
+      <footer class="footer-fallback" role="contentinfo">
+        <div class="footer-fallback__inner">
+          <p>© 2026 Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química · UTN FRRe</p>
+        </div>
+      </footer>
+    </noscript>
+  </div>
+
+  <div class="loader loader--overlay loader--msg-bottom" id="global-loader"
+       role="status" aria-live="polite" hidden>
+    <div class="loader__dots">
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+    </div>
+    <p class="loader__message">Cargando…</p>
+  </div>
+
+  <script src="../../assets/js/loader.js" defer></script>
+  <script src="../../assets/js/fechas-especiales.js" defer></script>
+  <script src="../../assets/js/navbar.js" defer></script>
+  <script src="../../assets/js/footer.js" defer></script>
+  <script src="../../assets/js/pomodoro.js" defer></script>
+  <script src="../../assets/js/temporizador.js" defer></script>
+  <script type="module" src="../../assets/js/main.js"></script>
+
+</body>
+</html>

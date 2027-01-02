@@ -45,6 +45,13 @@
 --ambar-400: #F2AC2E;
 --ambar-700: #7A4A00;
 --ambar-900: #472A00;
+--licopeno-50: #FEF3EF;
+--licopeno-100: #FBDCD2;
+--licopeno-300: #F0A58F;
+--licopeno-600: #C9452A;
+--licopeno-700: #AE371D;
+--licopeno-900: #5C1A0B;
+--licopeno-950: #3B1006;
 }
 @supports (color: oklch(40% 0 0)) {
 :root {
@@ -4100,6 +4107,16 @@ background: var(--p-claro);
 --p-tinta:  var(--grafito-950);
 --p-tinta-suave: var(--ambar-900);
 }
+.pigmento--licopeno {
+--p-velo:   var(--licopeno-50);
+--p-claro:  var(--licopeno-100);
+--p-luz:    var(--licopeno-300);
+--p-medio:  var(--licopeno-700);
+--p-pleno:  var(--licopeno-700);
+--p-hondo:  var(--licopeno-900);
+--p-tinta:  #FFFFFF;
+--p-tinta-suave: var(--licopeno-100);
+}
 html,
 body { overflow-x: clip; }
 .a-sangre {
@@ -4292,6 +4309,7 @@ transition: background-size var(--dur-slow) var(--ease-out), color var(--transit
 .ficha:nth-child(2) { --index: 1; }
 .ficha:nth-child(3) { --index: 2; }
 .ficha:nth-child(4) { --index: 3; }
+.ficha:nth-child(5) { --index: 4; }
 .ficha__enlace {
 position: relative;
 display: flex;
@@ -4320,6 +4338,7 @@ transition: background-size var(--dur-slower) var(--ease-out);
 .ficha--simulaciones { grid-column: span 5; }
 .ficha--seguimiento { grid-column: span 5; }
 .ficha--series { grid-column: span 7; }
+.ficha--temporizador { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) {
 .ficha--apuntes .ficha__arte, .ficha--simulaciones .ficha__arte { min-height: 300px; }
@@ -4371,6 +4390,10 @@ transition: transform var(--dur-slower) var(--ease-out);
 .ficha__enlace:hover .arte-ecuacion span:nth-child(4) { transform: translateY(-6px); transition-delay: 70ms; }
 .ficha__enlace:hover .arte-ecuacion span:nth-child(5) { transform: translateY(-6px); transition-delay: 140ms; }
 }
+.ficha--temporizador .ficha__arte { min-height: 0; padding-block: var(--space-4); }
+.arte-licopeno { width: 100%; height: auto; }
+.arte-licopeno path { stroke: var(--p-medio); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+@media (min-width: 700px) { .arte-licopeno path { stroke-width: 2.4; } }
 @media (prefers-reduced-motion: no-preference) {
 .reveal-armed .arte-mccabe__etapas { stroke-dashoffset: 1; }
 .is-revealed .arte-mccabe__etapas { stroke-dashoffset: 0; transition: stroke-dashoffset 1600ms var(--ease-in-out) 300ms; }

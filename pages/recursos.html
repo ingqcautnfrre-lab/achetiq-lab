@@ -9,7 +9,7 @@
   <!-- /SEC:CSP -->
 
   <title>Recursos Académicos - AChETIQ</title>
-  <meta name="description" content="Hub de Recursos Académicos de AChETIQ: apuntes por materia, seguimiento de carrera, series de ejercicios resueltas y simuladores interactivos para Ingeniería Química, UTN FRRe, Plan 2023.">
+  <meta name="description" content="Hub de Recursos Académicos de AChETIQ: apuntes por materia, seguimiento de carrera, series de ejercicios resueltas, simuladores interactivos y temporizador de estudio para Ingeniería Química, UTN FRRe, Plan 2023.">
 
   <link rel="canonical" href="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -36,13 +36,13 @@
   <meta property="og:site_name" content="AChETIQ">
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Recursos Académicos - AChETIQ">
-  <meta property="og:description" content="Hub de Recursos Académicos de AChETIQ: apuntes por materia, seguimiento de carrera, series de ejercicios resueltas y simuladores interactivos para Ingeniería Química, UTN FRRe, Plan 2023.">
+  <meta property="og:description" content="Hub de Recursos Académicos de AChETIQ: apuntes por materia, seguimiento de carrera, series de ejercicios resueltas, simuladores interactivos y temporizador de estudio para Ingeniería Química, UTN FRRe, Plan 2023.">
   <meta property="og:url" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos">
   <meta property="og:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Recursos Académicos - AChETIQ">
-  <meta name="twitter:description" content="Hub de Recursos Académicos de AChETIQ: apuntes por materia, seguimiento de carrera, series de ejercicios resueltas y simuladores interactivos para Ingeniería Química, UTN FRRe, Plan 2023.">
+  <meta name="twitter:description" content="Hub de Recursos Académicos de AChETIQ: apuntes por materia, seguimiento de carrera, series de ejercicios resueltas, simuladores interactivos y temporizador de estudio para Ingeniería Química, UTN FRRe, Plan 2023.">
   <meta name="twitter:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
   <link rel="modulepreload" href="../assets/js/loaders.js">
   <link rel="modulepreload" href="../assets/js/main.js">
@@ -152,7 +152,7 @@
         <header class="page-header">
           <h1 class="page-header__title">Recursos académicos</h1>
           <p class="page-header__lead">
-            El núcleo académico de AChETIQ: apuntes por materia del Plan 2023, una herramienta para seguir el avance en la carrera, series de ejercicios resueltas paso a paso y simuladores interactivos de los métodos de cálculo. Cuatro servicios pensados para acompañar al estudiante de Ingeniería Química de la UTN FRRe.
+            El núcleo académico de AChETIQ: apuntes por materia del Plan 2023, una herramienta para seguir el avance en la carrera, series de ejercicios resueltas paso a paso, simuladores interactivos de los métodos de cálculo y un temporizador para organizar el estudio. Cinco servicios pensados para acompañar al estudiante de Ingeniería Química de la UTN FRRe.
           </p>
         </header>
       </div>
@@ -160,7 +160,7 @@
 
     <!-- ════════════════════════════════════════════════════════
          [2] ACCESO A SERVICIOS
-         Wireframe §4: índice editorial con los cuatro servicios,
+         Wireframe §4: índice editorial con los cinco servicios,
          siempre visible. La cuenta regresiva de apertura ya NO
          vive en este hub: se movió a la página de Apuntes
          Académicos (pages/recursos/apuntes.html), el servicio
@@ -175,13 +175,13 @@
            las filas del índice). Sin eyebrow mono por sección
            (deuda saldada, DESIGN.md §Cadencia). -->
       <header class="section-title section-title--display">
-        <h2 id="recursos-acceso-title">Cuatro herramientas para tu cursada</h2>
+        <h2 id="recursos-acceso-title">Cinco herramientas para tu cursada</h2>
         <p class="section-title__lead">
-          Elegí un servicio para empezar: el repositorio de apuntes por materia, la planilla para seguir tu avance en la carrera, las series de ejercicios resueltas o los simuladores interactivos.
+          Elegí un servicio para empezar: el repositorio de apuntes por materia, la planilla para seguir tu avance en la carrera, las series de ejercicios resueltas, los simuladores interactivos o el temporizador de estudio.
         </p>
       </header>
 
-      <!-- FICHAS ILUSTRADAS (fichas.css): mismas cuatro que la portada, con
+      <!-- FICHAS ILUSTRADAS (fichas.css): mismas cinco que la portada, con
            la descripción completa de cada servicio. Cada una lleva el
            pigmento que después identifica a su página. -->
       <ul class="bento" role="list">
@@ -220,6 +220,14 @@
             <div class="ficha__arte arte-ecuacion" aria-hidden="true"><span>−<i>r</i><sub>A</sub></span><span>=</span><span><i>k</i><sub>0</sub></span><span>e<sup>−<i>E</i>/<i>RT</i></sup></span><span><i>C</i><sub>A</sub></span></div>
             <div class="ficha__texto"><h3 class="ficha__nombre">Series Resueltas</h3>
               <p class="ficha__desc">Series de ejercicios de la carrera resueltas paso a paso, organizadas por materia, con hipótesis, desarrollo con unidades, verificación e interpretación física. Primera entrega: series 4, 5 y 6 de Ingeniería de las Reacciones Químicas.</p></div>
+            <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+          </a>
+        </li>
+        <li class="ficha ficha--temporizador pigmento--licopeno" data-reveal>
+          <a class="ficha__enlace" href="./recursos/temporizador">
+            <div class="ficha__arte"><svg class="arte-licopeno" viewBox="0 0 1256 87.55" fill="none" aria-hidden="true" focusable="false"><path d="M8 55.31L48 32.23L88 55.31L128 32.23L168 55.31L208 32.23L248 55.31L288 32.23L328 55.31L368 32.23L408 55.31L448 32.23L488 55.31L528 32.23L568 55.31L608 32.23L648 55.31L688 32.23L728 55.31L768 32.23L808 55.31L848 32.23L888 55.31L928 32.23L968 55.31L1008 32.23L1048 55.31L1088 32.23L1128 55.31L1168 32.23L1208 55.31L1248 32.23M48 32.23V8M208 32.23V8M368 32.23V8M528 32.23V8M728 55.31V79.55M888 55.31V79.55M1048 55.31V79.55M1208 55.31V79.55M57.29 29.07L86.09 45.68M217.29 29.07L246.09 45.68M297.29 29.07L326.09 45.68M377.29 29.07L406.09 45.68M457.29 29.07L486.09 45.68M537.29 29.07L566.09 45.68M617.29 29.07L646.09 45.68M697.29 29.07L726.09 45.68M777.29 29.07L806.09 45.68M857.29 29.07L886.09 45.68M937.29 29.07L966.09 45.68M1017.29 29.07L1046.09 45.68M1177.29 29.07L1206.09 45.68" /></svg></div>
+            <div class="ficha__texto"><h3 class="ficha__nombre">Temporizador Pomodoro</h3>
+              <p class="ficha__desc">Bloques de estudio con descansos, para cursar y preparar finales: registra tus horas por materia, muestra tus estadísticas y también se usa dentro de las guías de series resueltas. Los datos quedan en tu dispositivo.</p></div>
             <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
           </a>
         </li>

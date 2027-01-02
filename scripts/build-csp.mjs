@@ -13,7 +13,7 @@
  * recursos que aparecen DESPUÉS de ella en el documento; por eso va al tope del
  * <head>.
  *
- * POLÍTICA (única fuente de verdad: la constante CSP de abajo). Verificada en
+ * POLÍTICA (única fuente de verdad: las DIRECTIVAS de abajo). Verificada en
  * modo report-only contra las 12 páginas servidas (0 violaciones), incluyendo
  * el round-trip de exportación a Excel de seguimiento.html. Cada directiva está
  * justificada en prompts/optimization/reports/security.md.
@@ -52,7 +52,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
    upgrade-insecure-requests  defensa pasiva: promueve cualquier subrecurso http
                        a https (el sitio ya es 100% https; no-op de seguridad).
    ─────────────────────────────────────────────────────────────────────── */
-const CSP = [
+const DIRECTIVAS = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
@@ -64,7 +64,24 @@ const CSP = [
   "frame-src https://www.google.com",
   "form-action 'self'",
   "upgrade-insecure-requests",
-].join("; ");
+];
+
+/* Excepciones por página, con su motivo. Se suman a la directiva indicada y
+   no alcanzan al resto del sitio.
+     temporizador  aviso opcional al teléfono: un pedido a la dirección de
+                   MacroDroid que cada persona carga en sus ajustes. Viene
+                   apagado (docs/TEMPORIZADOR.md §4). */
+const EXCEPCIONES = {
+  "pages/recursos/temporizador.html": { "connect-src": "https://trigger.macrodroid.com" },
+};
+
+function politica(label) {
+  const extra = EXCEPCIONES[label] || {};
+  return DIRECTIVAS.map((d) => {
+    const nombre = d.split(" ")[0];
+    return extra[nombre] ? `${d} ${extra[nombre]}` : d;
+  }).join("; ");
+}
 
 /* ── región marcada ─────────────────────────────────────────────────── */
 const BEGIN = "<!-- SEC:CSP — generado por scripts/build-csp.mjs · no editar a mano -->";
@@ -72,17 +89,17 @@ const END = "<!-- /SEC:CSP -->";
 const REGION = /[ \t]*<!-- SEC:CSP[\s\S]*?<!-- \/SEC:CSP -->\n?/;
 const AFTER_VIEWPORT = /(<meta\s+name="viewport"[^>]*>\n)/;
 
-function block() {
+function block(label) {
   return (
     `  ${BEGIN}\n` +
-    `  <meta http-equiv="Content-Security-Policy" content="${CSP}">\n` +
+    `  <meta http-equiv="Content-Security-Policy" content="${politica(label)}">\n` +
     `  ${END}\n`
   );
 }
 
 /** Inserta/reemplaza la región. Idempotente. */
-function inject(html) {
-  const region = block();
+function inject(html, label) {
+  const region = block(label);
   if (REGION.test(html)) return html.replace(REGION, region);
   if (AFTER_VIEWPORT.test(html)) return html.replace(AFTER_VIEWPORT, `$1${region}`);
   // Respaldo: si no hay viewport, insertar tras la apertura de <head>.
@@ -114,8 +131,8 @@ let updated = 0;
 console.log("build:csp — Content-Security-Policy (<meta http-equiv>)");
 for (const file of files) {
   const before = readFileSync(file, "utf8");
-  const after = inject(before);
   const label = relative(ROOT, file).split(sep).join("/");
+  const after = inject(before, label);
   if (after !== before) {
     writeFileSync(file, after);
     updated++;

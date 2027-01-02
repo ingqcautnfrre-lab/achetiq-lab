@@ -57,6 +57,18 @@
   --p-tinta-suave: var(--ambar-900);
 }
 
+/* Quinto pigmento (ene. 2027): Temporizador Pomodoro. */
+.pigmento--licopeno {
+  --p-velo:   var(--licopeno-50);
+  --p-claro:  var(--licopeno-100);
+  --p-luz:    var(--licopeno-300);
+  --p-medio:  var(--licopeno-700);
+  --p-pleno:  var(--licopeno-700);
+  --p-hondo:  var(--licopeno-900);
+  --p-tinta:  #FFFFFF;
+  --p-tinta-suave: var(--licopeno-100);
+}
+
 /* ── 2. A SANGRE ──────────────────────────────────────────────
    La banda llega a los bordes de la ventana y su contenido conserva
    la columna del sitio. `clip` (no `hidden`) evita el desborde de la

@@ -120,6 +120,19 @@
   --ambar-700: #7A4A00;
   --ambar-900: #472A00;
 
+  /* Licopeno (ene. 2027) — quinto pigmento: el carotenoide que da el
+     rojo al tomate («pomodoro»). Identifica al temporizador de estudio.
+     Blanco sobre 700 = 6,2:1; 100 sobre 700 = 4,8:1. Se aparta del
+     rojo de error (matiz 32 frente a 25, y más claro); los errores
+     llevan además texto. */
+  --licopeno-50: #FEF3EF;
+  --licopeno-100: #FBDCD2;
+  --licopeno-300: #F0A58F;
+  --licopeno-600: #C9452A;
+  --licopeno-700: #AE371D;
+  --licopeno-900: #5C1A0B;
+  --licopeno-950: #3B1006;
+
 }
 
 /* Redeclaración autoritativa de primitivas en OKLCH.
