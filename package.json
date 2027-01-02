@@ -13,7 +13,8 @@
     "build": "npm run build:urls && npm run build:jsonld && npm run build:csp && npm run build:css && npm run build:seo",
     "test:sim": "node --test scripts/test-simuladores.mjs",
     "test:fechas": "node --test scripts/test-fechas.mjs",
-    "test:frases": "node --test scripts/test-frases.mjs"
+    "test:frases": "node --test scripts/test-frases.mjs",
+    "test:temporizador": "node --test scripts/test-temporizador.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2"

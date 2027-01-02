@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEC:CSP — generado por scripts/build-csp.mjs · no editar a mano -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://trigger.macrodroid.com; frame-src https://www.google.com; form-action 'self'; upgrade-insecure-requests">
+  <!-- /SEC:CSP -->
+
+  <title>Temporizador Pomodoro - AChETIQ</title>
+  <meta name="description" content="Temporizador Pomodoro para estudiar Ingeniería Química: bloques de estudio y descanso, horas por materia, estadísticas y manual de uso. Los datos quedan en tu dispositivo.">
+
+  <link rel="canonical" href="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos/temporizador">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta name="theme-color" content="#1344A5">
+
+  <link rel="preload" href="../../assets/fonts/hanken-grotesk-400-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/archivo-500-800-expandida.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+
+  <link rel="stylesheet" href="../../assets/css/main.bundle.css">
+  <link rel="stylesheet" href="../../assets/css/temporizador.css">
+
+  <!-- Precarga del camino crítico de fetch (S6): navbar.js pide partial +
+       config recién en DOMContentLoaded; precargarlos arranca esas descargas
+       junto con el HTML y el chrome aparece antes (crossorigin = mismo modo
+       de credenciales que fetch(..., credentials: 'same-origin')). Se suman
+       los JSON de datos que la página consume sobre el primer viewport. -->
+  <link rel="preload" href="../../partials/navbar.html" as="fetch" crossorigin>
+  <link rel="preload" href="../../data/navbar.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../data/plan_academico.json" as="fetch" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AChETIQ">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Temporizador Pomodoro - AChETIQ">
+  <meta property="og:description" content="Temporizador Pomodoro para estudiar Ingeniería Química: bloques de estudio y descanso, horas por materia, estadísticas y manual de uso. Los datos quedan en tu dispositivo.">
+  <meta property="og:url" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos/temporizador">
+  <meta property="og:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Temporizador Pomodoro - AChETIQ">
+  <meta name="twitter:description" content="Temporizador Pomodoro para estudiar Ingeniería Química: bloques de estudio y descanso, horas por materia, estadísticas y manual de uso. Los datos quedan en tu dispositivo.">
+  <meta name="twitter:image" content="https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png">
+  <link rel="modulepreload" href="../../assets/js/loaders.js">
+  <link rel="modulepreload" href="../../assets/js/main.js">
+
+  <!-- SEO:JSON-LD — generado por scripts/build-jsonld.mjs · no editar a mano -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#organization",
+    "name": "Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química",
+    "alternateName": "AChETIQ",
+    "url": "https://ingqcautnfrre-lab.github.io/achetiq-lab/",
+    "logo": "https://ingqcautnfrre-lab.github.io/achetiq-lab/icon-512.png",
+    "image": "https://ingqcautnfrre-lab.github.io/achetiq-lab/assets/img/og-image-achetiq.png",
+    "description": "Asociación civil sin fines de lucro que nuclea a los estudiantes de la carrera de Ingeniería Química de la Universidad Tecnológica Nacional, Facultad Regional Resistencia (UTN FRRe).",
+    "foundingDate": "2009-04-30",
+    "email": "achetiq.resistencia@aneiqa.org",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle French 414",
+      "postalCode": "H3506",
+      "addressLocality": "Resistencia",
+      "addressRegion": "Chaco",
+      "addressCountry": "AR"
+    },
+    "parentOrganization": {
+      "@type": "EducationalOrganization",
+      "name": "Asociación Nacional de Estudiantes de Ingeniería Química y en Alimentos",
+      "alternateName": "ANEIQA",
+      "url": "https://aneiqa.org/"
+    },
+    "sameAs": [
+      "https://www.instagram.com/achetiq/"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#website",
+    "name": "AChETIQ",
+    "alternateName": "Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química",
+    "url": "https://ingqcautnfrre-lab.github.io/achetiq-lab/",
+    "publisher": {
+      "@id": "https://ingqcautnfrre-lab.github.io/achetiq-lab/#organization"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://ingqcautnfrre-lab.github.io/achetiq-lab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Recursos académicos",
+        "item": "https://ingqcautnfrre-lab.github.io/achetiq-lab/pages/recursos"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Temporizador Pomodoro"
+      }
+    ]
+  }
+  </script>
+  <!-- /SEO:JSON-LD -->
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div data-loader="navbar">
+    <noscript>
+      <header class="navbar-fallback">
+        <div class="navbar-fallback__inner">
+          <a class="navbar-fallback__brand" href="../../">AChETIQ</a>
+        </div>
+      </header>
+    </noscript>
+  </div>
+
+  <main id="main-content" class="page con-pigmento pigmento--licopeno temporizador" tabindex="-1" data-temporizador>
+
+    <!-- ════════════════════════════════════════════════════════
+         [1] PORTADA CON EL RELOJ
+         La banda de pigmento (portada.css §4) contiene el reloj: la
+         herramienta se usa sin bajar. En el descanso la banda pasa a
+         otro pigmento. Al pie, la molécula de licopeno se pinta con
+         el avance del bloque (pomodoro.js, «licopeno»).
+         ════════════════════════════════════════════════════════ -->
+    <div class="portada a-sangre tz-banda pigmento--licopeno" id="tz-banda" data-modo="listo">
+      <canvas class="tz-fondo" id="tz-fondo" aria-hidden="true" hidden></canvas>
+      <div class="portada__texto tz-presentacion">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol class="breadcrumbs__list">
+            <li><a href="../../">Inicio</a></li>
+            <li><a href="../recursos">Recursos académicos</a></li>
+            <li aria-current="page">Temporizador Pomodoro</li>
+          </ol>
+        </nav>
+        <header class="page-header">
+          <h1 class="page-header__title">Temporizador Pomodoro</h1>
+          <p class="page-header__lead">
+            Bloques de estudio con descansos y un registro de tus horas por materia. Los datos quedan en tu dispositivo.
+          </p>
+          <p class="tz-presentacion__enlaces"><a href="#manual">Manual de uso</a></p>
+        </header>
+      </div>
+
+      <section class="tz-reloj" aria-labelledby="tz-reloj-titulo">
+        <h2 id="tz-reloj-titulo" class="sr-only">Reloj</h2>
+        <div class="tz-fases" role="group" aria-label="Fase">
+          <button type="button" class="tz-fase" data-fase="estudio" aria-pressed="true">Estudio</button>
+          <button type="button" class="tz-fase" data-fase="corto" aria-pressed="false">Descanso</button>
+          <button type="button" class="tz-fase" data-fase="largo" aria-pressed="false">Descanso largo</button>
+        </div>
+        <p class="tz-digitos" id="tz-digitos" role="timer" aria-live="off" aria-label="25 minutos"><span aria-hidden="true">25:00</span></p>
+        <p class="tz-estado" id="tz-estado"></p>
+        <div class="tz-acciones" id="tz-acciones">
+          <button type="button" class="btn tz-btn tz-btn--pleno" disabled>Empezar</button>
+        </div>
+        <div class="tz-etiquetas">
+          <label class="tz-campo" for="tz-materia">
+            <span class="tz-campo__rotulo">Materia</span>
+            <select id="tz-materia" class="tz-control"><option value="">Sin materia</option></select>
+          </label>
+          <label class="tz-campo" for="tz-tema">
+            <span class="tz-campo__rotulo">Tema (opcional)</span>
+            <input id="tz-tema" class="tz-control" type="text" maxlength="120" autocomplete="off" placeholder="Ej.: Serie 4, ejercicio 2">
+          </label>
+        </div>
+      </section>
+
+      <div class="tz-herramientas">
+        <button type="button" class="tz-icono" id="tz-ocultar" aria-pressed="false" aria-label="Ocultar los números" title="Ocultar los números"></button>
+        <button type="button" class="tz-icono" id="tz-flotar" aria-label="Abrir en una ventana flotante" title="Ventana flotante" hidden></button>
+        <button type="button" class="tz-icono" id="tz-pleno" aria-pressed="false" aria-label="Ver en pantalla completa" title="Pantalla completa"></button>
+      </div>
+
+      <div class="tz-molecula" id="tz-molecula" role="img" aria-label="Avance del bloque, dibujado sobre la molécula de licopeno"></div>
+    </div>
+
+    <div id="tz-anuncio" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div class="loader-error" role="alert">
+        <p class="loader-error__message">
+          El temporizador necesita JavaScript. Activalo para usarlo, o volvé a
+          <a href="../recursos">Recursos académicos</a>.
+        </p>
+      </div>
+    </noscript>
+
+    <!-- ════════════════════════════════════════════════════════
+         [2] RESUMEN DEL DÍA Y CRÉDITO
+         ════════════════════════════════════════════════════════ -->
+    <div class="tz-franja">
+      <dl class="tz-resumen" id="tz-resumen">
+        <div><dt>Hoy</dt><dd id="tz-hoy">0 min</dd></div>
+        <div><dt>Esta semana</dt><dd id="tz-semana">0 min</dd></div>
+        <div><dt>Racha</dt><dd id="tz-racha">0 días</dd></div>
+      </dl>
+      <p class="tz-credito">Un aporte de <strong>Marcos A. Allasia</strong><br><time datetime="2027-01-02">2 de enero de 2027</time></p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════
+         [3] PESTAÑAS
+         Mismo patrón que Seguimiento de Carrera (.seg-tabs).
+         ════════════════════════════════════════════════════════ -->
+    <div class="seg-tabs tz-pestanas" role="tablist" aria-label="Secciones del temporizador">
+      <button type="button" class="seg-tabs__tab" role="tab" id="tab-registro" data-panel="registro" aria-controls="registro" aria-selected="true">Registro</button>
+      <button type="button" class="seg-tabs__tab" role="tab" id="tab-estadisticas" data-panel="estadisticas" aria-controls="estadisticas" aria-selected="false" tabindex="-1">Estadísticas</button>
+      <button type="button" class="seg-tabs__tab" role="tab" id="tab-ajustes" data-panel="ajustes" aria-controls="ajustes" aria-selected="false" tabindex="-1">Ajustes</button>
+      <button type="button" class="seg-tabs__tab" role="tab" id="tab-manual" data-panel="manual" aria-controls="manual" aria-selected="false" tabindex="-1">Manual de uso</button>
+    </div>
+
+    <!-- Registro: sesiones del día elegido -->
+    <section class="tz-panel" id="registro" role="tabpanel" aria-labelledby="tab-registro">
+      <div class="tz-panel__cabeza">
+        <div class="tz-dia">
+          <button type="button" class="tz-flecha" id="tz-dia-antes" aria-label="Día anterior"></button>
+          <h2 class="tz-titulo" id="tz-dia-titulo">Hoy</h2>
+          <button type="button" class="tz-flecha" id="tz-dia-despues" aria-label="Día siguiente"></button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="tz-anotar">Anotar estudio</button>
+      </div>
+      <div id="tz-sesiones"></div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="tz-panel" id="estadisticas" role="tabpanel" aria-labelledby="tab-estadisticas" hidden>
+      <div class="tz-panel__cabeza">
+        <h2 class="tz-titulo">Estadísticas</h2>
+        <div class="tz-segmento" id="tz-rango" role="group" aria-label="Período">
+          <button type="button" data-dias="7" aria-pressed="false">7 días</button>
+          <button type="button" data-dias="30" aria-pressed="true">30 días</button>
+          <button type="button" data-dias="90" aria-pressed="false">90 días</button>
+          <button type="button" data-dias="0" aria-pressed="false">Todo</button>
+        </div>
+      </div>
+      <div id="tz-graficos"></div>
+    </section>
+
+    <!-- Ajustes: se guardan al cambiarlos -->
+    <section class="tz-panel" id="ajustes" role="tabpanel" aria-labelledby="tab-ajustes" hidden>
+      <div class="tz-panel__cabeza">
+        <h2 class="tz-titulo">Ajustes</h2>
+        <p class="tz-nota">Se guardan solos en este navegador.</p>
+      </div>
+      <form class="tz-ajustes" id="tz-ajustes" novalidate>
+        <fieldset class="tz-grupo">
+          <legend>Tiempos</legend>
+          <div class="tz-segmento tz-ritmos" id="tz-ritmos" role="group" aria-label="Ritmos sugeridos">
+            <button type="button" data-ritmo="25,5,15">25 / 5</button>
+            <button type="button" data-ritmo="50,10,20">50 / 10</button>
+            <button type="button" data-ritmo="60,10,25">60 / 10</button>
+          </div>
+          <div class="tz-cuatro">
+            <label>Estudio <span class="tz-unidad"><input class="form__input" type="number" inputmode="numeric" name="estudio" min="1" max="180" step="1"> min</span></label>
+            <label>Descanso <span class="tz-unidad"><input class="form__input" type="number" inputmode="numeric" name="corto" min="1" max="60" step="1"> min</span></label>
+            <label>Descanso largo <span class="tz-unidad"><input class="form__input" type="number" inputmode="numeric" name="largo" min="1" max="120" step="1"> min</span></label>
+            <label>Largo cada <span class="tz-unidad"><input class="form__input" type="number" inputmode="numeric" name="cada" min="2" max="8" step="1"> bloques</span></label>
+          </div>
+          <label class="tz-interruptor"><input type="checkbox" name="cronometro"><span><strong>Cronómetro</strong>El estudio cuenta hacia arriba, sin límite. Los descansos siguen igual.</span></label>
+          <label class="tz-interruptor"><input type="checkbox" name="encadenar"><span><strong>Encadenar bloques y descansos</strong>Cada fase empieza sola cuando termina la anterior.</span></label>
+        </fieldset>
+
+        <fieldset class="tz-grupo">
+          <legend>Meta diaria</legend>
+          <label class="tz-meta" for="tz-meta">Horas de estudio por día
+            <span class="tz-unidad"><input class="form__input" id="tz-meta" type="number" inputmode="decimal" min="0" max="16" step="0.5" placeholder="Sin meta"> h</span></label>
+        </fieldset>
+
+        <fieldset class="tz-grupo">
+          <legend>Avisos</legend>
+          <div class="tz-sonidos">
+            <label for="tz-sonido-estudio">Al terminar el estudio</label>
+            <select class="form__input" id="tz-sonido-estudio" name="sonidoEstudio"></select>
+            <button type="button" class="btn btn-secondary" data-probar="sonidoEstudio">Probar</button>
+            <label for="tz-sonido-descanso">Al terminar el descanso</label>
+            <select class="form__input" id="tz-sonido-descanso" name="sonidoDescanso"></select>
+            <button type="button" class="btn btn-secondary" data-probar="sonidoDescanso">Probar</button>
+            <label for="tz-volumen">Volumen</label>
+            <input class="tz-deslizador" id="tz-volumen" type="range" name="volumen" min="0" max="100" step="5">
+            <output for="tz-volumen" id="tz-volumen-valor">70 %</output>
+          </div>
+          <p class="tz-linea"><span id="tz-audio-nombre">Audio propio: ninguno.</span>
+            <button type="button" class="btn btn-secondary" id="tz-audio-elegir">Elegir audio</button>
+            <button type="button" class="btn seg-btn-ghost" id="tz-audio-quitar" hidden>Quitar</button>
+            <input type="file" id="tz-audio" accept="audio/*" class="sr-only" tabindex="-1" aria-hidden="true"></p>
+          <label class="tz-interruptor"><input type="checkbox" name="repetir"><span><strong>Sonar hasta que lo detenga</strong>Repite el sonido, como máximo cinco minutos.</span></label>
+          <label class="tz-interruptor"><input type="checkbox" name="notificar"><span><strong>Notificación del sistema</strong>Un aviso en pantalla aunque estés en otra ventana. En computadoras; el navegador pide permiso.</span></label>
+          <label class="tz-interruptor"><input type="checkbox" name="pantalla"><span><strong>Mantener la pantalla encendida</strong>Mientras el reloj corre. Conviene en el teléfono: con la pantalla bloqueada el sonido puede no salir.</span></label>
+        </fieldset>
+
+        <fieldset class="tz-grupo">
+          <legend>Pantalla</legend>
+          <div class="tz-colores" role="radiogroup" aria-label="Color del estudio" id="tz-colores">
+            <label class="pigmento--licopeno"><input type="radio" name="color" value="licopeno"><span>Licopeno</span></label>
+            <label class="pigmento--cobalto"><input type="radio" name="color" value="cobalto"><span>Cobalto</span></label>
+            <label class="pigmento--mauveina"><input type="radio" name="color" value="mauveina"><span>Mauveína</span></label>
+            <label class="pigmento--viridian"><input type="radio" name="color" value="viridian"><span>Viridian</span></label>
+            <label class="pigmento--ambar"><input type="radio" name="color" value="ambar"><span>Ámbar</span></label>
+          </div>
+          <label class="tz-interruptor"><input type="checkbox" name="ocultar"><span><strong>Ocultar los números</strong>Queda solo el avance sobre la molécula, para no estar pendiente del reloj.</span></label>
+          <p class="tz-linea"><span id="tz-fondo-nombre">Imagen para la pantalla completa: ninguna.</span>
+            <button type="button" class="btn btn-secondary" id="tz-fondo-elegir">Elegir imagen</button>
+            <button type="button" class="btn seg-btn-ghost" id="tz-fondo-quitar" hidden>Quitar</button>
+            <input type="file" id="tz-fondo-archivo" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true"></p>
+          <label class="tz-interruptor"><input type="checkbox" name="atajos"><span><strong>Atajos de teclado</strong>Espacio, S, N, F y O. Están explicados en el manual.</span></label>
+        </fieldset>
+
+        <fieldset class="tz-grupo">
+          <legend>Tus datos</legend>
+          <div class="tz-botonera">
+            <button type="button" class="btn btn-secondary" id="tz-exportar">Descargar registro (CSV)</button>
+            <button type="button" class="btn btn-secondary" id="tz-importar">Importar registro</button>
+            <button type="button" class="btn seg-btn-ghost" id="tz-borrar">Borrar registro</button>
+            <input type="file" id="tz-importar-archivo" accept=".csv,text/csv" class="sr-only" tabindex="-1" aria-hidden="true">
+          </div>
+          <p class="tz-nota">AChETIQ no recibe estos datos. Si borrás los datos del navegador, se pierden: descargá el registro cada tanto.</p>
+        </fieldset>
+
+        <details class="tz-grupo tz-avanzado" id="tz-telefono">
+          <summary>Aviso en un teléfono Android con MacroDroid (avanzado)</summary>
+          <p class="tz-nota">Al terminar, el temporizador abre las direcciones que cargues acá y MacroDroid hace sonar tu teléfono. <a href="#manual-telefono">Cómo se configura</a>.</p>
+          <label class="form__field">Dirección para sonar
+            <input class="form__input" type="url" name="telInicio" placeholder="https://trigger.macrodroid.com/…" autocomplete="off" spellcheck="false"></label>
+          <label class="form__field">Dirección para detener (opcional)
+            <input class="form__input" type="url" name="telParar" placeholder="https://trigger.macrodroid.com/…" autocomplete="off" spellcheck="false"></label>
+          <p class="form__error" id="tz-tel-error" role="alert" hidden></p>
+          <label class="tz-interruptor"><input type="checkbox" name="telEstudio"><span><strong>Avisar al terminar el estudio</strong></span></label>
+          <label class="tz-interruptor"><input type="checkbox" name="telDescanso"><span><strong>Avisar al terminar el descanso</strong></span></label>
+          <button type="button" class="btn btn-secondary" id="tz-tel-probar">Probar en el teléfono</button>
+        </details>
+      </form>
+    </section>
+
+    <!-- Manual de uso -->
+    <section class="tz-panel tz-manual" id="manual" role="tabpanel" aria-labelledby="tab-manual" hidden>
+      <div class="tz-manual__marco">
+        <nav class="tz-manual__indice" aria-label="Contenido del manual">
+          <ol>
+            <li><a href="#manual-empezar">Empezar en un minuto</a></li>
+            <li><a href="#manual-tecnica">Qué es la técnica</a></li>
+            <li><a href="#manual-reloj">El reloj y sus botones</a></li>
+            <li><a href="#manual-fin">Cuando termina un bloque</a></li>
+            <li><a href="#manual-guias">En las series resueltas</a></li>
+            <li><a href="#manual-registro">Registro</a></li>
+            <li><a href="#manual-estadisticas">Estadísticas</a></li>
+            <li><a href="#manual-ajustes">Ajustes</a></li>
+            <li><a href="#manual-pantalla">Pantalla completa y ventana flotante</a></li>
+            <li><a href="#manual-teclado">Atajos de teclado</a></li>
+            <li><a href="#manual-telefono">En el teléfono</a></li>
+            <li><a href="#manual-datos">Tus datos</a></li>
+            <li><a href="#manual-problemas">Si algo no funciona</a></li>
+            <li><a href="#manual-fuentes">Crédito y fuentes</a></li>
+          </ol>
+        </nav>
+
+        <div class="tz-manual__texto">
+          <section id="manual-empezar">
+            <h3>Empezar en un minuto</h3>
+            <ol>
+              <li>Elegí la materia y, si querés, escribí el tema. Se puede hacer también con el reloj en marcha.</li>
+              <li>Pulsá <strong>Empezar</strong>. El reloj cuenta 25 minutos de estudio.</li>
+              <li>Cuando suena, pulsá <strong>Descansar 5 min</strong> y levantate de la silla.</li>
+              <li>Repetí. Después de cuatro bloques, el descanso es de 15 minutos.</li>
+            </ol>
+            <p>No hace falta dejar esta página a la vista. Podés recorrer el sitio, abrir una guía o cerrar la pestaña: al volver, el reloj marca lo que corresponde.</p>
+          </section>
+
+          <section id="manual-tecnica">
+            <h3>Qué es la técnica Pomodoro</h3>
+            <p>Francesco Cirillo la ideó a fines de la década de 1980, cuando era estudiante, con un reloj de cocina en forma de tomate (<em>pomodoro</em>, en italiano). Se estudia una sola cosa por vez, en bloques de 25 minutos separados por pausas de 5, con una pausa larga de 15 a 30 minutos cada cuatro bloques. Lo que aparece en el medio, un mensaje o una idea, se anota y espera a la pausa.</p>
+            <h4>Lo que se sabe</h4>
+            <p>En un estudio con 87 universitarios, quienes hicieron pausas fijas informaron menos cansancio y menos distracción que quienes descansaban cuando querían, y avanzaron algo parecido en menos tiempo <a href="#manual-fuente-1">[1]</a>. Otro, con 94 estudiantes y dos horas de trabajo, no encontró una técnica mejor que las demás, y con Pomodoro la motivación bajó y el cansancio creció más rápido que con pausas libres <a href="#manual-fuente-2">[2]</a>.</p>
+            <p>Los tiempos no son una regla. Si un ejercicio de Transferencia te pide una hora seguida, probá 50/10, 60/10 o el cronómetro, y quedate con lo que te rinda.</p>
+          </section>
+
+          <section id="manual-reloj">
+            <h3>El reloj y sus botones</h3>
+            <figure class="tz-figura">
+              <picture>
+                <source media="(max-width: 639px)" srcset="../../assets/img/temporizador/reloj-telefono.webp" width="780" height="1462">
+                <img src="../../assets/img/temporizador/reloj.webp" width="1600" height="818" loading="lazy" decoding="async" alt="Reloj del temporizador con un bloque de estudio en marcha y ocho partes numeradas, que se explican debajo.">
+              </picture>
+              <figcaption>El temporizador con un bloque en marcha.</figcaption>
+            </figure>
+            <dl>
+              <div><dt>1. Fase</dt><dd>Estudio, descanso o descanso largo. Cambia sola al avanzar; también podés elegirla. Si había estudio en curso, se registra antes de cambiar.</dd></div>
+              <div><dt>2. Tiempo</dt><dd>Lo que falta. Debajo, qué bloque es y a qué hora termina.</dd></div>
+              <div><dt>3. Pausar</dt><dd>Detiene la cuenta sin perder lo hecho. El tiempo en pausa no suma.</dd></div>
+              <div><dt>4. Terminar</dt><dd>Cierra el bloque antes de tiempo, registra lo estudiado y deja listo el descanso. Un bloque cortado no cuenta para el descanso largo.</dd></div>
+              <div><dt>5. Descartar</dt><dd>Anula el bloque y no registra nada. Si fue sin querer, pulsá <strong>Recuperar lo descartado</strong>, que queda a la vista hasta tu próximo movimiento.</dd></div>
+              <div><dt>6. Materia y tema</dt><dd>Con esto se arman las estadísticas. Están las materias del Plan 2023, y <strong>Agregar otra…</strong> suma cualquiera.</dd></div>
+              <div><dt>7. Herramientas</dt><dd>Ocultar los números, abrir la <a href="#manual-pantalla">ventana flotante</a> y ver en pantalla completa.</dd></div>
+              <div><dt>8. Avance</dt><dd>La molécula se pinta a medida que pasa el tiempo. Es el licopeno, C₄₀H₅₆, el pigmento que le da el rojo al tomate.</dd></div>
+            </dl>
+            <p>Las sesiones de menos de un minuto no se registran.</p>
+          </section>
+
+          <section id="manual-fin">
+            <h3>Cuando termina un bloque</h3>
+            <p>Suena el aviso y el título de la pestaña cambia a «Terminó». El reloj espera tu decisión:</p>
+            <ul>
+              <li><strong>Descansar:</strong> registra el bloque y empieza la pausa.</li>
+              <li><strong>+5 min:</strong> agrega cinco minutos para cerrar una cuenta o un párrafo.</li>
+              <li><strong>Seguir de largo:</strong> continúa contando hacia arriba, sin límite, sobre el mismo bloque. Sirve cuando estás concentrado y cortar sería peor.</li>
+              <li><strong>Silenciar:</strong> apaga el sonido y deja la decisión para después.</li>
+            </ul>
+            <p>Si preferís no decidir cada vez, activá <strong>Encadenar bloques y descansos</strong> en <a href="#ajustes">Ajustes</a>.</p>
+          </section>
+
+          <section id="manual-guias">
+            <h3>En las series resueltas</h3>
+            <p>Todas las guías traen el mismo temporizador. Abrí una desde <a href="series-resueltas">Series Resueltas</a> y pulsá <strong>Estudiar con temporizador</strong> en la portada, o el reloj de la barra superior.</p>
+            <figure class="tz-figura">
+              <picture>
+                <source media="(max-width: 639px)" srcset="../../assets/img/temporizador/guia-telefono.webp" width="780" height="1120">
+                <img src="../../assets/img/temporizador/guia.webp" width="1600" height="883" loading="lazy" decoding="async" alt="Guía de Ingeniería de las Reacciones Químicas con el panel del temporizador abierto debajo de la barra superior.">
+              </picture>
+              <figcaption>El panel del temporizador, abierto en un ejercicio de una guía.</figcaption>
+            </figure>
+            <ul>
+              <li>La materia se completa sola. También el tema: anota el ejercicio en el que empezás y los que leas después por más de un minuto.</li>
+              <li>Mientras leés, el tiempo queda en la barra. Al terminar el bloque se abre el panel con las opciones.</li>
+              <li>Es el mismo reloj que el de esta página: lo que empieza en la guía sigue acá y queda en el mismo registro.</li>
+              <li>Si descargaste la guía y la abrís desde tu computadora, funciona sin conexión, pero con un registro aparte. Para sumarlo, pulsá <strong>Descargar registro</strong> en el panel y después importalo desde <a href="#ajustes">Ajustes</a>.</li>
+            </ul>
+          </section>
+
+          <section id="manual-registro">
+            <h3>Registro</h3>
+            <p>Muestra las sesiones de cada día. Con las flechas pasás de un día a otro.</p>
+            <ul>
+              <li><strong>Corregir:</strong> el lápiz permite cambiar la materia y el tema, o eliminar la sesión.</li>
+              <li><strong>Anotar estudio:</strong> agrega lo que hiciste sin el temporizador, por ejemplo en la biblioteca. Indicá el día, la hora de inicio y los minutos.</li>
+            </ul>
+            <p>Si una sesión cruza la medianoche, cada parte suma en su día.</p>
+          </section>
+
+          <section id="manual-estadisticas">
+            <h3>Estadísticas</h3>
+            <p>Arriba se elige el período: 7, 30 o 90 días, o todo. Rige para todos los gráficos menos el calendario, que muestra las últimas semanas.</p>
+            <figure class="tz-figura">
+              <picture>
+                <source media="(max-width: 639px)" srcset="../../assets/img/temporizador/estadisticas-telefono.webp" width="780" height="1678">
+                <img src="../../assets/img/temporizador/estadisticas.webp" width="1600" height="1328" loading="lazy" decoding="async" alt="Pestaña Estadísticas con el total del período, el promedio por día, la semana, la racha, las horas por día y el calendario.">
+              </picture>
+              <figcaption>Estadísticas de 30 días, con datos de ejemplo.</figcaption>
+            </figure>
+            <dl>
+              <div><dt>Promedio por día</dt><dd>El total del período dividido por todos sus días, también los días sin estudio. Por eso es menor de lo que uno recuerda.</dd></div>
+              <div><dt>Esta semana</dt><dd>De lunes a hoy, comparada con la semana anterior completa.</dd></div>
+              <div><dt>Racha</dt><dd>Días seguidos con al menos un minuto de estudio. Hoy no la corta hasta que termine el día.</dd></div>
+              <div><dt>Calendario</dt><dd>Un cuadrado por día, más oscuro cuanto más estudiaste. Pulsá uno para abrir su registro.</dd></div>
+              <div><dt>Promedio por día de la semana</dt><dd>Cuánto estudiás, en promedio, cada lunes, cada martes, y así.</dd></div>
+              <div><dt>A qué hora estudiás</dt><dd>Reparte el tiempo en la hora en que ocurrió. Ayuda a ver cuándo rendís más.</dd></div>
+            </dl>
+            <p><strong>Ver los datos</strong>, debajo de cada gráfico, abre la tabla. <strong>Guardar resumen como imagen</strong> arma una placa con el total y las materias del período.</p>
+          </section>
+
+          <section id="manual-ajustes">
+            <h3>Ajustes</h3>
+            <p>Se guardan al cambiarlos. Si hay un bloque en marcha, los tiempos nuevos rigen desde el próximo.</p>
+            <dl>
+              <div><dt>Tiempos</dt><dd>25/5, 50/10 o 60/10 de un toque, o los minutos que quieras. «Largo cada» define cuántos bloques completos hacen falta para el descanso largo.</dd></div>
+              <div><dt>Cronómetro</dt><dd>El estudio cuenta hacia arriba y termina cuando vos decidís. Si cerrás todo y volvés más tarde, el temporizador pregunta si ese tiempo fue de estudio.</dd></div>
+              <div><dt>Encadenar</dt><dd>Al terminar una fase empieza la otra, sin esperar. El aviso suena una sola vez.</dd></div>
+              <div><dt>Meta diaria</dt><dd>Cuántas horas querés estudiar por día. Aparece junto a «Hoy» y como una línea en el gráfico por día.</dd></div>
+              <div><dt>Sonidos</dt><dd>Cinco para elegir, uno al terminar el estudio y otro al terminar el descanso, o un audio tuyo de hasta 8 MB. Con «Silencio», el resto de los avisos sigue activo.</dd></div>
+              <div><dt>Sonar hasta que lo detenga</dt><dd>Repite el sonido durante cinco minutos como máximo.</dd></div>
+              <div><dt>Notificación del sistema</dt><dd>Un aviso de la computadora aunque estés en otro programa. El navegador pide permiso la primera vez.</dd></div>
+              <div><dt>Mantener la pantalla encendida</dt><dd>Evita que se apague mientras el reloj corre.</dd></div>
+              <div><dt>Color</dt><dd>El del reloj durante el estudio. El descanso usa otro, para que se note de lejos.</dd></div>
+              <div><dt>Ocultar los números</dt><dd>Deja solo el avance, para no estar pendiente de los minutos.</dd></div>
+            </dl>
+          </section>
+
+          <section id="manual-pantalla">
+            <h3>Pantalla completa y ventana flotante</h3>
+            <p>En <strong>pantalla completa</strong> queda solo el reloj. Se sale con <kbd>Esc</kbd> o con el mismo botón. En Ajustes podés cargar una imagen tuya como fondo: se guarda en tu dispositivo y se oscurece para que los números se lean.</p>
+            <p>La <strong>ventana flotante</strong> es un reloj pequeño que queda siempre delante de los demás programas, útil mientras leés un PDF o hacés cuentas en una planilla. Funciona en computadoras, con una versión reciente de Chrome, Edge, Opera o Firefox. Donde no se puede usar, el botón no aparece.</p>
+          </section>
+
+          <section id="manual-teclado">
+            <h3>Atajos de teclado</h3>
+            <p>Funcionan en esta página, mientras no estés escribiendo en un campo.</p>
+            <table>
+              <thead><tr><th scope="col">Tecla</th><th scope="col">Qué hace</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><kbd>Espacio</kbd></th><td>El botón principal: empezar, pausar, seguir o descansar.</td></tr>
+                <tr><th scope="row"><kbd>N</kbd></th><td>Termina la fase y prepara la siguiente.</td></tr>
+                <tr><th scope="row"><kbd>S</kbd></th><td>Silencia el aviso.</td></tr>
+                <tr><th scope="row"><kbd>F</kbd></th><td>Entra y sale de la pantalla completa.</td></tr>
+                <tr><th scope="row"><kbd>O</kbd></th><td>Oculta o muestra los números.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="manual-telefono">
+            <h3>En el teléfono</h3>
+            <p>Con la pantalla bloqueada, el teléfono puede frenar al navegador y el aviso sonar tarde o no sonar. La cuenta no se pierde, pero para oírlo a tiempo activá <strong>Mantener la pantalla encendida</strong>, dejá el temporizador a la vista y conectá el cargador si vas a estudiar varias horas.</p>
+            <h4>Que suene tu Android cuando estudiás en la computadora</h4>
+            <p>MacroDroid es una aplicación que ejecuta acciones en el teléfono. Con ella, el temporizador de la computadora hace sonar tu Android aunque esté bloqueado. Es opcional y se configura una vez. Los nombres de los menús pueden variar según la versión.</p>
+            <ol>
+              <li>Instalá MacroDroid desde Google Play y creá una macro nueva.</li>
+              <li>Como disparador elegí <strong>Webhook (URL)</strong> y escribí un identificador, por ejemplo <em>pomodoro-suena</em>. MacroDroid muestra una dirección que empieza con <em>https://trigger.macrodroid.com/</em>.</li>
+              <li>Como acción elegí la que reproduce un sonido o una alarma. Guardá la macro y dejala activada.</li>
+              <li>Copiá la dirección completa y pegala en Ajustes, en <strong>Aviso en un teléfono Android</strong>, como «Dirección para sonar».</li>
+              <li>Opcional: creá otra macro, con otro identificador, que detenga el sonido, y cargá su dirección como «Dirección para detener». Se usa al pulsar Silenciar o al pasar a la fase siguiente.</li>
+              <li>Pulsá <strong>Probar en el teléfono</strong> y marcá cuándo querés que avise.</li>
+            </ol>
+            <p>El aviso sale de esta página o de una guía: dejá alguna de las dos abierta. El teléfono necesita conexión y los servicios de Google. Si no suena, revisá que el ahorro de batería no esté frenando a MacroDroid.</p>
+            <p><strong>Esa dirección es personal:</strong> quien la tenga puede hacer sonar tu teléfono. No la compartas ni la muestres en una captura. Si se filtró, generá un identificador nuevo del dispositivo en MacroDroid y las direcciones viejas dejan de funcionar.</p>
+          </section>
+
+          <section id="manual-datos">
+            <h3>Tus datos</h3>
+            <p>El registro, los ajustes, el audio y la imagen quedan en el navegador que estás usando. AChETIQ no los recibe. Por eso no pasan solos de la computadora al teléfono ni de un navegador a otro.</p>
+            <ul>
+              <li><strong>Descargar registro</strong> guarda un archivo CSV, que se abre con Excel o con Hojas de cálculo.</li>
+              <li><strong>Importar registro</strong> lo carga en otro dispositivo. Podés sumarlo al que ya tenés, sin repetir sesiones, o reemplazarlo. También acepta los archivos de la primera versión de Marcos.</li>
+              <li>Si borrás los datos de navegación, el registro se pierde. Safari, además, puede borrarlo si pasan siete días de uso sin que entres al sitio. Descargalo cada tanto.</li>
+            </ul>
+          </section>
+
+          <section id="manual-problemas">
+            <h3>Si algo no funciona</h3>
+            <dl>
+              <div><dt>No sonó</dt><dd>Revisá el volumen del equipo y el de Ajustes, y que la pestaña no esté silenciada. Los navegadores permiten el sonido recién después de un clic en la página: si la recargaste, tocá cualquier parte.</dd></div>
+              <div><dt>No llegan las notificaciones</dt><dd>Abrí los permisos del sitio, en el ícono junto a la dirección, y permitilas. Revisá también que la computadora no esté en modo «No molestar». En los teléfonos no están disponibles.</dd></div>
+              <div><dt>Empecé y me fui</dt><dd>Pulsá <strong>Descartar</strong>. Si el bloque ya se registró, eliminalo con el lápiz en Registro.</dd></div>
+              <div><dt>Tengo varias pestañas abiertas</dt><dd>Comparten el mismo reloj. Suena una sola, la última que usaste.</dd></div>
+              <div><dt>No veo mis horas</dt><dd>Fijate si estás en otro navegador o en una ventana privada.</dd></div>
+            </dl>
+          </section>
+
+          <section id="manual-fuentes">
+            <h3>Crédito y fuentes</h3>
+            <p>El temporizador nació de un aporte de <strong>Marcos A. Allasia</strong> a AChETIQ, el 2 de enero de 2027. Son suyos la idea y la primera versión, con las estadísticas por materia, el calendario, la opción de seguir de largo y el aviso al teléfono. AChETIQ lo adaptó al sitio y a las guías.</p>
+            <ol class="tz-fuentes">
+              <li id="manual-fuente-1">F. Biwer, W. Wiradhany, M. G. A. oude Egbrink y A. B. H. de Bruin, «Understanding effort regulation: Comparing ‘Pomodoro’ breaks and self‐regulated breaks», <em>British Journal of Educational Psychology</em>, 93 (S2), 353-367, 2023. <a href="https://pubmed.ncbi.nlm.nih.gov/36859717/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+              <li id="manual-fuente-2">E. J. C. Smits, N. Wenzel y A. de Bruin, «Investigating the Effectiveness of Self-Regulated, Pomodoro, and Flowtime Break-Taking Techniques Among Students», <em>Behavioral Sciences</em>, 15 (7), 861, 2025. <a href="https://doi.org/10.3390/bs15070861" target="_blank" rel="noopener noreferrer">doi.org/10.3390/bs15070861</a>.</li>
+              <li>«Webhook (URL)», documentación de MacroDroid. <a href="https://macrodroidforum.com/wiki/index.php/Trigger:_Webhook_(URL)" target="_blank" rel="noopener noreferrer">macrodroidforum.com</a>.</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="tz-dialogo" id="tz-dialogo" aria-labelledby="tz-dialogo-titulo"></dialog>
+
+  </main>
+
+  <div data-loader="footer">
+    <noscript>
+      <footer class="footer-fallback" role="contentinfo">
+        <div class="footer-fallback__inner">
+          <p>© 2026 Asociación Chaqueña de Estudiantes Tecnológicos de Ingeniería Química · UTN FRRe</p>
+        </div>
+      </footer>
+    </noscript>
+  </div>
+
+  <div class="loader loader--overlay loader--msg-bottom" id="global-loader"
+       role="status" aria-live="polite" hidden>
+    <div class="loader__dots">
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+      <span class="loader__dot safe-motion"></span>
+    </div>
+    <p class="loader__message">Cargando…</p>
+  </div>
+
+  <script src="../../assets/js/loader.js" defer></script>
+  <script src="../../assets/js/fechas-especiales.js" defer></script>
+  <script src="../../assets/js/navbar.js" defer></script>
+  <script src="../../assets/js/footer.js" defer></script>
+  <script src="../../assets/js/pomodoro.js" defer></script>
+  <script src="../../assets/js/temporizador.js" defer></script>
+  <script type="module" src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -90,6 +90,10 @@
 /* fichas.css — titulares de sección, enlace con flecha y fichas
    ilustradas (portada y hub de Recursos). */
 @import url('fichas.css');
+
+/* Píldora del temporizador: visible en cualquier página mientras hay
+   un bloque en marcha (assets/js/temporizador-pildora.js). */
+@import url('temporizador-pildora.css');
 /* recursos.css — hoja de PÁGINA de la familia E05 (hub + apuntes).
    Va tras los componentes (cards.css, nav-secondary.css, states.css)
    para componer el índice de servicios y la barra de filtro por

@@ -55,6 +55,7 @@
 .ficha:nth-child(2) { --index: 1; }
 .ficha:nth-child(3) { --index: 2; }
 .ficha:nth-child(4) { --index: 3; }
+.ficha:nth-child(5) { --index: 4; }
 .ficha__enlace {
   position: relative;
   display: flex;
@@ -84,6 +85,7 @@
   .ficha--simulaciones { grid-column: span 5; }
   .ficha--seguimiento { grid-column: span 5; }
   .ficha--series { grid-column: span 7; }
+  .ficha--temporizador { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) {
   .ficha--apuntes .ficha__arte, .ficha--simulaciones .ficha__arte { min-height: 300px; }
@@ -143,6 +145,13 @@
   .ficha__enlace:hover .arte-ecuacion span:nth-child(4) { transform: translateY(-6px); transition-delay: 70ms; }
   .ficha__enlace:hover .arte-ecuacion span:nth-child(5) { transform: translateY(-6px); transition-delay: 140ms; }
 }
+
+/* 4.5 Temporizador: la molécula de licopeno, que en la herramienta se
+   pinta con el avance del bloque (pomodoro.js, «licopeno»). */
+.ficha--temporizador .ficha__arte { min-height: 0; padding-block: var(--space-4); }
+.arte-licopeno { width: 100%; height: auto; }
+.arte-licopeno path { stroke: var(--p-medio); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+@media (min-width: 700px) { .arte-licopeno path { stroke-width: 2.4; } }
 
 /* La escalera de etapas se traza al entrar en pantalla y otra vez al
    señalar la ficha. */
