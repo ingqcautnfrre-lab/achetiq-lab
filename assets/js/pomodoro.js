@@ -492,6 +492,7 @@
      opciones
        origen     'sitio' | 'guia'
        latido     dirección del trabajador que marca el paso (opcional)
+       telefono   false donde la política de seguridad no admite el pedido a MacroDroid
        alCambiar  función(motor) tras cada cambio de estado o de datos
        alPasar    función(motor) cuatro veces por segundo, mientras corre
        alAvisar   función(motor, fase) cuando termina una cuenta
@@ -614,7 +615,7 @@
 
     function termino(e, tarde, mudo) {
       var a = M.ajustes, estudio = e.fase === 'estudio', reciente = tarde < MIN;
-      if (estudio ? a.telEstudio : a.telDescanso) { if (reciente) { llamar(a.telInicio); e = copiar(e, { tel: true }); } }
+      if (op.telefono !== false && (estudio ? a.telEstudio : a.telDescanso)) { if (reciente) { llamar(a.telInicio); e = copiar(e, { tel: true }); } }
       /* Encadenar: solo si se está ahí; tras una ausencia, espera. */
       if (a.encadenar && reciente && !mudo) {
         var r = siguiente(e, M.ahora(), a);
@@ -644,7 +645,7 @@
     }
     /* Aviso al teléfono (MacroDroid): pedido simple, sin datos ni respuesta. */
     function llamar(url) {
-      if (!RE_TELEFONO.test(url || '') || !raiz.fetch) return;
+      if (op.telefono === false || !RE_TELEFONO.test(url || '') || !raiz.fetch) return;
       raiz.fetch(url, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(function () { /* sin conexión */ });
     }
     M.llamar = llamar;

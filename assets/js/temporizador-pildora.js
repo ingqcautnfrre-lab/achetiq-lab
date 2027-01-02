@@ -58,7 +58,7 @@
   }
 
   P.crearMotor({
-    origen: 'sitio',
+    origen: 'sitio', telefono: false,
     latido: BASE.resolve('assets/js/pomodoro-latido.js'),
     icono: BASE.resolve('icon-192.png'),
     alCambiar: cambiar, alPasar: pasar,

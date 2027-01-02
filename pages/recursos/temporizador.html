@@ -232,7 +232,7 @@
     </div>
 
     <!-- Registro: sesiones del día elegido -->
-    <section class="tz-panel" id="registro" role="tabpanel" aria-labelledby="tab-registro" tabindex="0">
+    <section class="tz-panel" id="registro" role="tabpanel" aria-labelledby="tab-registro">
       <div class="tz-panel__cabeza">
         <div class="tz-dia">
           <button type="button" class="tz-flecha" id="tz-dia-antes" aria-label="Día anterior"></button>
@@ -245,7 +245,7 @@
     </section>
 
     <!-- Estadísticas -->
-    <section class="tz-panel" id="estadisticas" role="tabpanel" aria-labelledby="tab-estadisticas" tabindex="0" hidden>
+    <section class="tz-panel" id="estadisticas" role="tabpanel" aria-labelledby="tab-estadisticas" hidden>
       <div class="tz-panel__cabeza">
         <h2 class="tz-titulo">Estadísticas</h2>
         <div class="tz-segmento" id="tz-rango" role="group" aria-label="Período">
@@ -259,7 +259,7 @@
     </section>
 
     <!-- Ajustes: se guardan al cambiarlos -->
-    <section class="tz-panel" id="ajustes" role="tabpanel" aria-labelledby="tab-ajustes" tabindex="0" hidden>
+    <section class="tz-panel" id="ajustes" role="tabpanel" aria-labelledby="tab-ajustes" hidden>
       <div class="tz-panel__cabeza">
         <h2 class="tz-titulo">Ajustes</h2>
         <p class="tz-nota">Se guardan solos en este navegador.</p>
@@ -354,8 +354,217 @@
     </section>
 
     <!-- Manual de uso -->
-    <section class="tz-panel tz-manual" id="manual" role="tabpanel" aria-labelledby="tab-manual" tabindex="0" hidden>
-<!--MANUAL-->
+    <section class="tz-panel tz-manual" id="manual" role="tabpanel" aria-labelledby="tab-manual" hidden>
+      <div class="tz-manual__marco">
+        <nav class="tz-manual__indice" aria-label="Contenido del manual">
+          <ol>
+            <li><a href="#manual-empezar">Empezar en un minuto</a></li>
+            <li><a href="#manual-tecnica">Qué es la técnica</a></li>
+            <li><a href="#manual-reloj">El reloj y sus botones</a></li>
+            <li><a href="#manual-fin">Cuando termina un bloque</a></li>
+            <li><a href="#manual-guias">En las series resueltas</a></li>
+            <li><a href="#manual-registro">Registro</a></li>
+            <li><a href="#manual-estadisticas">Estadísticas</a></li>
+            <li><a href="#manual-ajustes">Ajustes</a></li>
+            <li><a href="#manual-pantalla">Pantalla completa y ventana flotante</a></li>
+            <li><a href="#manual-teclado">Atajos de teclado</a></li>
+            <li><a href="#manual-telefono">En el teléfono</a></li>
+            <li><a href="#manual-datos">Tus datos</a></li>
+            <li><a href="#manual-problemas">Si algo no funciona</a></li>
+            <li><a href="#manual-fuentes">Crédito y fuentes</a></li>
+          </ol>
+        </nav>
+
+        <div class="tz-manual__texto">
+          <section id="manual-empezar">
+            <h3>Empezar en un minuto</h3>
+            <ol>
+              <li>Elegí la materia y, si querés, escribí el tema. Se puede hacer también con el reloj en marcha.</li>
+              <li>Pulsá <strong>Empezar</strong>. El reloj cuenta 25 minutos de estudio.</li>
+              <li>Cuando suena, pulsá <strong>Descansar 5 min</strong> y levantate de la silla.</li>
+              <li>Repetí. Después de cuatro bloques, el descanso es de 15 minutos.</li>
+            </ol>
+            <p>No hace falta dejar esta página a la vista. Podés recorrer el sitio, abrir una guía o cerrar la pestaña: al volver, el reloj marca lo que corresponde.</p>
+          </section>
+
+          <section id="manual-tecnica">
+            <h3>Qué es la técnica Pomodoro</h3>
+            <p>Francesco Cirillo la ideó a fines de la década de 1980, cuando era estudiante, con un reloj de cocina en forma de tomate (<em>pomodoro</em>, en italiano). Se estudia una sola cosa por vez, en bloques de 25 minutos separados por pausas de 5, con una pausa larga de 15 a 30 minutos cada cuatro bloques. Lo que aparece en el medio, un mensaje o una idea, se anota y espera a la pausa.</p>
+            <h4>Lo que se sabe</h4>
+            <p>En un estudio con 87 universitarios, quienes hicieron pausas fijas informaron menos cansancio y menos distracción que quienes descansaban cuando querían, y avanzaron algo parecido en menos tiempo <a href="#manual-fuente-1">[1]</a>. Otro, con 94 estudiantes y dos horas de trabajo, no encontró una técnica mejor que las demás, y con Pomodoro la motivación bajó y el cansancio creció más rápido que con pausas libres <a href="#manual-fuente-2">[2]</a>.</p>
+            <p>Los tiempos no son una regla. Si un ejercicio de Transferencia te pide una hora seguida, probá 50/10, 60/10 o el cronómetro, y quedate con lo que te rinda.</p>
+          </section>
+
+          <section id="manual-reloj">
+            <h3>El reloj y sus botones</h3>
+            <figure class="tz-figura">
+              <picture>
+                <source media="(max-width: 639px)" srcset="../../assets/img/temporizador/reloj-telefono.webp" width="780" height="1462">
+                <img src="../../assets/img/temporizador/reloj.webp" width="1600" height="818" loading="lazy" decoding="async" alt="Reloj del temporizador con un bloque de estudio en marcha y ocho partes numeradas, que se explican debajo.">
+              </picture>
+              <figcaption>El temporizador con un bloque en marcha.</figcaption>
+            </figure>
+            <dl>
+              <div><dt>1. Fase</dt><dd>Estudio, descanso o descanso largo. Cambia sola al avanzar; también podés elegirla. Si había estudio en curso, se registra antes de cambiar.</dd></div>
+              <div><dt>2. Tiempo</dt><dd>Lo que falta. Debajo, qué bloque es y a qué hora termina.</dd></div>
+              <div><dt>3. Pausar</dt><dd>Detiene la cuenta sin perder lo hecho. El tiempo en pausa no suma.</dd></div>
+              <div><dt>4. Terminar</dt><dd>Cierra el bloque antes de tiempo, registra lo estudiado y deja listo el descanso. Un bloque cortado no cuenta para el descanso largo.</dd></div>
+              <div><dt>5. Descartar</dt><dd>Anula el bloque y no registra nada. Si fue sin querer, pulsá <strong>Recuperar lo descartado</strong>, que queda a la vista hasta tu próximo movimiento.</dd></div>
+              <div><dt>6. Materia y tema</dt><dd>Con esto se arman las estadísticas. Están las materias del Plan 2023, y <strong>Agregar otra…</strong> suma cualquiera.</dd></div>
+              <div><dt>7. Herramientas</dt><dd>Ocultar los números, abrir la <a href="#manual-pantalla">ventana flotante</a> y ver en pantalla completa.</dd></div>
+              <div><dt>8. Avance</dt><dd>La molécula se pinta a medida que pasa el tiempo. Es el licopeno, C₄₀H₅₆, el pigmento que le da el rojo al tomate.</dd></div>
+            </dl>
+            <p>Las sesiones de menos de un minuto no se registran.</p>
+          </section>
+
+          <section id="manual-fin">
+            <h3>Cuando termina un bloque</h3>
+            <p>Suena el aviso y el título de la pestaña cambia a «Terminó». El reloj espera tu decisión:</p>
+            <ul>
+              <li><strong>Descansar:</strong> registra el bloque y empieza la pausa.</li>
+              <li><strong>+5 min:</strong> agrega cinco minutos para cerrar una cuenta o un párrafo.</li>
+              <li><strong>Seguir de largo:</strong> continúa contando hacia arriba, sin límite, sobre el mismo bloque. Sirve cuando estás concentrado y cortar sería peor.</li>
+              <li><strong>Silenciar:</strong> apaga el sonido y deja la decisión para después.</li>
+            </ul>
+            <p>Si preferís no decidir cada vez, activá <strong>Encadenar bloques y descansos</strong> en <a href="#ajustes">Ajustes</a>.</p>
+          </section>
+
+          <section id="manual-guias">
+            <h3>En las series resueltas</h3>
+            <p>Todas las guías traen el mismo temporizador. Abrí una desde <a href="series-resueltas">Series Resueltas</a> y pulsá <strong>Estudiar con temporizador</strong> en la portada, o el reloj de la barra superior.</p>
+            <figure class="tz-figura">
+              <picture>
+                <source media="(max-width: 639px)" srcset="../../assets/img/temporizador/guia-telefono.webp" width="780" height="1120">
+                <img src="../../assets/img/temporizador/guia.webp" width="1600" height="883" loading="lazy" decoding="async" alt="Guía de Ingeniería de las Reacciones Químicas con el panel del temporizador abierto debajo de la barra superior.">
+              </picture>
+              <figcaption>El panel del temporizador, abierto en un ejercicio de una guía.</figcaption>
+            </figure>
+            <ul>
+              <li>La materia se completa sola. También el tema: anota el ejercicio en el que empezás y los que leas después por más de un minuto.</li>
+              <li>Mientras leés, el tiempo queda en la barra. Al terminar el bloque se abre el panel con las opciones.</li>
+              <li>Es el mismo reloj que el de esta página: lo que empieza en la guía sigue acá y queda en el mismo registro.</li>
+              <li>Si descargaste la guía y la abrís desde tu computadora, funciona sin conexión, pero con un registro aparte. Para sumarlo, pulsá <strong>Descargar registro</strong> en el panel y después importalo desde <a href="#ajustes">Ajustes</a>.</li>
+            </ul>
+          </section>
+
+          <section id="manual-registro">
+            <h3>Registro</h3>
+            <p>Muestra las sesiones de cada día. Con las flechas pasás de un día a otro.</p>
+            <ul>
+              <li><strong>Corregir:</strong> el lápiz permite cambiar la materia y el tema, o eliminar la sesión.</li>
+              <li><strong>Anotar estudio:</strong> agrega lo que hiciste sin el temporizador, por ejemplo en la biblioteca. Indicá el día, la hora de inicio y los minutos.</li>
+            </ul>
+            <p>Si una sesión cruza la medianoche, cada parte suma en su día.</p>
+          </section>
+
+          <section id="manual-estadisticas">
+            <h3>Estadísticas</h3>
+            <p>Arriba se elige el período: 7, 30 o 90 días, o todo. Rige para todos los gráficos menos el calendario, que muestra las últimas semanas.</p>
+            <figure class="tz-figura">
+              <picture>
+                <source media="(max-width: 639px)" srcset="../../assets/img/temporizador/estadisticas-telefono.webp" width="780" height="1678">
+                <img src="../../assets/img/temporizador/estadisticas.webp" width="1600" height="1328" loading="lazy" decoding="async" alt="Pestaña Estadísticas con el total del período, el promedio por día, la semana, la racha, las horas por día y el calendario.">
+              </picture>
+              <figcaption>Estadísticas de 30 días, con datos de ejemplo.</figcaption>
+            </figure>
+            <dl>
+              <div><dt>Promedio por día</dt><dd>El total del período dividido por todos sus días, también los días sin estudio. Por eso es menor de lo que uno recuerda.</dd></div>
+              <div><dt>Esta semana</dt><dd>De lunes a hoy, comparada con la semana anterior completa.</dd></div>
+              <div><dt>Racha</dt><dd>Días seguidos con al menos un minuto de estudio. Hoy no la corta hasta que termine el día.</dd></div>
+              <div><dt>Calendario</dt><dd>Un cuadrado por día, más oscuro cuanto más estudiaste. Pulsá uno para abrir su registro.</dd></div>
+              <div><dt>Promedio por día de la semana</dt><dd>Cuánto estudiás, en promedio, cada lunes, cada martes, y así.</dd></div>
+              <div><dt>A qué hora estudiás</dt><dd>Reparte el tiempo en la hora en que ocurrió. Ayuda a ver cuándo rendís más.</dd></div>
+            </dl>
+            <p><strong>Ver los datos</strong>, debajo de cada gráfico, abre la tabla. <strong>Guardar resumen como imagen</strong> arma una placa con el total y las materias del período.</p>
+          </section>
+
+          <section id="manual-ajustes">
+            <h3>Ajustes</h3>
+            <p>Se guardan al cambiarlos. Si hay un bloque en marcha, los tiempos nuevos rigen desde el próximo.</p>
+            <dl>
+              <div><dt>Tiempos</dt><dd>25/5, 50/10 o 60/10 de un toque, o los minutos que quieras. «Largo cada» define cuántos bloques completos hacen falta para el descanso largo.</dd></div>
+              <div><dt>Cronómetro</dt><dd>El estudio cuenta hacia arriba y termina cuando vos decidís. Si cerrás todo y volvés más tarde, el temporizador pregunta si ese tiempo fue de estudio.</dd></div>
+              <div><dt>Encadenar</dt><dd>Al terminar una fase empieza la otra, sin esperar. El aviso suena una sola vez.</dd></div>
+              <div><dt>Meta diaria</dt><dd>Cuántas horas querés estudiar por día. Aparece junto a «Hoy» y como una línea en el gráfico por día.</dd></div>
+              <div><dt>Sonidos</dt><dd>Cinco para elegir, uno al terminar el estudio y otro al terminar el descanso, o un audio tuyo de hasta 8 MB. Con «Silencio», el resto de los avisos sigue activo.</dd></div>
+              <div><dt>Sonar hasta que lo detenga</dt><dd>Repite el sonido durante cinco minutos como máximo.</dd></div>
+              <div><dt>Notificación del sistema</dt><dd>Un aviso de la computadora aunque estés en otro programa. El navegador pide permiso la primera vez.</dd></div>
+              <div><dt>Mantener la pantalla encendida</dt><dd>Evita que se apague mientras el reloj corre.</dd></div>
+              <div><dt>Color</dt><dd>El del reloj durante el estudio. El descanso usa otro, para que se note de lejos.</dd></div>
+              <div><dt>Ocultar los números</dt><dd>Deja solo el avance, para no estar pendiente de los minutos.</dd></div>
+            </dl>
+          </section>
+
+          <section id="manual-pantalla">
+            <h3>Pantalla completa y ventana flotante</h3>
+            <p>En <strong>pantalla completa</strong> queda solo el reloj. Se sale con <kbd>Esc</kbd> o con el mismo botón. En Ajustes podés cargar una imagen tuya como fondo: se guarda en tu dispositivo y se oscurece para que los números se lean.</p>
+            <p>La <strong>ventana flotante</strong> es un reloj pequeño que queda siempre delante de los demás programas, útil mientras leés un PDF o hacés cuentas en una planilla. Funciona en computadoras, con una versión reciente de Chrome, Edge, Opera o Firefox. Donde no se puede usar, el botón no aparece.</p>
+          </section>
+
+          <section id="manual-teclado">
+            <h3>Atajos de teclado</h3>
+            <p>Funcionan en esta página, mientras no estés escribiendo en un campo.</p>
+            <table>
+              <thead><tr><th scope="col">Tecla</th><th scope="col">Qué hace</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><kbd>Espacio</kbd></th><td>El botón principal: empezar, pausar, seguir o descansar.</td></tr>
+                <tr><th scope="row"><kbd>N</kbd></th><td>Termina la fase y prepara la siguiente.</td></tr>
+                <tr><th scope="row"><kbd>S</kbd></th><td>Silencia el aviso.</td></tr>
+                <tr><th scope="row"><kbd>F</kbd></th><td>Entra y sale de la pantalla completa.</td></tr>
+                <tr><th scope="row"><kbd>O</kbd></th><td>Oculta o muestra los números.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="manual-telefono">
+            <h3>En el teléfono</h3>
+            <p>Con la pantalla bloqueada, el teléfono puede frenar al navegador y el aviso sonar tarde o no sonar. La cuenta no se pierde, pero para oírlo a tiempo activá <strong>Mantener la pantalla encendida</strong>, dejá el temporizador a la vista y conectá el cargador si vas a estudiar varias horas.</p>
+            <h4>Que suene tu Android cuando estudiás en la computadora</h4>
+            <p>MacroDroid es una aplicación que ejecuta acciones en el teléfono. Con ella, el temporizador de la computadora hace sonar tu Android aunque esté bloqueado. Es opcional y se configura una vez. Los nombres de los menús pueden variar según la versión.</p>
+            <ol>
+              <li>Instalá MacroDroid desde Google Play y creá una macro nueva.</li>
+              <li>Como disparador elegí <strong>Webhook (URL)</strong> y escribí un identificador, por ejemplo <em>pomodoro-suena</em>. MacroDroid muestra una dirección que empieza con <em>https://trigger.macrodroid.com/</em>.</li>
+              <li>Como acción elegí la que reproduce un sonido o una alarma. Guardá la macro y dejala activada.</li>
+              <li>Copiá la dirección completa y pegala en Ajustes, en <strong>Aviso en un teléfono Android</strong>, como «Dirección para sonar».</li>
+              <li>Opcional: creá otra macro, con otro identificador, que detenga el sonido, y cargá su dirección como «Dirección para detener». Se usa al pulsar Silenciar o al pasar a la fase siguiente.</li>
+              <li>Pulsá <strong>Probar en el teléfono</strong> y marcá cuándo querés que avise.</li>
+            </ol>
+            <p>El aviso sale de esta página o de una guía: dejá alguna de las dos abierta. El teléfono necesita conexión y los servicios de Google. Si no suena, revisá que el ahorro de batería no esté frenando a MacroDroid.</p>
+            <p><strong>Esa dirección es personal:</strong> quien la tenga puede hacer sonar tu teléfono. No la compartas ni la muestres en una captura. Si se filtró, generá un identificador nuevo del dispositivo en MacroDroid y las direcciones viejas dejan de funcionar.</p>
+          </section>
+
+          <section id="manual-datos">
+            <h3>Tus datos</h3>
+            <p>El registro, los ajustes, el audio y la imagen quedan en el navegador que estás usando. AChETIQ no los recibe. Por eso no pasan solos de la computadora al teléfono ni de un navegador a otro.</p>
+            <ul>
+              <li><strong>Descargar registro</strong> guarda un archivo CSV, que se abre con Excel o con Hojas de cálculo.</li>
+              <li><strong>Importar registro</strong> lo carga en otro dispositivo. Podés sumarlo al que ya tenés, sin repetir sesiones, o reemplazarlo. También acepta los archivos de la primera versión de Marcos.</li>
+              <li>Si borrás los datos de navegación, el registro se pierde. Safari, además, puede borrarlo si pasan siete días de uso sin que entres al sitio. Descargalo cada tanto.</li>
+            </ul>
+          </section>
+
+          <section id="manual-problemas">
+            <h3>Si algo no funciona</h3>
+            <dl>
+              <div><dt>No sonó</dt><dd>Revisá el volumen del equipo y el de Ajustes, y que la pestaña no esté silenciada. Los navegadores permiten el sonido recién después de un clic en la página: si la recargaste, tocá cualquier parte.</dd></div>
+              <div><dt>No llegan las notificaciones</dt><dd>Abrí los permisos del sitio, en el ícono junto a la dirección, y permitilas. Revisá también que la computadora no esté en modo «No molestar». En los teléfonos no están disponibles.</dd></div>
+              <div><dt>Empecé y me fui</dt><dd>Pulsá <strong>Descartar</strong>. Si el bloque ya se registró, eliminalo con el lápiz en Registro.</dd></div>
+              <div><dt>Tengo varias pestañas abiertas</dt><dd>Comparten el mismo reloj. Suena una sola, la última que usaste.</dd></div>
+              <div><dt>No veo mis horas</dt><dd>Fijate si estás en otro navegador o en una ventana privada.</dd></div>
+            </dl>
+          </section>
+
+          <section id="manual-fuentes">
+            <h3>Crédito y fuentes</h3>
+            <p>El temporizador nació de un aporte de <strong>Marcos A. Allasia</strong> a AChETIQ, el 2 de enero de 2027. Son suyos la idea y la primera versión, con las estadísticas por materia, el calendario, la opción de seguir de largo y el aviso al teléfono. AChETIQ lo adaptó al sitio y a las guías.</p>
+            <ol class="tz-fuentes">
+              <li id="manual-fuente-1">F. Biwer, W. Wiradhany, M. G. A. oude Egbrink y A. B. H. de Bruin, «Understanding effort regulation: Comparing ‘Pomodoro’ breaks and self‐regulated breaks», <em>British Journal of Educational Psychology</em>, 93 (S2), 353-367, 2023. <a href="https://pubmed.ncbi.nlm.nih.gov/36859717/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+              <li id="manual-fuente-2">E. J. C. Smits, N. Wenzel y A. de Bruin, «Investigating the Effectiveness of Self-Regulated, Pomodoro, and Flowtime Break-Taking Techniques Among Students», <em>Behavioral Sciences</em>, 15 (7), 861, 2025. <a href="https://doi.org/10.3390/bs15070861" target="_blank" rel="noopener noreferrer">doi.org/10.3390/bs15070861</a>.</li>
+              <li>«Webhook (URL)», documentación de MacroDroid. <a href="https://macrodroidforum.com/wiki/index.php/Trigger:_Webhook_(URL)" target="_blank" rel="noopener noreferrer">macrodroidforum.com</a>.</li>
+            </ol>
+          </section>
+        </div>
+      </div>
     </section>
 
     <dialog class="tz-dialogo" id="tz-dialogo" aria-labelledby="tz-dialogo-titulo"></dialog>

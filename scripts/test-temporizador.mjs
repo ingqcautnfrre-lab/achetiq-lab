@@ -127,3 +127,18 @@ test('licopeno: 40 carbonos, 13 dobles enlaces', () => {
   assert.equal((d.match(/V/g) || []).length + 32, 40);
   assert.equal((d.match(/M/g) || []).length, 1 + 8 + 13);
 });
+
+test('importar: una fila repetida en el mismo archivo entra una sola vez', () => {
+  const r = P.deCSV('Fecha;Hora;Duracion_segundos;duracion_horas;Materia\n1/1/2027;22:05;3600;1,00;Química\n1/1/2027;22:05;3600;1,00;Química\n', T0);
+  assert.equal(r.sesiones.length, 2);
+  assert.equal(P.agregarSesiones(r.sesiones), 1);
+});
+
+test('ninguna dirección personal de MacroDroid en el repositorio', async () => {
+  const { execSync } = await import('node:child_process');
+  const { readFileSync } = await import('node:fs');
+  const malas = execSync('git ls-files "assets/js/*.js" "assets/docs/series-resueltas/*.html" "pages/*.html" docs data', { encoding: 'utf8' })
+    .split('\n').filter((f) => /\.(js|html|md|json)$/.test(f))
+    .filter((f) => /trigger\.macrodroid\.com\/[0-9a-f-]{20,}/i.test(readFileSync(f, 'utf8')));
+  assert.deepEqual(malas, []);
+});
