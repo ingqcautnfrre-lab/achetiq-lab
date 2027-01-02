@@ -280,9 +280,30 @@
     });
   }
 
+  /* ─── Temporizador Pomodoro ────────────────────────────────
+     Con un bloque empezado, el reloj sigue a la vista en el resto
+     del sitio. Este script está en todas las páginas: acá solo se
+     mira si hay algo en marcha y recién entonces se pide la píldora
+     (docs/TEMPORIZADOR.md). */
+
+  function pildora() {
+    var e = null;
+    try { e = JSON.parse(window.localStorage.getItem('achetiq-pomodoro-estado')); } catch (_) { /* sin almacenamiento */ }
+    if (!e || e.modo === 'listo' || document.querySelector('[data-temporizador]') || window.AChETIQPomodoro) return;
+    ['assets/js/pomodoro.js', 'assets/js/temporizador-pildora.js'].forEach(function (ruta) {
+      var s = document.createElement('script');
+      s.src = BASE.resolve(ruta);
+      s.async = false;                    /* en orden: primero el núcleo */
+      document.head.appendChild(s);
+    });
+  }
+  window.addEventListener('storage', function (ev) { if (ev.key === 'achetiq-pomodoro-estado') pildora(); });
+
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
+  pildora();
 })();

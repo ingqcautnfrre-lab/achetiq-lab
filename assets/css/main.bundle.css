@@ -2,7 +2,7 @@
    AChETIQ — Bundle CSS de producción (GENERADO — NO EDITAR)
    Regenerar con: npm run build  (scripts/build-css.mjs)
    Contenido, en orden de cascada:
-     tokens.css → navbar.css → footer.css → loader.css → easter-egg.css → headers.css → text.css → cards.css → lists.css → forms.css → nav-secondary.css → states.css → motion.css → figure.css → cta.css → countdown-recursos.css → seguimiento.css → contacto.css → gabinetes.css → portada.css → fichas.css → recursos.css → focus.css → print.css → main.css
+     tokens.css → navbar.css → footer.css → loader.css → easter-egg.css → headers.css → text.css → cards.css → lists.css → forms.css → nav-secondary.css → states.css → motion.css → figure.css → cta.css → countdown-recursos.css → seguimiento.css → contacto.css → gabinetes.css → portada.css → fichas.css → temporizador-pildora.css → recursos.css → focus.css → print.css → main.css
    ============================================================ */
 :root {
 --grafito-50:  #F9FAFC;
@@ -4400,6 +4400,28 @@ transition: transform var(--dur-slower) var(--ease-out);
 .ficha__enlace:hover .arte-mccabe__etapas { animation: etapas 1600ms var(--ease-in-out); }
 }
 @keyframes etapas { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.tz-pildora {
+position: fixed; z-index: var(--z-egg); left: 50%; transform: translateX(-50%);
+bottom: calc(clamp(16px, 1.2vw + 12px, 24px) + env(safe-area-inset-bottom, 0px));
+display: flex; align-items: center; max-width: calc(100vw - 140px); overflow: hidden;
+border-radius: var(--radius-lg); background: var(--p-pleno); color: var(--p-tinta); box-shadow: var(--shadow-lg);
+}
+.tz-pildora__enlace { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; padding: var(--space-3) var(--space-4); color: inherit; text-decoration: none; font-size: var(--text-small); line-height: 1.5; }
+.tz-pildora__enlace:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+.tz-pildora__enlace strong { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.tz-pildora__enlace span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 22rem; }
+.tz-pildora__botones { display: flex; align-self: stretch; flex: none; }
+.tz-pildora button { min-height: 44px; padding: 0 var(--space-4); border: 0; border-left: 1px solid color-mix(in srgb, var(--p-tinta) 30%, transparent); background: none; color: inherit; font: var(--weight-semibold) var(--text-small)/1 var(--font-body); cursor: pointer; }
+.tz-pildora button:hover { background: color-mix(in srgb, var(--p-tinta) 14%, transparent); }
+.tz-pildora :focus-visible { --focus-ring-color: var(--p-tinta); outline-offset: -4px; }
+.tz-pildora__avance { position: absolute; inset: auto 0 0; height: 3px; background: var(--p-tinta); transform-origin: left; pointer-events: none; }
+@media (max-width: 639.98px) {
+.tz-pildora { left: auto; right: 16px; transform: none; max-width: calc(100vw - 92px); }
+.tz-pildora__enlace { padding-inline: var(--space-3); }
+.tz-pildora[data-modo="aviso"] .tz-pildora__enlace span { display: none; }
+body:has(.fecha-vista) .tz-pildora { bottom: 84px; }
+}
+@media print { .tz-pildora { display: none; } }
 .countdown[data-countdown-state="revealed"] {
 display: block;
 padding: 0;

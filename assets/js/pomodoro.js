@@ -631,7 +631,8 @@
       var luego = function (bien) { M.sinSonido = !bien; avisar(); };
       if (n === 'propio') audioPropio().then(function (b) { luego(tocar(b ? 'propio' : 'campana', a.volumen, rep, b)); });
       else luego(tocar(n, a.volumen, rep));
-      try { if (!estudio && raiz.navigator.vibrate) raiz.navigator.vibrate([180, 90, 180]); else if (raiz.navigator.vibrate) raiz.navigator.vibrate([300, 120, 300]); } catch (_) { /* sin vibración */ }
+      var n2 = raiz.navigator, tocada = !n2.userActivation || n2.userActivation.hasBeenActive;
+      if (n2.vibrate && tocada) n2.vibrate(estudio ? [300, 120, 300] : [180, 90, 180]);
       if (a.notificar && raiz.Notification && raiz.Notification.permission === 'granted') {
         try {
           var aviso = new raiz.Notification(estudio ? 'Terminó el bloque de estudio' : 'Terminó el descanso', {
