@@ -109,7 +109,7 @@ Está en el Inicio y en las cuatro páginas de gabinete, cada una con su pigment
 
 ### 5.6 Gabinetes
 - Índice: franjas alternadas de foto y texto, una por gabinete.
-- Detalle: cabecera con fotografía, tira «En imágenes» que se desplaza sola (§5.4; diez fotos en Cursos y Conferencias, nueve en Eventos, siete en Prensa y Difusión, cinco en Solidario), panel de actividades y llamada final en el pigmento correspondiente.
+- Detalle: cabecera con fotografía, tira «En imágenes» que se desplaza sola (§5.4; diez fotos en Cursos y Conferencias, nueve en Eventos, siete en Prensa y Difusión, ocho en Solidario), panel de actividades y llamada final en el pigmento correspondiente.
 
 ### 5.7 Recursos
 - Índice con las mismas fichas que el Inicio.
@@ -142,9 +142,12 @@ Provienen de las carpetas públicas de la galería de la asociación. Se eligier
 | `cumple-torta` | Cumpleaños 2015 |
 | `solidario-festejo` | Gabinete Solidario 2015 |
 | `solidario-puertas`, `gabinete-solidario-2015` | Gabinete Solidario 2014, «Pintando escuelita». La segunda ya estaba en el sitio con el año 2015; el original es del 22/11/2014 y está en la carpeta 2014, de modo que se corrigió el epígrafe (el nombre del archivo no). Archivo de Drive: `DSCN7134.JPG` |
+| `solidario-fachada` | La misma `DSCN7134.JPG` de 2014, tomada del original (4000 × 3000) para la tira de Solidario |
+| `escuela-grupo`, `escuela-estudiantes`, `escuela-microscopios` | IV JoREIQ NEA 2026, carpeta «Viernes»: `IMG-20261106-WA0056`, `-WA0050` y `-WA0119`. Escuela apadrinada EEP N.° 1026, Fontana |
+| `refugio-ropa`, `refugio-perros`, `refugio-mate` | CD & CRC 2025, Gabinetes, Solidario: `IMG-20261230-WA0100`, `-WA0102` y `-WA0094`. Refugio Huellitas del Corazón, Colonia Benítez; la carpeta indica el 30/11/2025 |
 | `elecciones`, `elecciones-bandera` | Elecciones 2014 |
 
-En las carpetas del Gabinete Solidario hay muchas fotos con niñas y niños; no se usó ninguna. Los epígrafes describen lo que se ve y el nombre de la carpeta: conviene que la asociación los revise, en especial los de la jornada con perros de 2024.
+Fotos con niñas y niños: sólo se usa `escuela-grupo`, un plano general de la escuela apadrinada, con autorización de la escuela para difusión según la asociación. No se publican primeros planos, nombres ni dibujos firmados. El refugio de la actividad solidaria de 2024 es Huellitas del Corazón.
 
 Las demás ya estaban en el repositorio. La foto de Cursos y Conferencias es de una charla de las JoREIQ. Conviene que la asociación confirme que las personas retratadas están de acuerdo con aparecer en estos lugares más visibles.
 
